@@ -31,6 +31,7 @@
   }
 
   const HERO_LOGO_WHITE = asset('/images/winter/logo-poziom-white.svg');
+  const HERO_LOGO_DARK = asset('/_next/static/media/logo-poziom.b4158175.svg');
   const HERO_DAY_SRC = asset('/images/winter/stranda-zima-dzien.webp');
   const HERO_NIGHT_SRC = asset('/images/winter/stranda-zima-noc.webp');
   const LUKSUS_DAY_SRC = asset('/images/winter/luksus-zima-dzien.webp');
@@ -792,27 +793,37 @@
 
   // Razor-sharp white vector logo over dark hero or in dark theme, original dark vector logo on scrolled light navbar
   let themeObserver = null;
+  let observedNav = null;
+  let scrollBound = false;
   function syncThemeBoundScenes() {
     const dark = isNightMode();
 
-    // 1) Navbar logo sharpness
+    // 1) Navbar logo sharpness (always white on transparent hero or dark mode; always original dark on scrolled white navbar)
     const nav = document.querySelector('nav.fixed');
     if (nav) {
       const logoImg = nav.querySelector('img[alt="Mazury.Holiday"]');
       if (logoImg) {
-        if (!logoImg.dataset.darkSrc) {
-          const currentSrc = logoImg.getAttribute('src') || asset('/_next/static/media/logo-poziom.b4158175.svg');
-          logoImg.dataset.darkSrc = currentSrc.includes('logo-poziom-white.svg')
-            ? asset('/_next/static/media/logo-poziom.b4158175.svg')
-            : currentSrc;
-        }
-        const isTransparent = nav.classList.contains('bg-transparent');
+        const isTransparent = nav.classList.contains('bg-transparent') && window.scrollY <= 50;
         const wantsWhite = (isTransparent && (isHomePage() || isAttractionsPage())) || dark;
-        const targetSrc = wantsWhite ? HERO_LOGO_WHITE : logoImg.dataset.darkSrc;
+        const targetSrc = wantsWhite ? HERO_LOGO_WHITE : HERO_LOGO_DARK;
         if (logoImg.getAttribute('src') !== targetSrc) {
           logoImg.setAttribute('src', targetSrc);
         }
       }
+      if (nav !== observedNav) {
+        if (themeObserver) themeObserver.disconnect();
+        themeObserver = new MutationObserver(() => syncThemeBoundScenes());
+        themeObserver.observe(nav, { attributes: true, attributeFilter: ['class'] });
+        themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+        observedNav = nav;
+      }
+    }
+    if (!scrollBound) {
+      scrollBound = true;
+      window.addEventListener('scroll', () => {
+        syncThemeBoundScenes();
+        requestAnimationFrame(syncThemeBoundScenes);
+      }, { passive: true });
     }
 
     // 2) Main Hero Day / Night winter image crossfade
@@ -840,13 +851,6 @@
         if (dark && lNight.loading === 'lazy') lNight.loading = 'eager';
         lNight.classList.toggle('is-active', dark);
       }
-    }
-
-    if (!themeObserver) {
-      themeObserver = new MutationObserver(() => syncThemeBoundScenes());
-      if (nav) themeObserver.observe(nav, { attributes: true, attributeFilter: ['class'] });
-      themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
-      window.addEventListener('scroll', syncThemeBoundScenes, { passive: true });
     }
   }
 
@@ -1330,17 +1334,16 @@
     syncTimer = setTimeout(applyWinterOverlay, delay);
   }
 
-  // Apply immediately when DOM is ready (0 ms delay = zero flash) + post-hydration safety sync
+  // Wait briefly for Next.js hydration to finish cleanly (zero React #418 mismatch; winter hero is already baked into HTML from frame 0!)
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => {
-      applyWinterOverlay();
-      scheduleApply(180);
-    }, { once: true });
+    document.addEventListener('DOMContentLoaded', () => scheduleApply(220), { once: true });
   } else {
-    applyWinterOverlay();
-    scheduleApply(180);
+    scheduleApply(220);
   }
-  window.addEventListener('load', () => syncThemeBoundScenes(), { once: true });
+  window.addEventListener('load', () => {
+    applyWinterOverlay();
+    syncThemeBoundScenes();
+  }, { once: true });
 
   // Detect Next.js SPA route changes
   const origPush = history.pushState;
