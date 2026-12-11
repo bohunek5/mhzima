@@ -30,7 +30,12 @@ body.mh-winter-active nav img[alt="Mazury.Holiday"] {
 }
 
 /* ---------- 2. HERO DAY / NIGHT WINTER CROSSFADE, SUBTLE NIGHT SNOW & SMILING SNOWFLAKE ---------- */
-.mh-w-hero-enhanced > div:first-child img[alt="Mazury Landscape"] {
+main > section:first-of-type > div:first-child {
+  background: #071321;
+}
+
+.mh-w-hero-enhanced > div:first-child img[alt="Mazury Landscape"],
+html.dark main > section:first-of-type > div:first-child img[alt="Mazury Landscape"] {
   opacity: 0 !important;
   pointer-events: none;
 }
@@ -51,8 +56,7 @@ body.mh-winter-active nav img[alt="Mazury.Holiday"] {
   object-fit: cover;
   object-position: center;
   opacity: 0;
-  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity;
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .mh-w-hero-slide.is-active {
@@ -148,7 +152,8 @@ html.dark .mh-w-night-snow {
 }
 
 /* ---------- 2B. "LUKSUS TKWI W SZCZEGÓŁACH" DAY / NIGHT WINTER CROSSFADE ---------- */
-.mh-w-luksus-enhanced img[src*="DJI_0017_optimized"] {
+.mh-w-luksus-enhanced img[src*="DJI_0017_optimized"],
+.mh-w-luksus-enhanced img[alt="Luxury background"] {
   opacity: 0 !important;
   pointer-events: none;
 }
@@ -170,8 +175,7 @@ html.dark .mh-w-night-snow {
   object-fit: cover;
   object-position: center;
   opacity: 0;
-  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity;
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .mh-w-luksus-slide.is-active {
@@ -181,7 +185,7 @@ html.dark .mh-w-night-snow {
 
 .mh-w-luksus-enhanced > div.bg-gradient-to-b {
   background: linear-gradient(180deg, rgba(8, 20, 35, 0.72) 0%, rgba(8, 20, 35, 0.42) 50%, rgba(8, 20, 35, 0.76) 100%) !important;
-  transition: background 0.6s ease;
+  transition: background 0.5s ease;
 }
 
 html.dark .mh-w-luksus-enhanced > div.bg-gradient-to-b {
@@ -189,8 +193,7 @@ html.dark .mh-w-luksus-enhanced > div.bg-gradient-to-b {
 }
 
 .mh-w-luksus-enhanced .grid > div {
-  background: rgba(8, 20, 35, 0.64) !important;
-  backdrop-filter: blur(10px);
+  background: rgba(8, 20, 35, 0.74) !important;
   border-color: rgba(255, 255, 255, 0.16) !important;
 }
 
@@ -216,9 +219,8 @@ html.dark .mh-w-luksus-enhanced > div.bg-gradient-to-b {
   padding: 5px 15px;
   margin-bottom: 12px;
   border-radius: 999px;
-  background: rgba(8, 20, 35, 0.68);
+  background: rgba(8, 20, 35, 0.78);
   border: 1px solid rgba(245, 158, 11, 0.55);
-  backdrop-filter: blur(8px);
   color: #fef3c7;
   font-family: var(--font-open-sans, 'Open Sans', system-ui, sans-serif);
   font-size: 11.5px;
@@ -344,20 +346,25 @@ html.dark .mh-w-section {
 
 .mh-w-head {
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1.5rem 2.5rem;
-  margin-bottom: 2rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
 }
 
 .mh-w-head__left {
-  max-width: 680px;
+  width: 100%;
+  max-width: 780px;
+  margin-inline: auto;
+  text-align: center;
 }
 
 .mh-w-kicker {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   font-family: var(--font-open-sans, 'Open Sans', system-ui, sans-serif);
   font-size: 12px;
@@ -390,7 +397,8 @@ html.dark .mh-w-title span {
 }
 
 .mh-w-lead {
-  margin: 12px 0 0;
+  margin: 12px auto 0;
+  max-width: 64ch;
   font-size: 1rem;
   line-height: 1.6;
   color: #475569;
@@ -404,8 +412,9 @@ html.dark .mh-w-lead {
 .mh-w-filters {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 8px;
-  margin-bottom: 1.75rem;
+  margin-bottom: 2rem;
 }
 
 .mh-w-chip {
@@ -542,7 +551,6 @@ html.dark .mh-w-card:hover {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.04em;
-  backdrop-filter: blur(8px);
 }
 
 .mh-w-badge--cat {

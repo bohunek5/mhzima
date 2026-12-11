@@ -863,17 +863,18 @@
       const dayImg = document.createElement('img');
       dayImg.src = HERO_DAY_SRC;
       dayImg.alt = '';
-      dayImg.width = 1920;
-      dayImg.height = 1080;
+      dayImg.width = 1600;
+      dayImg.height = 900;
       dayImg.decoding = 'async';
       dayImg.setAttribute('fetchpriority', dark ? 'low' : 'high');
+      if (dark) dayImg.loading = 'lazy';
       dayImg.className = 'mh-w-hero-slide mh-w-hero-slide--day' + (!dark ? ' is-active' : '');
 
       const nightImg = document.createElement('img');
       nightImg.src = HERO_NIGHT_SRC;
       nightImg.alt = '';
-      nightImg.width = 1920;
-      nightImg.height = 1080;
+      nightImg.width = 1600;
+      nightImg.height = 900;
       nightImg.decoding = 'async';
       nightImg.setAttribute('fetchpriority', dark ? 'high' : 'low');
       if (!dark) nightImg.loading = 'lazy';
@@ -889,7 +890,7 @@
       const snowWrap = document.createElement('div');
       snowWrap.className = 'mh-w-night-snow';
       snowWrap.setAttribute('aria-hidden', 'true');
-      const count = 28;
+      const count = 16;
       let flakesHtml = '';
       for (let i = 0; i < count; i++) {
         const left = ((i * 37 + 11) % 98) + 1;
@@ -906,7 +907,7 @@
   }
 
   function mountLuksusDayNight() {
-    const origImg = document.querySelector('main section img[src*="DJI_0017_optimized"]');
+    const origImg = document.querySelector('main section img[src*="DJI_0017_optimized"], main section img[alt="Luxury background"]');
     const luksusSec = origImg?.closest('section');
     if (!luksusSec) return;
     luksusSec.classList.add('mh-w-luksus-enhanced');
@@ -921,8 +922,8 @@
       const dayImg = document.createElement('img');
       dayImg.src = LUKSUS_DAY_SRC;
       dayImg.alt = '';
-      dayImg.width = 1920;
-      dayImg.height = 1080;
+      dayImg.width = 1440;
+      dayImg.height = 810;
       dayImg.loading = 'lazy';
       dayImg.decoding = 'async';
       dayImg.className = 'mh-w-luksus-slide mh-w-luksus-slide--day' + (!dark ? ' is-active' : '');
@@ -930,8 +931,8 @@
       const nightImg = document.createElement('img');
       nightImg.src = LUKSUS_NIGHT_SRC;
       nightImg.alt = '';
-      nightImg.width = 1920;
-      nightImg.height = 1080;
+      nightImg.width = 1440;
+      nightImg.height = 810;
       nightImg.loading = 'lazy';
       nightImg.decoding = 'async';
       nightImg.className = 'mh-w-luksus-slide mh-w-luksus-slide--night' + (dark ? ' is-active' : '');
@@ -1119,7 +1120,7 @@
           ${featured.map((item) => `
             <article class="mh-w-card" data-cat="${item.category}" ${activeHomeFilter !== 'all' && item.category !== activeHomeFilter ? 'hidden' : ''}>
               <div class="mh-w-card__media">
-                <img src="${asset(item.image)}" alt="${tr(item.title, lang)}" width="960" height="640" loading="lazy" decoding="async">
+                <img src="${asset(item.image)}" alt="${tr(item.title, lang)}" width="712" height="475" loading="lazy" decoding="async">
                 <div class="mh-w-card__badges">
                   <span class="mh-w-badge ${item.isEventBadge ? 'mh-w-badge--event' : 'mh-w-badge--cat'}">${tr(item.badge, lang)}</span>
                   <span class="mh-w-badge mh-w-badge--dist">${item.distance}</span>
@@ -1257,7 +1258,7 @@
         ${visibleItems.map((item) => `
           <article class="mh-w-page-card">
             <div class="mh-w-card__media">
-              <img src="${asset(item.image)}" alt="${tr(item.title, lang)}" width="960" height="640" loading="lazy" decoding="async">
+              <img src="${asset(item.image)}" alt="${tr(item.title, lang)}" width="712" height="475" loading="lazy" decoding="async">
               <div class="mh-w-card__badges">
                 <span class="mh-w-badge ${item.isEventBadge ? 'mh-w-badge--event' : 'mh-w-badge--cat'}">${tr(item.badge, lang)}</span>
                 <span class="mh-w-badge mh-w-badge--dist">${item.distance}</span>
@@ -1329,13 +1330,17 @@
     syncTimer = setTimeout(applyWinterOverlay, delay);
   }
 
-  // Wait for Next.js hydration to settle cleanly on initial load
+  // Apply immediately when DOM is ready (0 ms delay = zero flash) + post-hydration safety sync
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => scheduleApply(220));
+    document.addEventListener('DOMContentLoaded', () => {
+      applyWinterOverlay();
+      scheduleApply(180);
+    }, { once: true });
   } else {
-    scheduleApply(220);
+    applyWinterOverlay();
+    scheduleApply(180);
   }
-  window.addEventListener('load', () => scheduleApply(120));
+  window.addEventListener('load', () => syncThemeBoundScenes(), { once: true });
 
   // Detect Next.js SPA route changes
   const origPush = history.pushState;
