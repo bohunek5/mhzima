@@ -36,7 +36,7 @@
   const HERO_NIGHT_SRC = asset('/images/winter/stranda-zima-noc.webp');
   const LUKSUS_DAY_SRC = asset('/images/winter/luksus-zima-dzien.webp');
   const LUKSUS_NIGHT_SRC = asset('/images/winter/luksus-zima-noc.webp');
-  const CZARTER_WINTER_BG_SRC = asset('/images/winter/jezioro-zima-mazury.webp');
+  const CZARTER_WINTER_BG_SRC = asset('/images/winter/hero-04.webp');
   const NOW = new Date();
   const IS_HOLIDAY_PHASE = NOW.getMonth() === 11 || (NOW.getMonth() === 0 && NOW.getDate() <= 6);
   const SHOW_CHRISTMAS_MARKET = NOW <= new Date('2026-12-20T23:59:59+01:00');
@@ -1185,7 +1185,7 @@
     const heroImg = heroSec.querySelector('img[alt="Atrakcje Mazury"]');
     if (heroImg) {
       if (!heroImg.dataset.summerSrc) heroImg.dataset.summerSrc = heroImg.getAttribute('src') || asset('/images/attractions/gizycko-hero.webp');
-      heroImg.src = activeSeasonTab === 'winter' ? asset('/images/winter/jezioro-zima-mazury.webp') : heroImg.dataset.summerSrc;
+      heroImg.src = activeSeasonTab === 'winter' ? asset('/images/winter/hero-04.webp') : heroImg.dataset.summerSrc;
     }
 
     const heroH1 = heroSec.querySelector('h1');

@@ -286,8 +286,12 @@ html.dark .mh-w-luksus-enhanced > div.bg-gradient-to-b {
 
 /* ---------- 2C. HOUSEBOAT / CZARTER WINTER HERO BACKGROUND (FRONT CARD KEPT INTACT) ---------- */
 .mh-w-czarter-enhanced > div:first-child {
-  opacity: 0.42 !important;
-  filter: saturate(0.95) contrast(1.04);
+  opacity: 0.90 !important;
+  filter: saturate(1.06) contrast(1.04) brightness(1.02);
+}
+
+.mh-w-czarter-enhanced > div:first-child img {
+  object-position: center 62% !important;
 }
 
 .mh-w-czarter-enhanced::before {
@@ -296,7 +300,12 @@ html.dark .mh-w-luksus-enhanced > div.bg-gradient-to-b {
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(7, 18, 32, 0.72) 0%, rgba(7, 18, 32, 0.46) 50%, rgba(7, 18, 32, 0.8) 100%);
+  background: linear-gradient(180deg, rgba(7, 19, 36, 0.42) 0%, rgba(7, 19, 36, 0.16) 46%, rgba(7, 19, 36, 0.48) 100%);
+}
+
+.mh-w-czarter-enhanced h2,
+.mh-w-czarter-enhanced p {
+  text-shadow: 0 2px 14px rgba(5, 14, 28, 0.72);
 }
 
 /* Clean seasonal title replacement inside React's H1 without fighting React's typewriter state */
