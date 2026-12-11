@@ -1,0 +1,1235 @@
+/* ==========================================================================
+   MAZURY.HOLIDAY — Sezon Zimowo-Świąteczny 2026/27 (Reversible Overlay)
+   Spójny z estetyką Stranda Residence / Mazury.Holiday:
+   Playfair Display + Open Sans, głęboki granat zimowy (#091524), ciepłe złoto (#F59E0B)
+   Modern Web Guidance:
+   - content-visibility: auto + contain-intrinsic-size dla optymalizacji renderu
+   - Native <dialog closedby="any"> z @starting-style, overlay, transition-behavior: allow-discrete
+   - Pełne poszanowanie prefers-reduced-motion oraz trybu jasnego/ciemnego (html.dark)
+   ========================================================================== */
+
+:root {
+  --mh-w-navy: #081423;
+  --mh-w-navy-card: #0f2035;
+  --mh-w-navy-soft: #132842;
+  --mh-w-gold: #f59e0b;
+  --mh-w-gold-soft: #fcd34d;
+  --mh-w-ice: #e0f2fe;
+  --mh-w-border-dark: rgba(255, 255, 255, 0.12);
+  --mh-w-border-light: #e2e8f0;
+}
+
+/* ---------- 1. NAVBAR LOGO SHARPNESS (NO TOP RIBBON, NO FAIRY LIGHTS) ---------- */
+/* Zero blurry drop-shadow on logo — crisp vector logo-poziom-white.svg is swapped directly in JS */
+body.mh-winter-active nav img[alt="Mazury.Holiday"] {
+  filter: none !important;
+}
+
+@media (max-width: 767px) {
+  .mh-w-hero-badge { font-size: 10px; letter-spacing: 0.08em; padding: 5px 12px; }
+}
+
+/* ---------- 2. HERO DAY / NIGHT WINTER CROSSFADE, SUBTLE NIGHT SNOW & SMILING SNOWFLAKE ---------- */
+.mh-w-hero-enhanced > div:first-child img[alt="Mazury Landscape"] {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+.mh-w-hero-slides {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  background: #071321;
+}
+
+.mh-w-hero-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity;
+}
+
+.mh-w-hero-slide.is-active {
+  opacity: 1;
+  z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mh-w-hero-slide {
+    transition: opacity 0.15s ease;
+  }
+}
+
+.mh-w-hero-enhanced > div.relative.z-10 {
+  margin-top: 24px !important;
+  padding-bottom: 68px !important;
+}
+
+@media (max-width: 767px) {
+  .mh-w-hero-enhanced > div.relative.z-10 {
+    margin-top: 32px !important;
+    padding-bottom: 76px !important;
+  }
+}
+
+/* Adaptive editorial scrim: crisp white text & logo legibility across both Sunny Winter Day & Winter Night */
+.mh-w-hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 68% 55% at 50% 46%, rgba(8, 20, 35, 0.22) 0%, rgba(7, 17, 30, 0.12) 55%, rgba(5, 13, 24, 0.52) 100%),
+    linear-gradient(180deg, rgba(6, 16, 30, 0.62) 0%, rgba(7, 18, 32, 0.22) 26%, rgba(7, 18, 32, 0.26) 72%, rgba(5, 13, 24, 0.72) 100%);
+  transition: background 0.6s ease;
+}
+
+.mh-w-hero-enhanced[data-slide-tone="bright"] .mh-w-hero-scrim {
+  background:
+    radial-gradient(ellipse 62% 46% at 50% 45%, rgba(7, 18, 32, 0.36) 0%, rgba(7, 18, 32, 0.14) 58%, rgba(5, 13, 24, 0.36) 100%),
+    linear-gradient(180deg, rgba(6, 16, 30, 0.58) 0%, rgba(7, 18, 32, 0.14) 24%, rgba(7, 18, 32, 0.12) 74%, rgba(5, 13, 24, 0.62) 100%);
+}
+
+/* Ultra-delicate Night-Only Snowfall (pure CSS compositor transform, 0% CPU canvas, visible ONLY in html.dark) */
+.mh-w-night-snow {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.85s ease;
+}
+
+html.dark .mh-w-night-snow {
+  opacity: 1;
+}
+
+.mh-w-flake {
+  position: absolute;
+  top: -12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.92) 0%, rgba(224, 242, 254, 0.42) 58%, rgba(255, 255, 255, 0) 100%);
+  will-change: transform;
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.dark .mh-w-flake {
+    animation-name: mh-w-snow-drift;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-play-state: running;
+  }
+
+  @keyframes mh-w-snow-drift {
+    0% {
+      transform: translate3d(0, -4vh, 0);
+    }
+    50% {
+      transform: translate3d(var(--mh-sway, 16px), 52vh, 0);
+    }
+    100% {
+      transform: translate3d(calc(var(--mh-sway, 16px) * -0.6), 108vh, 0);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mh-w-night-snow {
+    display: none;
+  }
+}
+
+/* ---------- 2B. "LUKSUS TKWI W SZCZEGÓŁACH" DAY / NIGHT WINTER CROSSFADE ---------- */
+.mh-w-luksus-enhanced img[src*="DJI_0017_optimized"] {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+.mh-w-luksus-slides {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: #071321;
+  pointer-events: none;
+}
+
+.mh-w-luksus-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity;
+}
+
+.mh-w-luksus-slide.is-active {
+  opacity: 1;
+  z-index: 1;
+}
+
+.mh-w-luksus-enhanced > div.bg-gradient-to-b {
+  background: linear-gradient(180deg, rgba(8, 20, 35, 0.72) 0%, rgba(8, 20, 35, 0.42) 50%, rgba(8, 20, 35, 0.76) 100%) !important;
+  transition: background 0.6s ease;
+}
+
+html.dark .mh-w-luksus-enhanced > div.bg-gradient-to-b {
+  background: linear-gradient(180deg, rgba(6, 14, 26, 0.62) 0%, rgba(6, 14, 26, 0.32) 50%, rgba(6, 14, 26, 0.68) 100%) !important;
+}
+
+.mh-w-luksus-enhanced .grid > div {
+  background: rgba(8, 20, 35, 0.64) !important;
+  backdrop-filter: blur(10px);
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+/* ---------- 2C. HOUSEBOAT / CZARTER WINTER HERO BACKGROUND (FRONT CARD KEPT INTACT) ---------- */
+.mh-w-czarter-enhanced > div:first-child {
+  opacity: 0.42 !important;
+  filter: saturate(0.95) contrast(1.04);
+}
+
+.mh-w-czarter-enhanced::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(7, 18, 32, 0.72) 0%, rgba(7, 18, 32, 0.46) 50%, rgba(7, 18, 32, 0.8) 100%);
+}
+
+.mh-w-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 15px;
+  margin-bottom: 12px;
+  border-radius: 999px;
+  background: rgba(8, 20, 35, 0.68);
+  border: 1px solid rgba(245, 158, 11, 0.55);
+  backdrop-filter: blur(8px);
+  color: #fef3c7;
+  font-family: var(--font-open-sans, 'Open Sans', system-ui, sans-serif);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+}
+
+/* Clean seasonal title replacement inside React's H1 without fighting React's typewriter state */
+.mh-w-hero-h1 {
+  min-height: auto !important;
+  margin-bottom: 8px !important;
+}
+
+.mh-w-hero-h1 > span.sr-only,
+.mh-w-hero-h1 > span.relative {
+  display: none !important;
+}
+
+.mh-w-hero-title-text {
+  display: inline-block;
+  font-size: clamp(2.15rem, 4.5vw, 4rem);
+  color: #ffffff;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.85), 0 1px 4px rgba(0, 0, 0, 0.92);
+  line-height: 1.1;
+}
+
+.mh-w-hero-sub-original {
+  display: none !important;
+}
+
+.mh-w-hero-subtitle {
+  margin: 0 auto 22px;
+  max-width: 680px;
+  font-size: clamp(0.92rem, 1.4vw, 1.15rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  color: #f8fafc;
+  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.95), 0 1px 4px rgba(0, 0, 0, 0.95);
+}
+
+.mh-w-hero-winter-pill .mh-w-pill-label {
+  white-space: nowrap;
+}
+
+/* Natural position for smiling golden scroll-down snowflake */
+.mh-w-hero-enhanced > button.mh-w-scroll-btn {
+  bottom: 28px !important;
+  z-index: 20 !important;
+}
+
+@media (max-width: 767px) {
+  .mh-w-hero-enhanced > button.mh-w-scroll-btn {
+    bottom: 24px !important;
+  }
+}
+
+.mh-w-scroll-flake {
+  width: 46px;
+  height: 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 0 12px rgba(245, 158, 11, 0.65));
+}
+
+.mh-w-scroll-flake svg {
+  width: 46px;
+  height: 46px;
+  overflow: visible;
+}
+
+.mh-w-flake-rays {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mh-w-flake-rays {
+    animation: mh-w-spin 22s linear infinite;
+  }
+  .mh-w-scroll-flake {
+    animation: mh-w-float 3.4s ease-in-out infinite;
+  }
+  @keyframes mh-w-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes mh-w-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(3px); }
+  }
+}
+
+/* ---------- 3. HOMEPAGE WINTER ATTRACTIONS SECTION (#zima-atrakcje) — LIGHT/DARK HARMONIZED ---------- */
+.mh-w-section {
+  position: relative;
+  padding: clamp(3.75rem, 6vw, 5.5rem) 1rem;
+  background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 55%, #f8fafc 100%);
+  color: #0f172a;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+  scroll-margin-top: 96px;
+  content-visibility: auto;
+  contain-intrinsic-size: auto none auto 980px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+html.dark .mh-w-section {
+  background: linear-gradient(180deg, #071321 0%, #0d1f35 55%, #071321 100%);
+  color: #f8fafc;
+  border-top-color: rgba(245, 158, 11, 0.22);
+  border-bottom-color: rgba(245, 158, 11, 0.22);
+}
+
+.mh-w-container {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+}
+
+.mh-w-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 2.5rem;
+  margin-bottom: 2rem;
+}
+
+.mh-w-head__left {
+  max-width: 680px;
+}
+
+.mh-w-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-open-sans, 'Open Sans', system-ui, sans-serif);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mh-w-gold);
+  margin: 0 0 10px;
+}
+
+.mh-w-title {
+  margin: 0;
+  font-family: var(--font-playfair, 'Playfair Display', Georgia, serif);
+  font-size: clamp(1.9rem, 3.2vw, 2.85rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: #0f172a;
+}
+
+html.dark .mh-w-title {
+  color: #ffffff;
+}
+
+.mh-w-title span {
+  color: #d97706;
+}
+
+html.dark .mh-w-title span {
+  color: var(--mh-w-gold);
+}
+
+.mh-w-lead {
+  margin: 12px 0 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #475569;
+}
+
+html.dark .mh-w-lead {
+  color: #cbd5e1;
+}
+
+/* Filter Chips */
+.mh-w-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 1.75rem;
+}
+
+.mh-w-chip {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+html.dark .mh-w-chip {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.05);
+  color: #cbd5e1;
+}
+
+.mh-w-chip:hover {
+  border-color: #d97706;
+  color: #0f172a;
+}
+
+html.dark .mh-w-chip:hover {
+  border-color: rgba(245, 158, 11, 0.65);
+  color: #ffffff;
+}
+
+.mh-w-chip.is-active {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #ffffff;
+}
+
+html.dark .mh-w-chip.is-active {
+  background: var(--mh-w-gold);
+  border-color: var(--mh-w-gold);
+  color: #091524;
+}
+
+/* Cards Grid */
+.mh-w-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+@media (max-width: 1024px) {
+  .mh-w-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 680px) {
+  .mh-w-grid { grid-template-columns: 1fr; }
+}
+
+.mh-w-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 18px 36px -22px rgba(15, 23, 42, 0.2);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+html.dark .mh-w-card {
+  background: var(--mh-w-navy-card);
+  border-color: var(--mh-w-border-dark);
+  box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.55);
+}
+
+.mh-w-card[hidden] {
+  display: none;
+}
+
+.mh-w-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(245, 158, 11, 0.55);
+  box-shadow: 0 24px 48px -22px rgba(15, 23, 42, 0.28);
+}
+
+html.dark .mh-w-card:hover {
+  box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.72);
+}
+
+.mh-w-card__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #0c1a2c;
+}
+
+.mh-w-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s ease;
+}
+
+.mh-w-card:hover .mh-w-card__media img {
+  transform: scale(1.05);
+}
+
+.mh-w-card__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(7, 19, 33, 0.14) 0%, rgba(7, 19, 33, 0) 45%, rgba(7, 19, 33, 0.72) 100%);
+  pointer-events: none;
+}
+
+.mh-w-card__badges {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.mh-w-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  backdrop-filter: blur(8px);
+}
+
+.mh-w-badge--cat {
+  background: rgba(8, 20, 35, 0.78);
+  color: #fef3c7;
+  border: 1px solid rgba(245, 158, 11, 0.45);
+}
+
+.mh-w-badge--event {
+  background: rgba(180, 83, 9, 0.92);
+  color: #ffffff;
+  border: 1px solid rgba(253, 224, 71, 0.65);
+}
+
+.mh-w-badge--dist {
+  background: rgba(8, 20, 35, 0.78);
+  color: #e0f2fe;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.mh-w-card__body {
+  padding: 20px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 10px;
+}
+
+.mh-w-card__title {
+  margin: 0;
+  font-family: var(--font-playfair, 'Playfair Display', Georgia, serif);
+  font-size: 1.28rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #0f172a;
+}
+
+html.dark .mh-w-card__title {
+  color: #ffffff;
+}
+
+.mh-w-card__desc {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #475569;
+}
+
+html.dark .mh-w-card__desc {
+  color: #cbd5e1;
+}
+
+.mh-w-card__meta {
+  margin: auto 0 0;
+  padding-top: 12px;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.82rem;
+  color: #64748b;
+}
+
+html.dark .mh-w-card__meta {
+  border-top-color: rgba(255, 255, 255, 0.1);
+  color: #94a3b8;
+}
+
+.mh-w-card__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: #b45309;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+html.dark .mh-w-card__btn {
+  color: var(--mh-w-gold-soft);
+}
+
+.mh-w-card__btn:hover {
+  color: #0f172a;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+html.dark .mh-w-card__btn:hover {
+  color: #ffffff;
+}
+
+/* Section Footer CTA */
+.mh-w-foot {
+  margin-top: 2.25rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+}
+
+html.dark .mh-w-foot {
+  border-top-color: rgba(255, 255, 255, 0.12);
+}
+
+.mh-w-foot__note {
+  margin: 0;
+  font-size: 0.86rem;
+  color: #64748b;
+  max-width: 62ch;
+}
+
+html.dark .mh-w-foot__note {
+  color: #94a3b8;
+}
+
+.mh-w-foot__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.mh-w-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.mh-w-cta--gold {
+  background: var(--mh-w-gold);
+  border: 1px solid var(--mh-w-gold);
+  color: #081423;
+}
+
+.mh-w-cta--gold:hover {
+  background: #fbbf24;
+  border-color: #fbbf24;
+}
+
+.mh-w-cta--ghost {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #0f172a;
+}
+
+html.dark .mh-w-cta--ghost {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+}
+
+.mh-w-cta--ghost:hover {
+  background: #f8fafc;
+  border-color: #d97706;
+}
+
+html.dark .mh-w-cta--ghost:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(245, 158, 11, 0.65);
+}
+
+/* ---------- 4. /ATRAKCJE/ SEASONAL SWITCHER & LIGHT/DARK CARDS ---------- */
+.mh-w-atrakcje-hero img[alt="Atrakcje Mazury"] {
+  transition: opacity 0.35s ease;
+}
+
+.mh-w-season-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 36px;
+  scroll-margin-top: 145px;
+  padding: 18px 22px;
+  border-radius: 20px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+html.dark .mh-w-season-bar {
+  background: #0f172a;
+  border-color: #1e293b;
+}
+
+.mh-w-season-bar__info h2 {
+  margin: 0;
+  font-family: var(--font-playfair, 'Playfair Display', Georgia, serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+html.dark .mh-w-season-bar__info h2 {
+  color: #ffffff;
+}
+
+.mh-w-season-bar__info p {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  color: #475569;
+}
+
+html.dark .mh-w-season-bar__info p {
+  color: #94a3b8;
+}
+
+.mh-w-segmented {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  gap: 4px;
+}
+
+html.dark .mh-w-segmented {
+  background: #1e293b;
+}
+
+.mh-w-seg-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: #334155;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+html.dark .mh-w-seg-btn {
+  color: #cbd5e1;
+}
+
+.mh-w-seg-btn.is-active {
+  background: #091524;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(9, 21, 36, 0.2);
+}
+
+html.dark .mh-w-seg-btn.is-active {
+  background: var(--mh-w-gold);
+  color: #091524;
+}
+
+/* 2-Column Editorial Winter Grid on /atrakcje/ (matches existing rounded-3xl cards!) */
+.mh-w-page-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px;
+}
+
+@media (max-width: 767px) {
+  .mh-w-page-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+}
+
+.mh-w-page-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 18px 36px -22px rgba(15, 23, 42, 0.25);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+html.dark .mh-w-page-card {
+  background: #0f172a;
+  border-color: #1e293b;
+}
+
+.mh-w-page-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 48px -22px rgba(15, 23, 42, 0.35);
+}
+
+.mh-w-page-card__body {
+  padding: 26px 28px 28px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 12px;
+}
+
+.mh-w-page-card__title {
+  margin: 0;
+  font-family: var(--font-playfair, 'Playfair Display', Georgia, serif);
+  font-size: 1.55rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #0f172a;
+}
+
+html.dark .mh-w-page-card__title {
+  color: #ffffff;
+}
+
+.mh-w-page-card__desc {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.62;
+  color: #475569;
+}
+
+html.dark .mh-w-page-card__desc {
+  color: #cbd5e1;
+}
+
+.mh-w-page-card__facts {
+  margin: 4px 0 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 14px;
+  font-size: 0.83rem;
+}
+
+html.dark .mh-w-page-card__facts {
+  background: #1e293b;
+  border-color: #334155;
+}
+
+.mh-w-page-card__facts dt {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #64748b;
+}
+
+html.dark .mh-w-page-card__facts dt {
+  color: #94a3b8;
+}
+
+.mh-w-page-card__facts dd {
+  margin: 2px 0 0;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+html.dark .mh-w-page-card__facts dd {
+  color: #f8fafc;
+}
+
+.mh-w-page-card__foot {
+  margin-top: auto;
+  padding-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mh-w-page-card__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid #d97706;
+  background: rgba(245, 158, 11, 0.12);
+  color: #b45309;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+html.dark .mh-w-page-card__btn {
+  color: #fcd34d;
+  border-color: rgba(245, 158, 11, 0.55);
+}
+
+.mh-w-page-card__btn:hover {
+  background: var(--mh-w-gold);
+  color: #081423;
+}
+
+/* Honest Winter Advisory Box + Collapsible Photo Credits */
+.mh-w-advisory {
+  margin-top: 40px;
+  padding: 22px 26px;
+  border-radius: 20px;
+  background: #fffbeb;
+  border: 1px solid #fcd34d;
+  color: #78350f;
+}
+
+html.dark .mh-w-advisory {
+  background: rgba(245, 158, 11, 0.08);
+  border-color: rgba(245, 158, 11, 0.35);
+  color: #fde68a;
+}
+
+.mh-w-advisory h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-playfair, 'Playfair Display', Georgia, serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: inherit;
+}
+
+.mh-w-advisory ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.mh-w-credits {
+  margin-top: 20px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  font-size: 0.82rem;
+  color: #475569;
+}
+
+html.dark .mh-w-credits {
+  background: #0f172a;
+  border-color: #1e293b;
+  color: #94a3b8;
+}
+
+.mh-w-credits summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+html.dark .mh-w-credits summary {
+  color: #e2e8f0;
+}
+
+.mh-w-credits ul {
+  margin: 10px 0 0;
+  padding-left: 1.2rem;
+  line-height: 1.55;
+}
+
+.mh-w-credits a {
+  color: #b45309;
+  text-decoration: underline;
+}
+
+html.dark .mh-w-credits a {
+  color: #fcd34d;
+}
+
+.mh-w-summer-pill {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 5;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.88);
+  border: 1px solid rgba(251, 191, 36, 0.72);
+  color: #fef3c7;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+/* ---------- 5. NATIVE <dialog closedby="any"> DETAIL MODAL (MWG TOP-LAYER) ---------- */
+dialog.mh-w-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.mh-w-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgba(4, 12, 24, 0);
+  backdrop-filter: blur(0px);
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 0.22s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+dialog.mh-w-dialog {
+  width: min(640px, calc(100vw - 2rem));
+  max-height: min(90dvh, 780px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  border-radius: 22px;
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 28px 70px -16px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.22s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.mh-w-dialog { transform: translateY(10px) scale(0.97); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.mh-w-dialog,
+  dialog.mh-w-dialog::backdrop { transition-duration: 0.08s; }
+}
+
+html.dark dialog.mh-w-dialog {
+  background: #0d1b2d;
+  color: #f8fafc;
+}
+
+dialog.mh-w-dialog[open]:where(:not([data-closing])) {
+  opacity: 1;
+  @starting-style { opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateY(0) scale(1);
+    @starting-style { transform: translateY(10px) scale(0.97); }
+  }
+  &::backdrop {
+    background-color: rgba(4, 12, 24, 0.68);
+    backdrop-filter: blur(4px);
+    @starting-style {
+      background-color: rgba(4, 12, 24, 0);
+      backdrop-filter: blur(0px);
+    }
+  }
+}
+
+.mh-w-dialog__media {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+  background: #081423;
+}
+
+.mh-w-dialog__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mh-w-dialog__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(8, 20, 35, 0.78);
+  color: #ffffff;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mh-w-dialog__close:hover {
+  background: var(--mh-w-gold);
+  color: #081423;
+  border-color: var(--mh-w-gold);
+}
+
+.mh-w-dialog__body {
+  padding: 22px 26px 24px;
+  max-height: calc(min(90dvh, 780px) - 220px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mh-w-dialog__kicker {
+  margin: 0;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #d97706;
+}
+
+html.dark .mh-w-dialog__kicker { color: var(--mh-w-gold-soft); }
+
+.mh-w-dialog__title {
+  margin: 0;
+  font-family: var(--font-playfair, 'Playfair Display', Georgia, serif);
+  font-size: 1.55rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.mh-w-dialog__desc {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: #475569;
+}
+
+html.dark .mh-w-dialog__desc { color: #cbd5e1; }
+
+.mh-w-dialog__grid {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+}
+
+html.dark .mh-w-dialog__grid {
+  background: #13253d;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.mh-w-dialog__grid dt {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #64748b;
+}
+
+html.dark .mh-w-dialog__grid dt { color: #94a3b8; }
+
+.mh-w-dialog__grid dd {
+  margin: 2px 0 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.mh-w-dialog__tip {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(245, 158, 11, 0.12);
+  border-left: 3px solid var(--mh-w-gold);
+  font-size: 0.87rem;
+  line-height: 1.5;
+  color: #78350f;
+}
+
+html.dark .mh-w-dialog__tip { color: #fde68a; }
+
+.mh-w-dialog__foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #e2e8f0;
+}
+
+html.dark .mh-w-dialog__foot { border-top-color: rgba(255, 255, 255, 0.12); }
+
+@media (max-width: 540px) {
+  .mh-w-page-card__facts,
+  .mh-w-dialog__grid { grid-template-columns: 1fr; }
+}
