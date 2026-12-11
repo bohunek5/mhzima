@@ -25,11 +25,13 @@ body.mh-winter-active nav img[alt="Mazury.Holiday"] {
   filter: none !important;
 }
 
-@media (max-width: 767px) {
-  .mh-w-hero-badge { font-size: 10px; letter-spacing: 0.08em; padding: 5px 12px; }
+/* ---------- 2. HERO DAY / NIGHT WINTER CROSSFADE, SUBTLE NIGHT SNOW & SMILING SNOWFLAKE ---------- */
+.mh-w-hero-enhanced {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 600px;
 }
 
-/* ---------- 2. HERO DAY / NIGHT WINTER CROSSFADE, SUBTLE NIGHT SNOW & SMILING SNOWFLAKE ---------- */
 main > section:first-of-type > div:first-child {
   background: #071321;
 }
@@ -54,9 +56,16 @@ html.dark main > section:first-of-type > div:first-child img[alt="Mazury Landsca
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: 50% 50%;
   opacity: 0;
   transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 767px) {
+  .mh-w-hero-slide {
+    /* Shift slightly left on portrait phones so BOTH Stranda Residence buildings AND Port Stranda piers sit centered */
+    object-position: 46% 50%;
+  }
 }
 
 .mh-w-hero-slide.is-active {
@@ -70,34 +79,112 @@ html.dark main > section:first-of-type > div:first-child img[alt="Mazury Landsca
   }
 }
 
+/* Open-center hero layout: H1 + subtitle over upper winter sky, clear panoramic window over Stranda & marina, 3 CTAs over frozen lake ice */
 .mh-w-hero-enhanced > div.relative.z-10 {
-  margin-top: 24px !important;
-  padding-bottom: 68px !important;
+  height: 100%;
+  margin-top: 0 !important;
+  padding-top: clamp(98px, 12dvh, 134px) !important;
+  padding-bottom: clamp(18px, 2.5dvh, 28px) !important;
+  justify-content: flex-start !important;
 }
 
 @media (max-width: 767px) {
   .mh-w-hero-enhanced > div.relative.z-10 {
-    margin-top: 32px !important;
-    padding-bottom: 76px !important;
+    padding-top: clamp(88px, 10.8dvh, 106px) !important;
+    padding-bottom: clamp(14px, 2.2dvh, 22px) !important;
   }
 }
 
-/* Adaptive editorial scrim: crisp white text & logo legibility across both Sunny Winter Day & Winter Night */
+/* Push 3 CTA buttons down onto the lower frozen lake zone so Stranda Residence & winter marina stay unobstructed */
+.mh-w-hero-cta-group {
+  margin-top: auto !important;
+  margin-bottom: 12px !important;
+  gap: 10px !important;
+}
+
+.mh-w-hero-cta-group > a {
+  background: rgba(8, 21, 38, 0.62) !important;
+  border-color: rgba(255, 255, 255, 0.36) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 10px 26px rgba(4, 12, 24, 0.34) !important;
+}
+
+.mh-w-hero-cta-group > a:hover {
+  background: rgba(12, 30, 52, 0.78) !important;
+  border-color: rgba(255, 255, 255, 0.68) !important;
+}
+
+.mh-w-hero-cta-group > a:first-child {
+  background: rgba(12, 27, 46, 0.76) !important;
+  border-color: #f59e0b !important;
+  box-shadow: 0 10px 28px rgba(245, 158, 11, 0.22), 0 8px 22px rgba(4, 12, 24, 0.42) !important;
+}
+
+.mh-w-hero-cta-group > a:first-child:hover {
+  background: rgba(245, 158, 11, 0.26) !important;
+}
+
+@media (min-width: 768px) {
+  .mh-w-hero-cta-group {
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 14px !important;
+    margin-bottom: 16px !important;
+  }
+  .mh-w-hero-cta-group > a {
+    width: auto !important;
+    min-width: 214px;
+    max-width: 264px !important;
+    padding: 11px 22px !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .mh-w-hero-cta-group {
+    gap: 9px !important;
+    margin-bottom: 8px !important;
+  }
+  .mh-w-hero-cta-group > a {
+    max-width: 266px !important;
+    padding: 9px 18px !important;
+    font-size: 0.9rem !important;
+  }
+}
+
+.mh-w-scroll-wrap {
+  margin-top: 6px !important;
+}
+
+/* Adaptive editorial scrim: top & bottom contrast ONLY — keep middle band (Stranda & port) crystal-clear! */
 .mh-w-hero-scrim {
   position: absolute;
   inset: 0;
   z-index: 3;
   pointer-events: none;
-  background:
-    radial-gradient(ellipse 68% 55% at 50% 46%, rgba(8, 20, 35, 0.22) 0%, rgba(7, 17, 30, 0.12) 55%, rgba(5, 13, 24, 0.52) 100%),
-    linear-gradient(180deg, rgba(6, 16, 30, 0.62) 0%, rgba(7, 18, 32, 0.22) 26%, rgba(7, 18, 32, 0.26) 72%, rgba(5, 13, 24, 0.72) 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(6, 16, 30, 0.62) 0%,
+    rgba(6, 16, 30, 0.36) 22%,
+    rgba(7, 18, 32, 0.04) 36%,
+    rgba(7, 18, 32, 0.0) 58%,
+    rgba(6, 16, 30, 0.34) 74%,
+    rgba(5, 13, 24, 0.68) 100%
+  );
   transition: background 0.6s ease;
 }
 
 .mh-w-hero-enhanced[data-slide-tone="bright"] .mh-w-hero-scrim {
-  background:
-    radial-gradient(ellipse 62% 46% at 50% 45%, rgba(7, 18, 32, 0.36) 0%, rgba(7, 18, 32, 0.14) 58%, rgba(5, 13, 24, 0.36) 100%),
-    linear-gradient(180deg, rgba(6, 16, 30, 0.58) 0%, rgba(7, 18, 32, 0.14) 24%, rgba(7, 18, 32, 0.12) 74%, rgba(5, 13, 24, 0.62) 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(6, 16, 30, 0.54) 0%,
+    rgba(7, 18, 32, 0.34) 23%,
+    rgba(7, 18, 32, 0.02) 37%,
+    rgba(7, 18, 32, 0.0) 59%,
+    rgba(6, 17, 32, 0.28) 74%,
+    rgba(5, 14, 26, 0.62) 100%
+  );
 }
 
 /* Ultra-delicate Night-Only Snowfall (pure CSS compositor transform, 0% CPU canvas, visible ONLY in html.dark) */
@@ -212,28 +299,10 @@ html.dark .mh-w-luksus-enhanced > div.bg-gradient-to-b {
   background: linear-gradient(180deg, rgba(7, 18, 32, 0.72) 0%, rgba(7, 18, 32, 0.46) 50%, rgba(7, 18, 32, 0.8) 100%);
 }
 
-.mh-w-hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 5px 15px;
-  margin-bottom: 12px;
-  border-radius: 999px;
-  background: rgba(8, 20, 35, 0.78);
-  border: 1px solid rgba(245, 158, 11, 0.55);
-  color: #fef3c7;
-  font-family: var(--font-open-sans, 'Open Sans', system-ui, sans-serif);
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
-}
-
 /* Clean seasonal title replacement inside React's H1 without fighting React's typewriter state */
 .mh-w-hero-h1 {
   min-height: auto !important;
-  margin-bottom: 8px !important;
+  margin-bottom: 6px !important;
 }
 
 .mh-w-hero-h1 > span.sr-only,
@@ -243,10 +312,11 @@ html.dark .mh-w-luksus-enhanced > div.bg-gradient-to-b {
 
 .mh-w-hero-title-text {
   display: inline-block;
-  font-size: clamp(2.15rem, 4.5vw, 4rem);
+  font-size: clamp(1.95rem, 1.15rem + 3vw, 3.85rem);
   color: #ffffff;
-  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.85), 0 1px 4px rgba(0, 0, 0, 0.92);
-  line-height: 1.1;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.78), 0 1px 4px rgba(0, 0, 0, 0.88);
+  line-height: 1.08;
+  text-wrap: balance;
 }
 
 .mh-w-hero-sub-original {
@@ -254,35 +324,32 @@ html.dark .mh-w-luksus-enhanced > div.bg-gradient-to-b {
 }
 
 .mh-w-hero-subtitle {
-  margin: 0 auto 22px;
-  max-width: 680px;
-  font-size: clamp(0.92rem, 1.4vw, 1.15rem);
+  margin: 4px auto 0;
+  max-width: 60ch;
+  font-size: clamp(0.88rem, 0.72rem + 0.55vw, 1.12rem);
   font-weight: 600;
-  letter-spacing: 0.04em;
-  line-height: 1.5;
+  letter-spacing: 0.03em;
+  line-height: 1.45;
   color: #f8fafc;
-  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.95), 0 1px 4px rgba(0, 0, 0, 0.95);
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.88), 0 1px 4px rgba(0, 0, 0, 0.92);
+  text-wrap: balance;
 }
 
 .mh-w-hero-winter-pill .mh-w-pill-label {
   white-space: nowrap;
 }
 
+.mh-w-hero-winter-pill svg {
+  width: 16px !important;
+  height: 16px !important;
+  display: block;
+  flex-shrink: 0;
+}
+
 /* Natural position for smiling golden scroll-down snowflake */
-.mh-w-hero-enhanced > button.mh-w-scroll-btn {
-  bottom: 28px !important;
-  z-index: 20 !important;
-}
-
-@media (max-width: 767px) {
-  .mh-w-hero-enhanced > button.mh-w-scroll-btn {
-    bottom: 24px !important;
-  }
-}
-
 .mh-w-scroll-flake {
-  width: 46px;
-  height: 46px;
+  width: 44px;
+  height: 44px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -290,9 +357,17 @@ html.dark .mh-w-luksus-enhanced > div.bg-gradient-to-b {
 }
 
 .mh-w-scroll-flake svg {
-  width: 46px;
-  height: 46px;
+  width: 44px;
+  height: 44px;
   overflow: visible;
+}
+
+@media (max-width: 767px) {
+  .mh-w-scroll-flake,
+  .mh-w-scroll-flake svg {
+    width: 38px;
+    height: 38px;
+  }
 }
 
 .mh-w-flake-rays {

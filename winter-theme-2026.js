@@ -53,9 +53,8 @@
       playBtn: 'Auto',
       prevSlide: 'Poprzednie tło',
       nextSlide: 'Następne tło',
-      heroBadge: IS_HOLIDAY_PHASE ? 'Zima i Święta 2026/27 · Mazury całoroczne' : 'Zima i Ferie 2026/27 · Mazury całoroczne',
       heroTitle: IS_HOLIDAY_PHASE ? 'Zima i Święta na Mazurach' : 'Zima i Ferie na Mazurach',
-      heroSub: 'Ciepłe apartamenty i domki nad jeziorami, baseny z saunami w okolicy oraz zimowy spokój bez letnich tłumów',
+      heroSub: 'Całoroczne apartamenty z jacuzzi i domki nad jeziorami — cisza i zimowy spokój',
       heroWinterBtn: 'Zimowe atrakcje',
       secKicker: 'Sezon zimowy 2026/27 · Giżycko · Mikołajki · Ryn · Fuleda',
       secTitleA: 'Zima na Mazurach — ',
@@ -68,7 +67,7 @@
       detailsBtn: 'Szczegóły i dojazd →',
       allAttractionsBtn: 'Wszystkie zimowe atrakcje (8) →',
       bookWinterBtn: 'Sprawdź wolne terminy na zimę',
-      footNote: 'Wszystkie podane miejsca zweryfikowano pod kątem sezonu zimowego 2026/27. W przypadku stoków narciarskich i bojerów aktualne warunki zależą od temperatur i mrozu.',
+      footNote: 'Wszystkie podane miejsca zweryfikowano pod kątem sezonu zimowego 2026/27. Przed wyjazdem warto potwierdzić bieżące godziny otwarcia obiektów, a przy stokach i bojerach — aktualne warunki pogodowe.',
       pageHeroTitle: 'Atrakcje zimowe na Mazurach',
       pageHeroSub: 'Sprawdzone miejsca czynne zimą 2026/27 w okolicy Giżycka, Mikołajek, Rynu i Fuledy',
       seasonBarTitle: 'Wybierz porę roku',
@@ -99,9 +98,8 @@
       playBtn: 'Auto',
       prevSlide: 'Previous scene',
       nextSlide: 'Next scene',
-      heroBadge: IS_HOLIDAY_PHASE ? 'Winter & Holidays 2026/27 · Year-Round Masuria' : 'Winter Getaway 2026/27 · Year-Round Masuria',
       heroTitle: IS_HOLIDAY_PHASE ? 'Winter & Holidays in Masuria' : 'Winter Getaway in Masuria',
-      heroSub: 'Warm lakefront apartments and cottages, nearby pools & saunas, and peaceful winter trails away from summer crowds',
+      heroSub: 'Year-round lakefront apartments with jacuzzi and cottages — peaceful winter escape',
       heroWinterBtn: 'Winter attractions',
       secKicker: 'Winter 2026/27 · Giżycko · Mikołajki · Ryn · Fuleda',
       secTitleA: 'Winter in Masuria — ',
@@ -145,9 +143,8 @@
       playBtn: 'Auto',
       prevSlide: 'Vorheriges Motiv',
       nextSlide: 'Nächstes Motiv',
-      heroBadge: IS_HOLIDAY_PHASE ? 'Winter & Feiertage 2026/27 · Ganzjähriges Masuren' : 'Winterurlaub 2026/27 · Ganzjähriges Masuren',
       heroTitle: IS_HOLIDAY_PHASE ? 'Winter & Weihnachten in Masuren' : 'Winterurlaub in Masuren',
-      heroSub: 'Warme Apartments und Ferienhäuser am See, Bäder & Saunen in der Nähe und ruhige Wintertage ohne Sommertrubel',
+      heroSub: 'Ganzjährige Apartments mit Whirlpool und Ferienhäuser am See — ruhige Wintertage',
       heroWinterBtn: 'Winterattraktionen',
       secKicker: 'Winter 2026/27 · Giżycko · Mikołajki · Ryn · Fuleda',
       secTitleA: 'Winter in Masuren — ',
@@ -191,9 +188,8 @@
       playBtn: 'Auto',
       prevSlide: 'Ankstesnis fonas',
       nextSlide: 'Kitas fonas',
-      heroBadge: 'Žiema ir šventės 2026/27 · Mozūrija ištisus metus',
       heroTitle: 'Žiema ir šventės Mozūrijoje',
-      heroSub: 'Šilti apartamentai ir nameliai prie ežerų, baseinai su pirtimis šalia bei ramus žiemos poilsis',
+      heroSub: 'Apartamentai su sūkurine vonia ir nameliai prie ežerų — ramus žiemos poilsis',
       heroWinterBtn: 'Žiemos pramogos',
       secKicker: 'Žiema 2026/27 · Giżycko · Mikołajki · Ryn · Fuleda',
       secTitleA: 'Žiema Mozūrijoje — ',
@@ -237,9 +233,8 @@
       playBtn: 'Auto',
       prevSlide: 'Předchozí motiv',
       nextSlide: 'Další motiv',
-      heroBadge: 'Zima a svátky 2026/27 · Mazury celoročně',
       heroTitle: 'Zima a svátky na Mazurech',
-      heroSub: 'Teplé apartmány a domky u jezer, bazény se saunami v okolí a klidná zimní dovolená',
+      heroSub: 'Celoroční apartmány s vířivkou a domky u jezer — klidná zimní dovolená',
       heroWinterBtn: 'Zimní atrakce',
       secKicker: 'Zima 2026/27 · Giżycko · Mikołajki · Ryn · Fuleda',
       secTitleA: 'Zima na Mazurech — ',
@@ -614,11 +609,11 @@
     { label: 'Bojery klasy DN', author: 'Raul Kern', lic: 'CC BY-SA 3.0', url: 'https://commons.wikimedia.org/wiki/File:Dn_nasva_0750.jpg' },
   ];
 
-  const SNOWFLAKE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"/><path d="M9.5 4.5 12 7l2.5-2.5"/><path d="M9.5 19.5 12 17l2.5 2.5"/><path d="M4.5 9.5 7 12l-2.5 2.5"/><path d="M19.5 9.5 17 12l2.5 2.5"/></svg>';
+  const SNOWFLAKE_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;display:block;flex-shrink:0;" aria-hidden="true"><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/><line x1="19.07" y1="4.93" x2="4.93" y2="19.07"/><path d="M9.5 4.5 12 7l2.5-2.5"/><path d="M9.5 19.5 12 17l2.5 2.5"/><path d="M4.5 9.5 7 12l-2.5 2.5"/><path d="M19.5 9.5 17 12l2.5 2.5"/></svg>';
 
   // Golden smiling snowflake: outer crystalline arms rotate gently while the warm smiling medallion stays upright
   const SMILING_SNOWFLAKE_SVG = `
-    <svg viewBox="0 0 44 44" fill="none" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44" fill="none" aria-hidden="true">
       <defs>
         <radialGradient id="mh-w-gold-face" cx="42%" cy="35%" r="65%">
           <stop offset="0%" stop-color="#FEF3C7"/>
@@ -1001,17 +996,11 @@
     mountCzarterWinterHero();
     syncThemeBoundScenes();
 
-    // 2) Hero badge + seasonal H1 text (keeps React's typewriter hidden via CSS so zero hydration errors!)
+    // 2) Clean seasonal H1 text (NO duplicate top pill badge; keeps React's typewriter hidden via CSS so zero hydration errors!)
+    hero.querySelectorAll('.mh-w-hero-badge').forEach((el) => el.remove());
     const h1 = hero.querySelector('h1');
     if (h1) {
       h1.classList.add('mh-w-hero-h1');
-      let badge = hero.querySelector('.mh-w-hero-badge');
-      if (!badge) {
-        badge = document.createElement('div');
-        badge.className = 'mh-w-hero-badge';
-        h1.parentElement.insertBefore(badge, h1);
-      }
-      badge.innerHTML = `<span aria-hidden="true">❄</span><span>${copy.heroBadge}</span>`;
 
       let titleSpan = h1.querySelector('.mh-w-hero-title-text');
       if (!titleSpan) {
@@ -1038,8 +1027,11 @@
       }
     }
 
-    // 4) Replace expired tourist-voucher pill with Winter Attractions scroll CTA (matching exact glass style)
+    // 4) Replace expired tourist-voucher pill with Winter Attractions scroll CTA & mark CTA wrapper for lower lake positioning
     const voucherLink = hero.querySelector('a[href*="czekwarmiamazury.pl"]');
+    if (voucherLink?.parentElement) {
+      voucherLink.parentElement.classList.add('mh-w-hero-cta-group');
+    }
     let winterPill = hero.querySelector('.mh-w-hero-winter-pill');
     if (voucherLink && !winterPill) {
       voucherLink.style.display = 'none';
@@ -1047,7 +1039,7 @@
       winterPill.href = '#zima-atrakcje';
       winterPill.className = voucherLink.className + ' mh-w-hero-winter-pill';
       winterPill.innerHTML = `
-        <span class="p-1.5 bg-white/20 rounded-full group-hover:bg-amber-500 group-hover:text-slate-900 transition-colors" style="width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;">
+        <span class="p-1.5 bg-white/20 rounded-full group-hover:bg-amber-500 group-hover:text-slate-900 transition-colors" style="width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;color:#ffffff;flex-shrink:0;">
           ${SNOWFLAKE_SVG}
         </span>
         <span class="mh-w-pill-label"></span>
@@ -1069,6 +1061,7 @@
     const scrollBtn = [...hero.querySelectorAll('button')].find((b) => !b.closest('.mh-w-hero-picker'));
     if (scrollBtn) {
       scrollBtn.classList.add('mh-w-scroll-btn');
+      scrollBtn.parentElement?.classList.add('mh-w-scroll-wrap');
       const sunSvg = scrollBtn.querySelector('svg:not(.mh-w-scroll-flake-svg)');
       if (sunSvg && !scrollBtn.querySelector('.mh-w-scroll-flake')) {
         sunSvg.style.display = 'none';
