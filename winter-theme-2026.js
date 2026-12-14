@@ -32,14 +32,17 @@
 
   const HERO_LOGO_WHITE = asset('/images/winter/logo-poziom-white.svg');
   const HERO_LOGO_DARK = asset('/_next/static/media/logo-poziom.b4158175.svg');
-  const HERO_VER = '?v=20261214-4k';
+  const HERO_VER = '?v=20261214-4k2';
   const HERO_DAY_SRC = asset('/images/winter/stranda-zima-dzien.webp') + HERO_VER;
   const HERO_DAY_1920_SRC = asset('/images/winter/stranda-zima-dzien-1920.webp') + HERO_VER;
   const HERO_NIGHT_SRC = asset('/images/winter/stranda-zima-noc.webp') + HERO_VER;
   const HERO_NIGHT_1920_SRC = asset('/images/winter/stranda-zima-noc-1920.webp') + HERO_VER;
-  const LUKSUS_DAY_SRC = asset('/images/winter/luksus-zima-dzien.webp');
-  const LUKSUS_NIGHT_SRC = asset('/images/winter/luksus-zima-noc.webp');
-  const CZARTER_WINTER_BG_SRC = asset('/images/winter/hero-04.webp');
+  const LUKSUS_DAY_SRC = asset('/images/winter/luksus-zima-dzien.webp') + HERO_VER;
+  const LUKSUS_DAY_1920_SRC = asset('/images/winter/luksus-zima-dzien-1920.webp') + HERO_VER;
+  const LUKSUS_NIGHT_SRC = asset('/images/winter/luksus-zima-noc.webp') + HERO_VER;
+  const LUKSUS_NIGHT_1920_SRC = asset('/images/winter/luksus-zima-noc-1920.webp') + HERO_VER;
+  const CZARTER_WINTER_BG_SRC = asset('/images/winter/hero-04.webp') + HERO_VER;
+  const CZARTER_WINTER_BG_1920_SRC = asset('/images/winter/hero-04-1920.webp') + HERO_VER;
   const NOW = new Date();
   const IS_HOLIDAY_PHASE = NOW.getMonth() === 11 || (NOW.getMonth() === 0 && NOW.getDate() <= 6);
   const SHOW_CHRISTMAS_MARKET = NOW <= new Date('2026-12-20T23:59:59+01:00');
@@ -764,7 +767,7 @@
     const copy = I18N[lang];
     const dlg = ensureDetailDialog();
     const img = dlg.querySelector('#mh-w-dlg-img');
-    img.src = asset(item.image);
+    img.src = asset(item.image) + HERO_VER;
     img.alt = tr(item.title, lang);
     dlg.querySelector('#mh-w-dlg-kicker').textContent = tr(item.badge, lang);
     dlg.querySelector('#mh-w-dlg-title').textContent = tr(item.title, lang);
@@ -927,18 +930,22 @@
 
       const dayImg = document.createElement('img');
       dayImg.src = LUKSUS_DAY_SRC;
+      dayImg.srcset = `${LUKSUS_DAY_1920_SRC} 1920w, ${LUKSUS_DAY_SRC} 3840w`;
+      dayImg.sizes = '100vw';
       dayImg.alt = '';
-      dayImg.width = 1440;
-      dayImg.height = 810;
+      dayImg.width = 3840;
+      dayImg.height = 2160;
       dayImg.loading = 'lazy';
       dayImg.decoding = 'async';
       dayImg.className = 'mh-w-luksus-slide mh-w-luksus-slide--day' + (!dark ? ' is-active' : '');
 
       const nightImg = document.createElement('img');
       nightImg.src = LUKSUS_NIGHT_SRC;
+      nightImg.srcset = `${LUKSUS_NIGHT_1920_SRC} 1920w, ${LUKSUS_NIGHT_SRC} 3840w`;
+      nightImg.sizes = '100vw';
       nightImg.alt = '';
-      nightImg.width = 1440;
-      nightImg.height = 810;
+      nightImg.width = 3840;
+      nightImg.height = 2160;
       nightImg.loading = 'lazy';
       nightImg.decoding = 'async';
       nightImg.className = 'mh-w-luksus-slide mh-w-luksus-slide--night' + (dark ? ' is-active' : '');
@@ -956,8 +963,11 @@
     // ONLY replace the full-bleed background hero image; keep the front Stillo 30 VIP tile completely untouched
     const bgImg = czarterSec.querySelector('img[alt="Charter background"]');
     if (bgImg && bgImg.getAttribute('src') !== CZARTER_WINTER_BG_SRC) {
-      bgImg.removeAttribute('srcset');
+      bgImg.setAttribute('srcset', `${CZARTER_WINTER_BG_1920_SRC} 1920w, ${CZARTER_WINTER_BG_SRC} 3840w`);
+      bgImg.setAttribute('sizes', '100vw');
       bgImg.setAttribute('src', CZARTER_WINTER_BG_SRC);
+      bgImg.loading = 'lazy';
+      bgImg.decoding = 'async';
     }
   }
 
@@ -1124,7 +1134,7 @@
           ${featured.map((item) => `
             <article class="mh-w-card" data-cat="${item.category}" ${activeHomeFilter !== 'all' && item.category !== activeHomeFilter ? 'hidden' : ''}>
               <div class="mh-w-card__media">
-                <img src="${asset(item.image)}" alt="${tr(item.title, lang)}" width="712" height="475" loading="lazy" decoding="async">
+                <img src="${asset(item.image) + HERO_VER}" alt="${tr(item.title, lang)}" width="1440" height="960" loading="lazy" decoding="async">
                 <div class="mh-w-card__badges">
                   <span class="mh-w-badge ${item.isEventBadge ? 'mh-w-badge--event' : 'mh-w-badge--cat'}">${tr(item.badge, lang)}</span>
                   <span class="mh-w-badge mh-w-badge--dist">${item.distance}</span>
@@ -1192,7 +1202,15 @@
     const heroImg = heroSec.querySelector('img[alt="Atrakcje Mazury"]');
     if (heroImg) {
       if (!heroImg.dataset.summerSrc) heroImg.dataset.summerSrc = heroImg.getAttribute('src') || asset('/images/attractions/gizycko-hero.webp');
-      heroImg.src = activeSeasonTab === 'winter' ? asset('/images/winter/hero-04.webp') : heroImg.dataset.summerSrc;
+      if (activeSeasonTab === 'winter') {
+        heroImg.srcset = `${CZARTER_WINTER_BG_1920_SRC} 1920w, ${CZARTER_WINTER_BG_SRC} 3840w`;
+        heroImg.sizes = '100vw';
+        heroImg.src = CZARTER_WINTER_BG_SRC;
+      } else {
+        heroImg.removeAttribute('srcset');
+        heroImg.removeAttribute('sizes');
+        heroImg.src = heroImg.dataset.summerSrc;
+      }
     }
 
     const heroH1 = heroSec.querySelector('h1');
@@ -1262,7 +1280,7 @@
         ${visibleItems.map((item) => `
           <article class="mh-w-page-card">
             <div class="mh-w-card__media">
-              <img src="${asset(item.image)}" alt="${tr(item.title, lang)}" width="712" height="475" loading="lazy" decoding="async">
+              <img src="${asset(item.image) + HERO_VER}" alt="${tr(item.title, lang)}" width="1440" height="960" loading="lazy" decoding="async">
               <div class="mh-w-card__badges">
                 <span class="mh-w-badge ${item.isEventBadge ? 'mh-w-badge--event' : 'mh-w-badge--cat'}">${tr(item.badge, lang)}</span>
                 <span class="mh-w-badge mh-w-badge--dist">${item.distance}</span>
