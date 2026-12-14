@@ -32,7 +32,7 @@ body.mh-winter-active nav img[alt="Mazury.Holiday"] {
   min-height: 600px;
 }
 
-main > section:first-of-type > div:first-child {
+.mh-w-hero-enhanced > div:first-child {
   background: #071321;
 }
 
