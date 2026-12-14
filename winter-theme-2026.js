@@ -32,8 +32,11 @@
 
   const HERO_LOGO_WHITE = asset('/images/winter/logo-poziom-white.svg');
   const HERO_LOGO_DARK = asset('/_next/static/media/logo-poziom.b4158175.svg');
-  const HERO_DAY_SRC = asset('/images/winter/stranda-zima-dzien.webp');
-  const HERO_NIGHT_SRC = asset('/images/winter/stranda-zima-noc.webp');
+  const HERO_VER = '?v=20261214-4k';
+  const HERO_DAY_SRC = asset('/images/winter/stranda-zima-dzien.webp') + HERO_VER;
+  const HERO_DAY_1920_SRC = asset('/images/winter/stranda-zima-dzien-1920.webp') + HERO_VER;
+  const HERO_NIGHT_SRC = asset('/images/winter/stranda-zima-noc.webp') + HERO_VER;
+  const HERO_NIGHT_1920_SRC = asset('/images/winter/stranda-zima-noc-1920.webp') + HERO_VER;
   const LUKSUS_DAY_SRC = asset('/images/winter/luksus-zima-dzien.webp');
   const LUKSUS_NIGHT_SRC = asset('/images/winter/luksus-zima-noc.webp');
   const CZARTER_WINTER_BG_SRC = asset('/images/winter/hero-04.webp');
@@ -861,9 +864,11 @@
 
       const dayImg = document.createElement('img');
       dayImg.src = HERO_DAY_SRC;
+      dayImg.srcset = `${HERO_DAY_1920_SRC} 1920w, ${HERO_DAY_SRC} 3840w`;
+      dayImg.sizes = '100vw';
       dayImg.alt = '';
-      dayImg.width = 1600;
-      dayImg.height = 900;
+      dayImg.width = 3840;
+      dayImg.height = 2160;
       dayImg.decoding = 'async';
       dayImg.setAttribute('fetchpriority', dark ? 'low' : 'high');
       if (dark) dayImg.loading = 'lazy';
@@ -871,9 +876,11 @@
 
       const nightImg = document.createElement('img');
       nightImg.src = HERO_NIGHT_SRC;
+      nightImg.srcset = `${HERO_NIGHT_1920_SRC} 1920w, ${HERO_NIGHT_SRC} 3840w`;
+      nightImg.sizes = '100vw';
       nightImg.alt = '';
-      nightImg.width = 1600;
-      nightImg.height = 900;
+      nightImg.width = 3840;
+      nightImg.height = 2160;
       nightImg.decoding = 'async';
       nightImg.setAttribute('fetchpriority', dark ? 'high' : 'low');
       if (!dark) nightImg.loading = 'lazy';
