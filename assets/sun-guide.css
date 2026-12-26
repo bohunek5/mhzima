@@ -1,0 +1,204 @@
+/* MAZURY.holiday — Słoneczko 60 FPS Vector Site Presenter (Zero-Lag GPU Rig + Architectural Plaque) */
+.mh-sun-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: visible;
+  isolation: isolate;
+  contain: style;
+}
+
+.mh-sun-stage[hidden],
+body:is(.intro-active, .is-subpage-open, .is-cat-open, .is-zoomed, .is-diving, .is-cal-open) .mh-sun-stage,
+body:has(dialog[open]) .mh-sun-stage {
+  display: none !important;
+}
+
+.mh-sun-stage[data-compact] {
+  position: fixed;
+  z-index: 14;
+}
+
+.mh-sun-stage .sun-art {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+  display: block;
+  shape-rendering: geometricPrecision;
+}
+
+.mh-sun-stage .puppet {
+  will-change: transform;
+}
+
+#brand-corner-btn:has(.mh-sun-stage) .brand-corner-logo-btn {
+  position: relative;
+  z-index: 2;
+  transform: none;
+}
+
+#brand-corner-btn:has(.mh-sun-stage) .brand-corner-logo-btn:hover {
+  transform: none;
+}
+
+/* Cantilever perch on the first menu item keeps all 5 category buttons locked in place */
+#cloud-cat-menu.has-perch button:first-child {
+  margin-left: calc(-1 * var(--perch, 0px));
+  padding-left: calc(var(--perch-pad, 14px) + var(--perch, 0px));
+  text-align: center;
+}
+
+#cloud-cat-menu.has-perch button:first-child:hover {
+  transform: none;
+}
+
+.mh-sun-stage button {
+  position: absolute;
+  pointer-events: auto;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: none;
+  box-shadow: none;
+  cursor: pointer;
+  outline-offset: 3px;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.mh-sun-stage .sun-replay {
+  border-radius: 8px;
+  transform: translate(-50%, -50%);
+}
+
+.mh-sun-stage .sun-replay:focus-visible,
+.mh-sun-stage .sun-offer:focus-visible {
+  outline: 2.5px solid #0f8fc7;
+}
+
+/* Architectural 8px MAZURY.holiday Presenter Plaque (Zero round comic bubbles — matches resort plaques!) */
+.mh-sun-stage .sun-offer {
+  border-radius: 8px;
+  transform-origin: 76% 100%;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.99) 0%, rgba(246, 251, 255, 0.98) 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.98);
+  box-shadow:
+    0 14px 32px rgba(6, 24, 42, 0.28),
+    0 3px 10px rgba(6, 24, 42, 0.14),
+    inset 0 0 0 1px rgba(15, 143, 199, 0.15);
+  padding: 10px 14px 9px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  text-align: left;
+  white-space: nowrap;
+  overflow: visible;
+  will-change: transform, opacity;
+  transition: box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+/* Signature Gigu-Ombre Top Crown + Bottom Hairline */
+.mh-sun-stage .sun-offer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  border-radius: 7px 7px 0 0;
+  background: linear-gradient(90deg, #fab52b 0%, #f59e0b 26%, #0f8fc7 62%, #19c38a 100%);
+}
+
+/* Geometric Architectural Pointer Tail Aimed at Słoneczko */
+.mh-sun-stage .sun-offer::after {
+  content: '';
+  position: absolute;
+  right: 22%;
+  bottom: -6px;
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+  background: #f6fbff;
+  border-right: 1.5px solid rgba(15, 143, 199, 0.24);
+  border-bottom: 1.5px solid rgba(15, 143, 199, 0.24);
+  transform: rotate(45deg);
+}
+
+.mh-sun-stage[data-compact] .sun-offer {
+  transform-origin: 98% 62%;
+  padding: 7.5px 13px 7px;
+}
+
+.mh-sun-stage[data-compact] .sun-offer::after {
+  right: -6px;
+  bottom: auto;
+  top: 52%;
+  transform: translateY(-50%) rotate(-45deg);
+}
+
+.mh-sun-stage .sun-offer[hidden],
+.mh-sun-stage .sun-replay[hidden] {
+  display: none !important;
+}
+
+.sun-offer .sun-kicker {
+  font-size: 0.72em;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #516d85;
+  line-height: 1.15;
+}
+
+.sun-offer .sun-headline {
+  font-size: 0.98em;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #072036;
+  line-height: 1.2;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.sun-offer .sun-arrow {
+  color: #0f8fc7;
+  font-weight: 800;
+  transition: transform 0.16s ease, color 0.16s ease;
+}
+
+.mh-sun-stage .sun-offer:hover,
+.mh-sun-stage .sun-offer:focus-visible {
+  background: linear-gradient(180deg, #ffffff 0%, #fffaf0 100%);
+  border-color: #fab52b;
+  box-shadow:
+    0 16px 36px rgba(6, 24, 42, 0.34),
+    0 0 0 2px rgba(250, 181, 43, 0.32);
+}
+
+.mh-sun-stage .sun-offer:hover .sun-headline,
+.mh-sun-stage .sun-offer:focus-visible .sun-headline {
+  color: #075985;
+}
+
+.mh-sun-stage .sun-offer:hover .sun-arrow,
+.mh-sun-stage .sun-offer:focus-visible .sun-arrow {
+  color: #e68a00;
+  transform: translateX(2.5px);
+}
+
+@media (max-width: 860px) {
+  #brand-btn:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mh-sun-stage * {
+    transition: none !important;
+  }
+}

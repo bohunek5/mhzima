@@ -2,18 +2,19 @@
 (() => {
   'use strict';
   const root = new URL('./', document.currentScript.src);
-  const expected = '0722c221ac852b47aa4cac1772b9b6b01ab88a5324348320bf46a6026e6b4b2a';
-  const salt = 'mh-zima-pages-access-20261211';
+  const expected = 'ff6a24af888fee4560b1953963cb81f544c679209ddf670c5ed534543328de95';
+  const salt = 'mh-zima-pages-access-20261226';
   const iterations = 210000;
-  const key = 'mh-zima-preview-access-v1';
+  const key = 'mh-zima-preview-access-v2';
   const login = new URL('access.html', root);
-  const isLogin = location.pathname.replace(/\/+$/, '') === login.pathname.replace(/\/+$/, '');
+  const norm = (p) => p.replace(/\/index\.html$/i, '').replace(/\/+$/, '');
+  const isLogin = norm(location.pathname) === norm(login.pathname);
   const unlocked = () => { try { return sessionStorage.getItem(key) === expected; } catch { return false; } };
 
   function destination() {
     const next = new URLSearchParams(location.search).get('next') || './';
     const url = new URL(next, root);
-    return url.origin === root.origin && url.pathname.startsWith(root.pathname) && url.pathname !== login.pathname
+    return url.origin === root.origin && url.pathname.startsWith(root.pathname) && norm(url.pathname) !== norm(login.pathname)
       ? url.href
       : root.href;
   }
