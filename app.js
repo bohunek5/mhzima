@@ -2780,8 +2780,6 @@ function renderAvailabilityCalendarInto(monthEl, gridEl, loc) {
       isWknd ? 'is-wknd' : '',
       past ? 'is-past' : '',
       st === 'busy' ? 'is-busy' : '',
-      st === 'checkin' ? 'is-checkin' : '',
-      st === 'checkout' ? 'is-checkout' : '',
       inRange ? 'is-in-range' : '',
       isEdge ? 'is-edge' : '',
     ].filter(Boolean).join(' ');
@@ -2825,6 +2823,53 @@ function syncActiveAvailabilityCalendars() {
   if (state.subpageOpen) {
     renderAvailabilityCalendarInto(spCalMonthEl, spCalDaysEl, loc);
   }
+}
+
+function applySeasonPreset(key, locFallback = null) {
+  const targetYear = 2027;
+  if (key === 'sylwester') {
+    state.cal.start = new Date(2026, 11, 30);
+    state.cal.end = new Date(2027, 0, 3);
+    state.cal.viewYear = 2026;
+    state.cal.viewMonth = 11;
+  } else if (key === 'wielkanoc') {
+    state.cal.start = new Date(targetYear, 2, 26);
+    state.cal.end = new Date(targetYear, 2, 30);
+    state.cal.viewYear = targetYear;
+    state.cal.viewMonth = 2;
+  } else if (key === 'majowka') {
+    state.cal.start = new Date(targetYear, 4, 1);
+    state.cal.end = new Date(targetYear, 4, 5);
+    state.cal.viewYear = targetYear;
+    state.cal.viewMonth = 4;
+  } else if (key === 'bozecialo') {
+    state.cal.start = new Date(targetYear, 4, 27);
+    state.cal.end = new Date(targetYear, 4, 31);
+    state.cal.viewYear = targetYear;
+    state.cal.viewMonth = 4;
+  } else if (key === 'wakacje') {
+    state.cal.viewYear = targetYear;
+    state.cal.viewMonth = 6;
+    if (locFallback) snapRangeToFreeWindow(locFallback, 7);
+    else {
+      state.cal.start = new Date(targetYear, 6, 10);
+      state.cal.end = new Date(targetYear, 6, 17);
+    }
+  } else {
+    const nowD = new Date();
+    const fri = new Date(nowD.getFullYear(), nowD.getMonth(), nowD.getDate() + ((5 - nowD.getDay() + 7) % 7 || 7));
+    state.cal.start = fri;
+    state.cal.end = new Date(fri.getFullYear(), fri.getMonth(), fri.getDate() + 2);
+    state.cal.viewYear = fri.getFullYear();
+    state.cal.viewMonth = fri.getMonth();
+  }
+  state.cal.pickingEnd = false;
+  document.querySelectorAll('.preset-btn').forEach((b) => b.classList.toggle('is-active', b.dataset.preset === key));
+  document.querySelectorAll('#drawer-quick-periods .oqp-btn, #sp-quick-periods .oqp-btn').forEach((b) => b.classList.toggle('is-active', b.dataset.season === key));
+  updateCalendarSummaryUI();
+  renderCalendarGrid();
+  renderQuotes();
+  syncActiveAvailabilityCalendars();
 }
 
 function updateLivePanelQuote() {
@@ -4193,33 +4238,11 @@ function attachMapInteraction() {
   spCalPrevBtn?.addEventListener('click', () => stepAvailMonth(-1));
   spCalNextBtn?.addEventListener('click', () => stepAvailMonth(1));
 
-  // Quick Stay Period Buttons inside the Right Resort Drawer (#drawer-quick-periods)
-  document.querySelectorAll('#drawer-quick-periods .oqp-btn').forEach((btn) => {
+  // Quick Holiday & Stay Period Buttons inside the Right Resort Drawer & Subpage (#drawer-quick-periods, #sp-quick-periods)
+  document.querySelectorAll('#drawer-quick-periods .oqp-btn, #sp-quick-periods .oqp-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('#drawer-quick-periods .oqp-btn').forEach((b) => b.classList.remove('is-active'));
-      btn.classList.add('is-active');
       const loc = LOCATIONS.find((l) => l.id === (state.activeLocId || state.detailLocId)) || LOCATIONS[0];
-      const now = new Date();
-      const y = now.getMonth() > 8 ? now.getFullYear() + 1 : now.getFullYear();
-
-      if (btn.dataset.season === 'majowka') {
-        state.cal.viewYear = y;
-        state.cal.viewMonth = 4;
-        state.cal.start = new Date(y, 3, 30);
-        state.cal.end = new Date(y, 4, 4);
-      } else if (btn.dataset.season === 'wakacje') {
-        state.cal.viewYear = y;
-        state.cal.viewMonth = 6;
-        snapRangeToFreeWindow(loc, 7);
-      } else {
-        const n = Number(btn.dataset.nights || 4);
-        snapRangeToFreeWindow(loc, n);
-      }
-      state.cal.pickingEnd = false;
-      updateCalendarSummaryUI();
-      renderCalendarGrid();
-      renderQuotes();
-      syncActiveAvailabilityCalendars();
+      applySeasonPreset(btn.dataset.season || 'weekend', loc);
     });
   });
 
@@ -4878,34 +4901,7 @@ function initCalendar() {
 
   document.querySelectorAll('.preset-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.preset-btn').forEach((b) => b.classList.remove('is-active'));
-      btn.classList.add('is-active');
-      const p = btn.dataset.preset;
-      const y = now.getMonth() > 8 ? baseYear + 1 : baseYear;
-      if (p === 'majowka') {
-        state.cal.start = new Date(y + 1, 3, 30);
-        state.cal.end = new Date(y + 1, 4, 4);
-      } else if (p === 'bozecialo') {
-        state.cal.start = new Date(y + 1, 4, 27);
-        state.cal.end = new Date(y + 1, 4, 31);
-      } else if (p === 'wakacje') {
-        state.cal.start = new Date(y + 1, 6, 10);
-        state.cal.end = new Date(y + 1, 6, 17);
-      } else if (p === 'weekend') {
-        const fri = new Date(now.getFullYear(), now.getMonth(), now.getDate() + ((5 - now.getDay() + 7) % 7 || 7));
-        state.cal.start = fri;
-        state.cal.end = new Date(fri.getFullYear(), fri.getMonth(), fri.getDate() + 2);
-      } else {
-        state.cal.start = new Date(y + 1, 8, 17);
-        state.cal.end = new Date(y + 1, 8, 21);
-      }
-      state.cal.viewYear = state.cal.start.getFullYear();
-      state.cal.viewMonth = state.cal.start.getMonth();
-      state.cal.pickingEnd = false;
-      updateCalendarSummaryUI();
-      renderCalendarGrid();
-      renderQuotes();
-      syncActiveAvailabilityCalendars();
+      applySeasonPreset(btn.dataset.preset || 'weekend', null);
     });
   });
 

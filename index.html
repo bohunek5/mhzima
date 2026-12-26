@@ -31,8 +31,8 @@
   <link rel="preload" as="image" href="./map4218/lakes-portrait.webp?v=mh3d39" media="(orientation: portrait)" fetchpriority="high">
   <link rel="preload" as="font" href="./assets/fonts/PlusJakartaSans-latin.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="./assets/fonts/PlusJakartaSans-latin-ext.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=mh3d52">
-  <link rel="stylesheet" href="./assets/sun-guide.css?v=mh3d52">
+  <link rel="stylesheet" href="./styles.css?v=mh3d54">
+  <link rel="stylesheet" href="./assets/sun-guide.css?v=mh3d54">
 </head>
 <body class="intro-active">
   <!-- =====================================================================
@@ -351,134 +351,68 @@
         <span class="stay-icon-wrap" aria-hidden="true">
           <svg class="stay-cal-emblem" width="108" height="108" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="calBodyGrad" x1="14" y1="16" x2="104" y2="108" gradientUnits="userSpaceOnUse">
+              <linearGradient id="calBodyGrad" x1="12" y1="15" x2="108" y2="105" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#FFFFFF"/>
-                <stop offset="68%" stop-color="#F8FBFE"/>
-                <stop offset="100%" stop-color="#E7F1F9"/>
+                <stop offset="100%" stop-color="#F4F9FE"/>
               </linearGradient>
-              <linearGradient id="calHeadGrad" x1="12" y1="16" x2="108" y2="42" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#082138"/>
-                <stop offset="56%" stop-color="#0D6E9E"/>
-                <stop offset="100%" stop-color="#15A996"/>
+              <linearGradient id="calHeadGrad" x1="12" y1="15" x2="108" y2="40" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#08243C"/>
+                <stop offset="100%" stop-color="#0D4F78"/>
               </linearGradient>
               <linearGradient id="calOmbreGrad" x1="12" y1="0" x2="108" y2="0" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#FAB52B"/>
-                <stop offset="34%" stop-color="#F59E0B"/>
-                <stop offset="68%" stop-color="#0F8FC7"/>
+                <stop offset="50%" stop-color="#0F8FC7"/>
                 <stop offset="100%" stop-color="#19C38A"/>
-              </linearGradient>
-              <linearGradient id="calTermGradA" x1="37" y1="68" x2="86" y2="68" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#FFB71B"/>
-                <stop offset="100%" stop-color="#0F8FC7"/>
-              </linearGradient>
-              <linearGradient id="calTermGradB" x1="19" y1="84" x2="68" y2="84" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#0F8FC7"/>
-                <stop offset="100%" stop-color="#19C38A"/>
-              </linearGradient>
-              <linearGradient id="calRingGrad" x1="0" y1="5" x2="0" y2="25" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#FFFFFF"/>
-                <stop offset="60%" stop-color="#EEF5FB"/>
-                <stop offset="100%" stop-color="#BFD2E2"/>
               </linearGradient>
               <clipPath id="calSheetClip">
                 <rect x="12" y="15" width="96" height="90" rx="8"/>
               </clipPath>
             </defs>
 
-            <!-- 3D Stacked Bottom Page Edge -->
-            <rect x="14" y="21" width="92" height="89" rx="8" fill="#071C2F" fill-opacity="0.26"/>
-            <rect x="13" y="18.5" width="94" height="89.5" rx="8" fill="#C7D9E8" stroke="#FFFFFF" stroke-width="1"/>
+            <!-- 3D Porcelain Page Stack -->
+            <rect x="14" y="21" width="92" height="88" rx="8" fill="#061A2C" fill-opacity="0.28"/>
+            <rect x="13" y="18" width="94" height="89" rx="8" fill="#D5E3F0" stroke="#FFFFFF" stroke-width="1"/>
 
-            <!-- Main Sculptural Porcelain Calendar Sheet (8px Architectural Radius) -->
             <g clip-path="url(#calSheetClip)">
               <rect x="12" y="15" width="96" height="90" rx="8" fill="url(#calBodyGrad)"/>
+              <rect x="12" y="15" width="96" height="25" fill="url(#calHeadGrad)"/>
+              <rect x="12" y="38.5" width="96" height="2.8" fill="url(#calOmbreGrad)"/>
 
-              <!-- Masurian Navy-Azure Header Crown -->
-              <rect x="12" y="15" width="96" height="26.5" fill="url(#calHeadGrad)"/>
-              <rect x="12" y="39.2" width="96" height="3.2" fill="url(#calOmbreGrad)"/>
+              <!-- Clean High-Contrast 4x3 Calendar Grid (Crisp Day Tiles, Zero Rainbow Clutter!) -->
+              <g fill="#D3E3F2" stroke="#9AB5CE" stroke-width="0.9">
+                <rect x="21" y="48" width="16" height="13" rx="3"/>
+                <rect x="42" y="48" width="16" height="13" rx="3"/>
+                <rect x="63" y="48" width="16" height="13" rx="3"/>
+                <rect x="84" y="48" width="15" height="13" rx="3"/>
 
-              <!-- Rising Golden Sun & Waves Mini-Emblem + 7 Weekday Dots (ZERO text words!) -->
-              <circle cx="25.5" cy="27.5" r="5.2" fill="#FAB52B"/>
-              <path d="M19.5 33.4 Q25.5 30.8 31.5 33.4" stroke="#5EE0FF" stroke-width="2.1" stroke-linecap="round"/>
-              <g fill="#FFFFFF" fill-opacity="0.86">
-                <rect x="43" y="26.2" width="5.2" height="3.4" rx="1.2"/>
-                <rect x="51.5" y="26.2" width="5.2" height="3.4" rx="1.2"/>
-                <rect x="60" y="26.2" width="5.2" height="3.4" rx="1.2"/>
-                <rect x="68.5" y="26.2" width="5.2" height="3.4" rx="1.2"/>
-                <rect x="77" y="26.2" width="5.2" height="3.4" rx="1.2"/>
-                <rect x="85.5" y="26.2" width="5.2" height="3.4" rx="1.2" fill="#FFD666" fill-opacity="0.98"/>
-                <rect x="94" y="26.2" width="5.2" height="3.4" rx="1.2" fill="#FFD666" fill-opacity="0.98"/>
+                <rect x="21" y="66" width="16" height="13" rx="3"/>
+                <rect x="84" y="66" width="15" height="13" rx="3"/>
+
+                <rect x="21" y="84" width="16" height="13" rx="3"/>
+                <rect x="42" y="84" width="16" height="13" rx="3"/>
+                <rect x="63" y="84" width="16" height="13" rx="3"/>
+                <rect x="84" y="84" width="15" height="13" rx="3"/>
+              </g>
+              <g fill="#4E6E8A">
+                <circle cx="29" cy="54.5" r="1.7"/><circle cx="50" cy="54.5" r="1.7"/><circle cx="71" cy="54.5" r="1.7"/><circle cx="91.5" cy="54.5" r="1.7"/>
+                <circle cx="29" cy="72.5" r="1.7"/><circle cx="91.5" cy="72.5" r="1.7"/>
+                <circle cx="29" cy="90.5" r="1.7"/><circle cx="50" cy="90.5" r="1.7"/><circle cx="71" cy="90.5" r="1.7"/><circle cx="91.5" cy="90.5" r="1.7"/>
               </g>
 
-              <!-- Recessed Framed Calendar Matrix Tray (High-Contrast Date Tiles) -->
-              <rect x="16" y="45.5" width="88" height="49.5" rx="4.5" fill="#D5E3F0" stroke="#A6BFD4" stroke-width="1"/>
-
-              <!-- Base 5x3 Calendar Date Cells Grid -->
-              <g class="cal-base-cells">
-                <!-- Row 1 -->
-                <rect x="19.5" y="48.5" width="14" height="11.5" rx="2.4" fill="#FFFFFF" stroke="#8DAAC3" stroke-width="1.2"/>
-                <rect x="37" y="48.5" width="14" height="11.5" rx="2.4" fill="#FFFFFF" stroke="#8DAAC3" stroke-width="1.2"/>
-                <rect x="54.5" y="48.5" width="14" height="11.5" rx="2.4" fill="#FFFFFF" stroke="#8DAAC3" stroke-width="1.2"/>
-                <rect x="72" y="48.5" width="14" height="11.5" rx="2.4" fill="#FFF9E6" stroke="#D9B155" stroke-width="1.2"/>
-                <rect x="89.5" y="48.5" width="11" height="11.5" rx="2.2" fill="#FFF9E6" stroke="#D9B155" stroke-width="1.2"/>
-
-                <!-- Row 2 -->
-                <rect x="19.5" y="64.2" width="14" height="11.5" rx="2.4" fill="#FFFFFF" stroke="#8DAAC3" stroke-width="1.2"/>
-                <rect x="37" y="64.2" width="14" height="11.5" rx="2.4" fill="#FFFFFF" stroke="#8DAAC3" stroke-width="1.2"/>
-                <rect x="54.5" y="64.2" width="14" height="11.5" rx="2.4" fill="#FFFFFF" stroke="#8DAAC3" stroke-width="1.2"/>
-                <rect x="72" y="64.2" width="14" height="11.5" rx="2.4" fill="#FFFFFF" stroke="#8DAAC3" stroke-width="1.2"/>
-                <rect x="89.5" y="64.2" width="11" height="11.5" rx="2.2" fill="#E6FAF2" stroke="#5BC89F" stroke-width="1.2"/>
-
-                <!-- Row 3 -->
-                <rect x="19.5" y="80" width="14" height="11.5" rx="2.4" fill="#FFFFFF" stroke="#8DAAC3" stroke-width="1.2"/>
-                <rect x="37" y="80" width="14" height="11.5" rx="2.4" fill="#FFFFFF" stroke="#8DAAC3" stroke-width="1.2"/>
-                <rect x="54.5" y="80" width="14" height="11.5" rx="2.4" fill="#FFFFFF" stroke="#8DAAC3" stroke-width="1.2"/>
-                <rect x="72" y="80" width="14" height="11.5" rx="2.4" fill="#FFFFFF" stroke="#8DAAC3" stroke-width="1.2"/>
-                <rect x="89.5" y="80" width="11" height="11.5" rx="2.2" fill="#FFF9E6" stroke="#D9B155" stroke-width="1.2"/>
-              </g>
-
-              <!-- Crisp Navy Date Indicators Inside Free Tiles -->
-              <g stroke="#294E6E" stroke-width="1.8" stroke-linecap="round" opacity="0.82">
-                <path d="M23.5 54.2h6M41 54.2h6M58.5 54.2h6"/>
-                <path d="M23.5 70h6"/>
-                <path d="M76 85.8h6M92.5 85.8h5"/>
-              </g>
-
-              <!-- Animated Holiday Term Span A (Row 2: Sun-Gold -> Lake-Blue Stay Bar + Emerald Check) -->
+              <!-- Single Crisp Masurian-Blue Selected Stay Span -->
               <g class="cal-anim-term cal-anim-term--a">
-                <rect x="37" y="64" width="49.5" height="12" rx="2.6" fill="url(#calTermGradA)" stroke="#0A5C88" stroke-width="0.9"/>
-                <circle cx="43.8" cy="70" r="2.3" fill="#FFFFFF"/>
-                <path d="M50.5 70h28.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
-                <rect x="89.5" y="64" width="11.2" height="12" rx="2.3" fill="#10B87E" stroke="#087F56" stroke-width="0.9"/>
-                <path d="M92.4 70.2l2.1 2.2 3.8-4.4" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="42" y="66" width="37" height="13" rx="3.2" fill="#0F8FC7"/>
+                <circle cx="48.5" cy="72.5" r="2.2" fill="#FFFFFF"/>
+                <path d="M54.5 72.5H73" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
               </g>
 
-              <!-- Animated Holiday Term Span B (Row 3: Lake-Blue -> Emerald Stay Bar + Golden Weekend Span) -->
-              <g class="cal-anim-term cal-anim-term--b">
-                <rect x="19.5" y="79.8" width="49.5" height="12" rx="2.6" fill="url(#calTermGradB)" stroke="#096B5A" stroke-width="0.9"/>
-                <path d="M23.5 86l2.2 2.2 4.1-4.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M35 85.8h27.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
-                <rect x="72" y="48.5" width="28.5" height="11.5" rx="2.4" fill="#F5A50A" stroke="#C67D00" stroke-width="0.9"/>
-                <path d="M78 54.2h16.5" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round"/>
-              </g>
-
-              <!-- Bottom Gigu-Ombre Signature Ribbon + Folded Page Corner -->
-              <rect x="12" y="100.5" width="96" height="4.5" fill="url(#calOmbreGrad)"/>
-              <path d="M94 105L108 91V99C108 102.3 105.3 105 102 105H94Z" fill="#CFE0EE"/>
-              <path d="M94 105V94.5C94 92.6 95.6 91 97.5 91H108L94 105Z" fill="#FFFFFF" fill-opacity="0.92"/>
-
-              <!-- Subtle Sunlit Sheen Sweep -->
-              <rect class="cal-anim-sheen" x="-45" y="12" width="34" height="98" transform="skewX(-20)" fill="#FFFFFF" fill-opacity="0.34"/>
+              <rect x="12" y="101.5" width="96" height="3.5" fill="url(#calOmbreGrad)"/>
+              <rect class="cal-anim-sheen" x="-45" y="12" width="32" height="98" transform="skewX(-20)" fill="#FFFFFF" fill-opacity="0.30"/>
             </g>
 
-            <!-- Crisp Outer Porcelain Frame Border -->
             <rect x="12" y="15" width="96" height="90" rx="8" stroke="#FFFFFF" stroke-width="2"/>
-
-            <!-- Twin 3D Metallic/Porcelain Binder Rings -->
-            <circle cx="36" cy="21" r="4.1" fill="#051626" fill-opacity="0.55"/>
-            <circle cx="84" cy="21" r="4.1" fill="#051626" fill-opacity="0.55"/>
-            <rect x="31.8" y="5.5" width="8.4" height="17.5" rx="3.2" fill="url(#calRingGrad)" stroke="#082036" stroke-width="1.6"/>
-            <rect x="79.8" y="5.5" width="8.4" height="17.5" rx="3.2" fill="url(#calRingGrad)" stroke="#082036" stroke-width="1.6"/>
+            <rect x="32" y="6" width="8" height="16.5" rx="3" fill="#FFFFFF" stroke="#08243C" stroke-width="1.6"/>
+            <rect x="80" y="6" width="8" height="16.5" rx="3" fill="#FFFFFF" stroke="#08243C" stroke-width="1.6"/>
           </svg>
         </span>
         <span class="stay-sr-meta" hidden aria-hidden="true">
@@ -610,14 +544,14 @@
               <span class="op-avail-quote" id="drawer-avail-quote"></span>
             </div>
 
-            <!-- Quick Stay Periods & Nights Selector Right Inside the Resort Drawer -->
-            <div class="op-quick-periods" id="drawer-quick-periods" aria-label="Szybki wybór okresu pobytu">
-              <span class="oqp-lbl">OKRES:</span>
-              <button type="button" class="oqp-btn" data-nights="2">Weekend · 2 noce</button>
-              <button type="button" class="oqp-btn is-active" data-nights="4">4 noce</button>
-              <button type="button" class="oqp-btn" data-nights="7">Tydzień · 7 nocy</button>
+            <!-- Holiday & Seasonal Quick Blocks Directly Above the Drawer Calendar -->
+            <div class="op-quick-periods" id="drawer-quick-periods" aria-label="Szybki wybór okresu świątecznego lub pobytu">
+              <button type="button" class="oqp-btn" data-season="weekend">Weekend</button>
+              <button type="button" class="oqp-btn" data-season="wielkanoc">Wielkanoc</button>
               <button type="button" class="oqp-btn" data-season="majowka">Majówka</button>
-              <button type="button" class="oqp-btn" data-season="wakacje">Wakacje</button>
+              <button type="button" class="oqp-btn" data-season="bozecialo">Boże Ciało</button>
+              <button type="button" class="oqp-btn" data-season="wakacje">Wakacje · 7 nocy</button>
+              <button type="button" class="oqp-btn" data-season="sylwester">Sylwester</button>
             </div>
 
             <div class="op-avail-month-row">
@@ -636,10 +570,9 @@
             </div>
 
             <div class="avail-legend" aria-hidden="true">
-              <span><i class="leg-box is-busy"></i>Zajęte</span>
-              <span><i class="leg-box is-checkin"></i>Możliwy przyjazd</span>
-              <span><i class="leg-box is-checkout"></i>Możliwy wyjazd</span>
               <span><i class="leg-box is-free"></i>Dostępne</span>
+              <span><i class="leg-box is-selected"></i>Wybrany pobyt</span>
+              <span><i class="leg-box is-busy"></i>Zajęte</span>
             </div>
           </div>
         </div>
@@ -803,6 +736,15 @@
                   </div>
 
                   <div class="sp-avail-card-body">
+                    <div class="op-quick-periods" id="sp-quick-periods" aria-label="Szybki wybór okresu świątecznego">
+                      <button type="button" class="oqp-btn" data-season="weekend">Weekend</button>
+                      <button type="button" class="oqp-btn" data-season="wielkanoc">Wielkanoc</button>
+                      <button type="button" class="oqp-btn" data-season="majowka">Majówka</button>
+                      <button type="button" class="oqp-btn" data-season="bozecialo">Boże Ciało</button>
+                      <button type="button" class="oqp-btn" data-season="wakacje">Wakacje</button>
+                      <button type="button" class="oqp-btn" data-season="sylwester">Sylwester</button>
+                    </div>
+
                     <div class="op-avail-month-row">
                       <span class="op-avail-month" id="sp-cal-month">Czerwiec 2027</span>
                       <div class="op-avail-nav">
@@ -819,10 +761,9 @@
                     </div>
 
                     <div class="avail-legend avail-legend--subpage" aria-hidden="true">
-                      <span><i class="leg-box is-busy"></i>Zajęte</span>
-                      <span><i class="leg-box is-checkin"></i>Możliwy przyjazd</span>
-                      <span><i class="leg-box is-checkout"></i>Możliwy wyjazd</span>
                       <span><i class="leg-box is-free"></i>Dostępne</span>
+                      <span><i class="leg-box is-selected"></i>Wybrany pobyt</span>
+                      <span><i class="leg-box is-busy"></i>Zajęte</span>
                     </div>
                   </div>
                 </div>
@@ -973,9 +914,9 @@
         </section>
       </div>
 
-      <!-- RIGHT-DOCKED COMPACT 2-COLUMN BOOKING PANEL (~920px — NOT full-screen bloat!) -->
+      <!-- RIGHT-DOCKED SPACIOUS 2-COLUMN BOOKING DECK (528px Calendar + Holiday Blocks Above It!) -->
       <div class="cal-main-deck" id="cal-main-deck">
-        <!-- Column 1 (376px): High-Contrast Navy Brand Plaque (100% Legible!) + Framed Architectural Calendar -->
+        <!-- Column 1 (528px): Brand Header + Holiday & Seasonal Blocks ABOVE Spacious Legible Calendar -->
         <div class="cal-col-calendar">
           <div class="cal-brand-plaque">
             <svg class="cal-hero-logo-svg" aria-label="MAZURY.holiday">
@@ -983,6 +924,39 @@
             </svg>
             <span class="cal-brand-tagline">SPĘDŹ NIEZAPOMNIANE CHWILE NA MAZURACH</span>
           </div>
+
+          <section class="cal-bento-card cal-holidays-above" aria-label="Okresy świąteczne i gotowe terminy">
+            <div class="cfb-head">
+              <span class="cf-row-label">OKRESY ŚWIĄTECZNE I SEZONY</span>
+              <span class="cfb-hint">Kliknij, aby ustawić w kalendarzu</span>
+            </div>
+            <div class="holiday-period-grid">
+              <button type="button" class="preset-btn holiday-tile" data-preset="sylwester">
+                <strong>Sylwester i Nowy Rok</strong>
+                <span>30 gru – 3 sty</span>
+              </button>
+              <button type="button" class="preset-btn holiday-tile" data-preset="wielkanoc">
+                <strong>Wielkanoc</strong>
+                <span>26 mar – 30 mar</span>
+              </button>
+              <button type="button" class="preset-btn holiday-tile" data-preset="majowka">
+                <strong>Majówka</strong>
+                <span>1 maj – 5 maj</span>
+              </button>
+              <button type="button" class="preset-btn holiday-tile" data-preset="bozecialo">
+                <strong>Boże Ciało</strong>
+                <span>27 maj – 31 maj</span>
+              </button>
+              <button type="button" class="preset-btn holiday-tile" data-preset="wakacje">
+                <strong>Wakacje · 7 nocy</strong>
+                <span>Lipiec – Sierpień</span>
+              </button>
+              <button type="button" class="preset-btn holiday-tile" data-preset="weekend">
+                <strong>Weekend nad wodą</strong>
+                <span>Piątek – Niedziela</span>
+              </button>
+            </div>
+          </section>
 
           <section class="cal-bento-card cal-big-card" aria-label="Kalendarz wyboru pobytu">
             <div class="cal-month-bar">
@@ -998,10 +972,16 @@
               <div class="cal-days" id="cal-days" role="grid" aria-label="Dni miesiąca"></div>
             </div>
 
+            <div class="avail-legend avail-legend--hub" aria-hidden="true">
+              <span><i class="leg-box is-free"></i>Dostępne dni</span>
+              <span><i class="leg-box is-selected"></i>Wybrany pobyt</span>
+              <span><i class="leg-box is-busy"></i>Niedostępne</span>
+            </div>
+
             <div class="cal-controls-row">
               <div class="cal-range-readout">
                 <span class="cal-range-kicker">WYBRANY POBYT</span>
-                <strong id="cal-range-text">8 sty – 12 sty · 4 noce</strong>
+                <strong id="cal-range-text">9 sty – 13 sty · 4 noce</strong>
               </div>
 
               <div class="cal-guests-box">
@@ -1023,11 +1003,11 @@
           </section>
         </div>
 
-        <!-- Column 2 (~500px): Top Filters Block + Bottom Matched Resorts & Charter -->
+        <!-- Column 2: Clean Amenity Filters + Matched Resorts & Charter -->
         <div class="cal-col-right">
-          <section class="cal-bento-card cal-right-filters-card" aria-label="Wybierz termin i dopasuj obiekt — filtry">
+          <section class="cal-bento-card cal-right-filters-card" aria-label="Dopasuj obiekt — filtry">
             <div class="cal-rf-head">
-              <h1 id="cal-dialog-title" class="cal-title">Wybierz termin i dopasuj obiekt</h1>
+              <h1 id="cal-dialog-title" class="cal-title">Dopasuj obiekt i czarter do terminu</h1>
               <div class="cal-head-right">
                 <span class="cal-match-badge" id="cal-match-badge">Dopasowano 6 z 6</span>
                 <button type="button" class="dialog-close" id="cal-close-btn" autofocus aria-label="Zamknij kalendarz">✕</button>
@@ -1035,20 +1015,6 @@
             </div>
 
             <div class="cal-filters-zone">
-              <div class="cal-filter-block" aria-label="Popularne okresy i sezony na Mazurach">
-                <div class="cfb-head">
-                  <span class="cf-row-label">OKRESY I SEZONY POBYTU</span>
-                  <span class="cfb-hint">Kliknij gotowy termin</span>
-                </div>
-                <div class="cal-presets">
-                  <button type="button" class="preset-btn" data-preset="weekend">Weekend · 2 noce</button>
-                  <button type="button" class="preset-btn" data-preset="majowka">Majówka nad wodą</button>
-                  <button type="button" class="preset-btn" data-preset="bozecialo">Boże Ciało</button>
-                  <button type="button" class="preset-btn is-active" data-preset="wakacje">Wakacje · 7 dni</button>
-                  <button type="button" class="preset-btn" data-preset="jesien">Jesień w ciszy</button>
-                </div>
-              </div>
-
               <div class="cal-filter-block" aria-label="Dodatki i udogodnienia">
                 <div class="cfb-head">
                   <span class="cf-row-label">DODATKI I UDOGODNIENIA</span>
@@ -1127,7 +1093,7 @@
     </div>
   </dialog>
 
-  <script type="module" src="./app.js?v=mh3d52"></script>
-  <script type="module" src="./assets/sun-guide.js?v=mh3d52"></script>
+  <script type="module" src="./app.js?v=mh3d54"></script>
+  <script type="module" src="./assets/sun-guide.js?v=mh3d54"></script>
 </body>
 </html>
