@@ -31,8 +31,8 @@
   <link rel="preload" as="image" href="./map4218/lakes-portrait.webp?v=mh3d39" media="(orientation: portrait)" fetchpriority="high">
   <link rel="preload" as="font" href="./assets/fonts/PlusJakartaSans-latin.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="./assets/fonts/PlusJakartaSans-latin-ext.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=mh3d54">
-  <link rel="stylesheet" href="./assets/sun-guide.css?v=mh3d54">
+  <link rel="stylesheet" href="./styles.css?v=mh3d55">
+  <link rel="stylesheet" href="./assets/sun-guide.css?v=mh3d55">
 </head>
 <body class="intro-active">
   <!-- =====================================================================
@@ -349,70 +349,71 @@
         title="Sprawdź kalendarz i wolne terminy"
       >
         <span class="stay-icon-wrap" aria-hidden="true">
-          <svg class="stay-cal-emblem" width="108" height="108" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <svg class="stay-cal-emblem" width="184" height="150" viewBox="0 0 150 122" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="calBodyGrad" x1="12" y1="15" x2="108" y2="105" gradientUnits="userSpaceOnUse">
+              <linearGradient id="calBodyGrad" x1="8" y1="13" x2="142" y2="112" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#FFFFFF"/>
-                <stop offset="100%" stop-color="#F4F9FE"/>
+                <stop offset="100%" stop-color="#F3F9FE"/>
               </linearGradient>
-              <linearGradient id="calHeadGrad" x1="12" y1="15" x2="108" y2="40" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#08243C"/>
-                <stop offset="100%" stop-color="#0D4F78"/>
+              <linearGradient id="calHeadGrad" x1="8" y1="13" x2="142" y2="44" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#062038"/>
+                <stop offset="100%" stop-color="#0C4A73"/>
               </linearGradient>
-              <linearGradient id="calOmbreGrad" x1="12" y1="0" x2="108" y2="0" gradientUnits="userSpaceOnUse">
+              <linearGradient id="calOmbreGrad" x1="8" y1="0" x2="142" y2="0" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#FAB52B"/>
                 <stop offset="50%" stop-color="#0F8FC7"/>
                 <stop offset="100%" stop-color="#19C38A"/>
               </linearGradient>
               <clipPath id="calSheetClip">
-                <rect x="12" y="15" width="96" height="90" rx="8"/>
+                <rect x="8" y="13" width="134" height="99" rx="8.5"/>
               </clipPath>
             </defs>
 
             <!-- 3D Porcelain Page Stack -->
-            <rect x="14" y="21" width="92" height="88" rx="8" fill="#061A2C" fill-opacity="0.28"/>
-            <rect x="13" y="18" width="94" height="89" rx="8" fill="#D5E3F0" stroke="#FFFFFF" stroke-width="1"/>
+            <rect x="10" y="19" width="130" height="97" rx="8.5" fill="#061A2C" fill-opacity="0.30"/>
+            <rect x="9" y="16" width="132" height="98" rx="8.5" fill="#D5E3F0" stroke="#FFFFFF" stroke-width="1"/>
 
             <g clip-path="url(#calSheetClip)">
-              <rect x="12" y="15" width="96" height="90" rx="8" fill="url(#calBodyGrad)"/>
-              <rect x="12" y="15" width="96" height="25" fill="url(#calHeadGrad)"/>
-              <rect x="12" y="38.5" width="96" height="2.8" fill="url(#calOmbreGrad)"/>
+              <rect x="8" y="13" width="134" height="99" rx="8.5" fill="url(#calBodyGrad)"/>
+              <rect x="8" y="13" width="134" height="31.5" fill="url(#calHeadGrad)"/>
+              <text x="75" y="34.8" text-anchor="middle" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="16.2" font-weight="800" letter-spacing="1.05" fill="#FFFFFF">KALENDARZ</text>
+              <rect x="8" y="42.8" width="134" height="3.2" fill="url(#calOmbreGrad)"/>
 
-              <!-- Clean High-Contrast 4x3 Calendar Grid (Crisp Day Tiles, Zero Rainbow Clutter!) -->
-              <g fill="#D3E3F2" stroke="#9AB5CE" stroke-width="0.9">
-                <rect x="21" y="48" width="16" height="13" rx="3"/>
-                <rect x="42" y="48" width="16" height="13" rx="3"/>
-                <rect x="63" y="48" width="16" height="13" rx="3"/>
-                <rect x="84" y="48" width="15" height="13" rx="3"/>
+              <!-- Clean High-Contrast 4x3 Calendar Grid -->
+              <g fill="#D3E3F2" stroke="#98B4CE" stroke-width="1">
+                <rect x="17" y="52" width="24" height="14" rx="3.2"/>
+                <rect x="47.6" y="52" width="24" height="14" rx="3.2"/>
+                <rect x="78.2" y="52" width="24" height="14" rx="3.2"/>
+                <rect x="108.8" y="52" width="24" height="14" rx="3.2"/>
 
-                <rect x="21" y="66" width="16" height="13" rx="3"/>
-                <rect x="84" y="66" width="15" height="13" rx="3"/>
+                <rect x="17" y="71.2" width="24" height="14" rx="3.2"/>
+                <rect x="108.8" y="71.2" width="24" height="14" rx="3.2"/>
 
-                <rect x="21" y="84" width="16" height="13" rx="3"/>
-                <rect x="42" y="84" width="16" height="13" rx="3"/>
-                <rect x="63" y="84" width="16" height="13" rx="3"/>
-                <rect x="84" y="84" width="15" height="13" rx="3"/>
+                <rect x="17" y="90.4" width="24" height="14" rx="3.2"/>
+                <rect x="47.6" y="90.4" width="24" height="14" rx="3.2"/>
+                <rect x="78.2" y="90.4" width="24" height="14" rx="3.2"/>
+                <rect x="108.8" y="90.4" width="24" height="14" rx="3.2"/>
               </g>
-              <g fill="#4E6E8A">
-                <circle cx="29" cy="54.5" r="1.7"/><circle cx="50" cy="54.5" r="1.7"/><circle cx="71" cy="54.5" r="1.7"/><circle cx="91.5" cy="54.5" r="1.7"/>
-                <circle cx="29" cy="72.5" r="1.7"/><circle cx="91.5" cy="72.5" r="1.7"/>
-                <circle cx="29" cy="90.5" r="1.7"/><circle cx="50" cy="90.5" r="1.7"/><circle cx="71" cy="90.5" r="1.7"/><circle cx="91.5" cy="90.5" r="1.7"/>
+              <g fill="#4A6B88">
+                <circle cx="29" cy="59" r="1.9"/><circle cx="59.6" cy="59" r="1.9"/><circle cx="90.2" cy="59" r="1.9"/><circle cx="120.8" cy="59" r="1.9"/>
+                <circle cx="29" cy="78.2" r="1.9"/><circle cx="120.8" cy="78.2" r="1.9"/>
+                <circle cx="29" cy="97.4" r="1.9"/><circle cx="59.6" cy="97.4" r="1.9"/><circle cx="90.2" cy="97.4" r="1.9"/><circle cx="120.8" cy="97.4" r="1.9"/>
               </g>
 
               <!-- Single Crisp Masurian-Blue Selected Stay Span -->
               <g class="cal-anim-term cal-anim-term--a">
-                <rect x="42" y="66" width="37" height="13" rx="3.2" fill="#0F8FC7"/>
-                <circle cx="48.5" cy="72.5" r="2.2" fill="#FFFFFF"/>
-                <path d="M54.5 72.5H73" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+                <rect x="47.6" y="71.2" width="54.6" height="14" rx="3.5" fill="#0F8FC7"/>
+                <circle cx="55.5" cy="78.2" r="2.4" fill="#FFFFFF"/>
+                <path d="M62.5 78.2H94" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
               </g>
 
-              <rect x="12" y="101.5" width="96" height="3.5" fill="url(#calOmbreGrad)"/>
-              <rect class="cal-anim-sheen" x="-45" y="12" width="32" height="98" transform="skewX(-20)" fill="#FFFFFF" fill-opacity="0.30"/>
+              <rect x="8" y="108.5" width="134" height="3.5" fill="url(#calOmbreGrad)"/>
+              <rect class="cal-anim-sheen" x="-50" y="10" width="36" height="106" transform="skewX(-20)" fill="#FFFFFF" fill-opacity="0.30"/>
             </g>
 
-            <rect x="12" y="15" width="96" height="90" rx="8" stroke="#FFFFFF" stroke-width="2"/>
-            <rect x="32" y="6" width="8" height="16.5" rx="3" fill="#FFFFFF" stroke="#08243C" stroke-width="1.6"/>
-            <rect x="80" y="6" width="8" height="16.5" rx="3" fill="#FFFFFF" stroke="#08243C" stroke-width="1.6"/>
+            <rect x="8" y="13" width="134" height="99" rx="8.5" stroke="#FFFFFF" stroke-width="2.2"/>
+            <rect x="20" y="3.5" width="8.5" height="13.8" rx="3" fill="#FFFFFF" stroke="#062038" stroke-width="1.7"/>
+            <rect x="121.5" y="3.5" width="8.5" height="13.8" rx="3" fill="#FFFFFF" stroke="#062038" stroke-width="1.7"/>
           </svg>
         </span>
         <span class="stay-sr-meta" hidden aria-hidden="true">
@@ -1093,7 +1094,7 @@
     </div>
   </dialog>
 
-  <script type="module" src="./app.js?v=mh3d54"></script>
-  <script type="module" src="./assets/sun-guide.js?v=mh3d54"></script>
+  <script type="module" src="./app.js?v=mh3d55"></script>
+  <script type="module" src="./assets/sun-guide.js?v=mh3d55"></script>
 </body>
 </html>

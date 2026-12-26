@@ -556,10 +556,10 @@ body.is-cat-open .top-actions {
 .stay-hero-btn {
   position: relative;
   overflow: visible;
-  width: 54px;
-  height: 54px;
-  min-width: 54px;
-  min-height: 54px;
+  width: 74px;
+  height: 60px;
+  min-width: 74px;
+  min-height: 60px;
   padding: 0;
   border-radius: var(--r-lg);
   background: transparent;
@@ -583,13 +583,13 @@ body.is-cat-open .top-actions {
 
 @media (min-width: 1151px) {
   .topbar {
-    height: 142px;
+    height: 164px;
     align-items: flex-start;
-    padding: clamp(17px, 2.0vh, 23px) clamp(24px, 1.8vw, 36px) 0;
+    padding: clamp(11px, 1.3vh, 16px) clamp(20px, 1.5vw, 28px) 0;
   }
   .stay-hero-btn {
-    width: clamp(96px, 5.6vw, 114px);
-    height: clamp(96px, 5.6vw, 114px);
+    width: clamp(158px, 9.6vw, 192px);
+    height: clamp(128px, 7.8vw, 156px);
     min-width: 0;
     min-height: 0;
     padding: 0;
@@ -603,15 +603,15 @@ body.is-cat-open .top-actions {
 
 @media (min-width: 861px) and (max-width: 1150px) {
   .topbar {
-    height: 104px;
+    height: 124px;
     align-items: flex-start;
-    padding: 14px 18px 0;
+    padding: 12px 16px 0;
   }
   .stay-hero-btn {
-    width: 78px;
-    height: 78px;
-    min-width: 78px;
-    min-height: 78px;
+    width: 126px;
+    height: 103px;
+    min-width: 126px;
+    min-height: 103px;
     padding: 0;
   }
   .stay-icon-wrap,
@@ -4578,18 +4578,18 @@ dialog::backdrop {
 
 @media (max-width: 1260px) and (min-width: 861px) {
   .topbar {
-    height: 70px;
-    padding: 0 14px;
+    height: 118px;
+    padding: 11px 16px 0;
   }
   .brand-full-svg {
     width: 206px;
     height: 32px;
   }
   .stay-hero-btn {
-    width: 76px;
-    height: 76px;
-    min-width: 76px;
-    min-height: 76px;
+    width: 126px;
+    height: 103px;
+    min-width: 126px;
+    min-height: 103px;
     padding: 0;
   }
   .stay-icon-wrap,
@@ -4686,10 +4686,10 @@ dialog::backdrop {
   }
 
   .stay-hero-btn {
-    width: 50px;
-    height: 50px;
-    min-width: 50px;
-    min-height: 50px;
+    width: 76px;
+    height: 62px;
+    min-width: 76px;
+    min-height: 62px;
     padding: 0;
   }
 
@@ -4772,10 +4772,10 @@ dialog::backdrop {
       white-space: nowrap;
     }
     .stay-hero-btn {
-      width: 46px;
-      height: 46px;
-      min-width: 46px;
-      min-height: 46px;
+      width: 66px;
+      height: 54px;
+      min-width: 66px;
+      min-height: 54px;
       padding: 0;
     }
     .brand-full-svg {
@@ -5266,14 +5266,14 @@ body:is(.is-zoomed, .is-diving, .is-subpage-open, .is-cat-open) #map-pins {
 
 @media (min-width: 861px) and (max-width: 1560px) {
   .topbar {
-    height: 114px;
-    padding: 15px 22px 0;
+    height: 148px;
+    padding: 12px 20px 0;
   }
   .stay-hero-btn {
-    width: 86px;
-    height: 86px;
-    min-width: 86px;
-    min-height: 86px;
+    width: clamp(134px, 9.6vw, 172px);
+    height: clamp(109px, 7.8vw, 140px);
+    min-width: 0;
+    min-height: 0;
     padding: 0;
   }
   .stay-icon-wrap,
