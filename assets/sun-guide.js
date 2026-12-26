@@ -130,11 +130,7 @@ layer.innerHTML = `
    </g>
  </g>
 </svg>
-<button type="button" class="sun-replay" title="Powtórz powitanie przewodnika" aria-label="Powtórz powitanie przewodnika" hidden></button>
-<button type="button" class="sun-offer" aria-label="Sprawdź całoroczną ofertę Mazury.holiday" hidden>
-  <span class="sun-kicker">PRZEWODNIK MAZURY.HOLIDAY</span>
-  <strong class="sun-headline"><span class="sun-headline-txt">Sprawdź całoroczną ofertę</span><span class="sun-arrow" aria-hidden="true">→</span></strong>
-</button>`;
+<button type="button" class="sun-replay" title="Powtórz ruch przewodnika" aria-label="Powtórz ruch przewodnika" hidden></button>`;
 
 const get = (s) => layer.querySelector(s);
 const art = get('.sun-art');
@@ -146,9 +142,6 @@ const brows = get('.brows');
 const pupilGroups = [...layer.querySelectorAll('.pupils')];
 const face = get('.expression');
 const shade = get('.perch-shadow');
-const bubble = get('.sun-offer');
-const kickerEl = get('.sun-kicker');
-const headlineTxtEl = get('.sun-headline-txt');
 const replay = get('.sun-replay');
 const mask = get('#sun-behind path');
 const crest = get('.sun-emblem');
@@ -216,26 +209,17 @@ let smoothGazeX = 0;
 let smoothGazeY = 0;
 let waveBoost = 0;
 
-function applyPrompt(prompt) {
-  if (!prompt) return;
-  if (kickerEl.textContent !== prompt.kicker) kickerEl.textContent = prompt.kicker;
-  if (headlineTxtEl.textContent !== prompt.headline) headlineTxtEl.textContent = prompt.headline;
-  currentAction = prompt.action;
-}
-
 function setHoverFocus(key) {
   if (activeHoverKey === key) return;
   activeHoverKey = key;
   if (key && HOVER_PROMPTS[key]) {
     const p = HOVER_PROMPTS[key];
-    applyPrompt(p);
     targetGazeX = p.gaze[0];
     targetGazeY = p.gaze[1];
     waveBoost = 1.0;
   } else {
     targetGazeX = 0;
     targetGazeY = 0;
-    applyPrompt(IDLE_PROMPTS[activeIdleIdx % IDLE_PROMPTS.length]);
   }
 }
 
@@ -277,11 +261,10 @@ function restoreNames() {
 function clearCaptions() {
   restoreNames();
   if (!inSight || !layout) return;
-  const { bx, by, bw, bh, x, y, d, compact } = layout;
+  const { x, y, d, compact } = layout;
   const org = compact ? { left: 0, top: 0 } : dock.getBoundingClientRect();
   const obstacle = (l, t, w, h) => ({ left: org.left + l, top: org.top + t, right: org.left + l + w, bottom: org.top + t + h });
   const obstacles = [
-    obstacle(bx, by, bw, bh),
     obstacle(x - d * 0.98, y - d * (compact ? 0.55 : 1), d * 1.7, d * (compact ? 1.38 : 2.33)),
   ];
   const overlaps = (a, b) => a.left < b.right + 3 && a.right + 3 > b.left && a.top < b.bottom + 3 && a.bottom + 3 > b.top;
@@ -369,14 +352,10 @@ function measure() {
     footY = mobileRow ? 156 : 174;
   }
 
-  bx = clamp(bx, 6 - origin.left, innerWidth - bw - 6 - origin.left);
-  by = Math.max(by, 6 - origin.top);
-  const font = clamp(bw / (compact ? 14.2 : 17.6), 11.5, 14.8);
-  Object.assign(bubble.style, { width: px(bw), minHeight: px(bh), left: px(bx), top: px(by), fontSize: px(font) });
   const hit = Math.max(44, d);
   Object.assign(replay.style, { width: px(hit), height: px(hit), left: px(x), top: px(y) });
 
-  layout = { sx, sy, x, y, d0, d, bw, bh, bx, by, compact, perch, footY };
+  layout = { sx, sy, x, y, d0, d, compact, perch, footY };
   if (inSight) poseAt(elapsed, idleTime);
   cancelAnimationFrame(captionFrame);
   captionFrame = requestAnimationFrame(clearCaptions);
@@ -403,15 +382,6 @@ function poseAt(t, rest = 0) {
   waveBoost *= 0.93;
   smoothGazeX += (targetGazeX - smoothGazeX) * 0.14;
   smoothGazeY += (targetGazeY - smoothGazeY) * 0.14;
-
-  // Gentle idle prompt rotation every 8.5s when visitor isn't hovering a specific place
-  if (atRest && !activeHoverKey) {
-    const nextIdx = Math.floor(rest / 8.5) % IDLE_PROMPTS.length;
-    if (nextIdx !== activeIdleIdx) {
-      activeIdleIdx = nextIdx;
-      applyPrompt(IDLE_PROMPTS[activeIdleIdx]);
-    }
-  }
 
   const turn = smooth(t, 0.72, 1.81);
   const fold = pi * turn;
@@ -564,20 +534,7 @@ function poseAt(t, rest = 0) {
     }
   }
 
-  const speech = smooth(t, 3.44, 3.91);
-  const pop = t < 3.52 ? 0 : Math.sin((t - 3.52) * 13) * Math.exp(-(t - 3.52) * 4);
-  bubble.hidden = t < 3.445;
   replay.hidden = t < 3.77;
-  if (!bubble.hidden) {
-    bubble.style.opacity = String(r2(Math.min(1, speech * 3.3)));
-    if (t < arrival) {
-      bubble.style.transform = `rotate(${r2((1 - speech) * 6 - pop * 4)}deg) scale(${r2(0.42 + speech * 0.58 + pop * 0.12)})`;
-    } else if (waveBoost > 0.05) {
-      bubble.style.transform = `translateY(${r2(-2.2 * waveBoost)}px)`;
-    } else {
-      bubble.style.transform = 'none';
-    }
-  }
 }
 
 const calDlg = document.getElementById('calendar-dialog');
@@ -648,33 +605,10 @@ function repeat(event) {
   event.preventDefault();
   event.stopPropagation();
   activeHoverKey = null;
-  activeIdleIdx = (activeIdleIdx + 1) % IDLE_PROMPTS.length;
-  applyPrompt(IDLE_PROMPTS[activeIdleIdx]);
   play();
 }
 
 replay.addEventListener('click', repeat);
-
-bubble.addEventListener('click', (event) => {
-  event.stopPropagation();
-  const act = currentAction || IDLE_PROMPTS[0].action;
-  if (act.type === 'loc') {
-    const pin = document.querySelector(`.map-pin[data-id="${act.id}"], .port-charter-pin[data-id="${act.id}"]`);
-    if (pin) {
-      pin.click();
-      return;
-    }
-  } else if (act.type === 'calendar') {
-    const calBtn = document.getElementById('btn-open-calendar');
-    if (calBtn) {
-      calBtn.click();
-      return;
-    }
-  }
-  const catBtn = menu?.querySelector(`[data-cat="${act.id || 'apartamenty'}"]`) || menu?.querySelector('[data-cat="apartamenty"]');
-  catBtn?.click();
-  document.querySelector('#cat-back-btn')?.focus({ preventScroll: true });
-});
 
 for (const button of [document.getElementById('brand-corner-logo-btn'), document.getElementById('brand-btn')]) {
   button?.addEventListener(

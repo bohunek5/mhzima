@@ -5038,7 +5038,7 @@ function runIntroAnimation() {
   };
 
   let introPaintMs = 0;
-  const CYCLE_MS = 2700;
+  const CYCLE_MS = 3100;
   const MIN_SHOW_MS = 2150;
 
   const tickIntroVector60fps = (now) => {
@@ -5048,46 +5048,46 @@ function runIntroAnimation() {
     const cycleIndex = Math.floor(elapsed / CYCLE_MS);
     const u = (elapsed % CYCLE_MS) / CYCLE_MS;
     const tau = u * Math.PI * 2;
+    const allowCycleUndraw = !state.ready && elapsed > 2650;
 
     for (const m of strokeMeta) {
       let lu;
-      if (cycleIndex === 0 && u < 0.55) {
-        // First cycle draws cleanly from left to right starting at 0ms
-        lu = clamp01(u - m.idx * 0.012);
+      if (cycleIndex === 0 && !allowCycleUndraw) {
+        lu = clamp01(u - m.idx * 0.011);
       } else {
-        lu = ((u - m.idx * 0.013) % 1 + 1) % 1;
+        lu = ((u - m.idx * 0.012) % 1 + 1) % 1;
       }
-      const drawIn = smooth01(lu / 0.27);
-      const undraw = smooth01((lu - 0.82) / 0.18);
-      const fillIn = smooth01((lu - 0.13) / 0.17) * (1 - smooth01((lu - 0.80) / 0.19));
+      const drawIn = smooth01(lu / 0.25);
+      const undraw = allowCycleUndraw ? smooth01((lu - 0.84) / 0.16) : 0;
+      const fillIn = smooth01((lu - 0.12) / 0.16) * (1 - (allowCycleUndraw ? smooth01((lu - 0.82) / 0.18) : 0));
 
       let dashOff = 0;
-      if (lu < 0.27) dashOff = (1 - drawIn) * m.len;
-      else if (lu > 0.82) dashOff = -undraw * m.len;
+      if (lu < 0.25) dashOff = (1 - drawIn) * m.len;
+      else if (allowCycleUndraw && lu > 0.84) dashOff = -undraw * m.len;
 
       m.el.style.strokeDashoffset = dashOff.toFixed(1);
       m.el.style.fillOpacity = fillIn.toFixed(3);
     }
 
-    const hu = (cycleIndex === 0 && u < 0.58)
-      ? clamp01(u - 0.20)
-      : ((u - 0.22) % 1 + 1) % 1;
-    const hDraw = smooth01(hu / 0.25);
-    const hUndraw = smooth01((hu - 0.82) / 0.18);
-    const holFill = smooth01((hu - 0.12) / 0.16) * (1 - smooth01((hu - 0.80) / 0.19));
+    const hu = (cycleIndex === 0 && !allowCycleUndraw)
+      ? clamp01(u - 0.18)
+      : ((u - 0.20) % 1 + 1) % 1;
+    const hDraw = smooth01(hu / 0.23);
+    const hUndraw = allowCycleUndraw ? smooth01((hu - 0.84) / 0.16) : 0;
+    const holFill = smooth01((hu - 0.10) / 0.15) * (1 - (allowCycleUndraw ? smooth01((hu - 0.82) / 0.18) : 0));
     if (holText) {
       const holDash = 780;
       let hOff = 0;
-      if (hu < 0.25) hOff = (1 - hDraw) * holDash;
-      else if (hu > 0.82) hOff = -hUndraw * holDash;
+      if (hu < 0.23) hOff = (1 - hDraw) * holDash;
+      else if (allowCycleUndraw && hu > 0.84) hOff = -hUndraw * holDash;
       holText.style.strokeDasharray = String(holDash);
       holText.style.strokeDashoffset = hOff.toFixed(1);
       holText.style.fillOpacity = holFill.toFixed(3);
     }
 
     // Pure analytic radial halos behind vector paths + diagonal sunlit sheen sweep
-    const pulse = 0.88 + 0.12 * Math.sin(tau * 2);
-    const glowEnv = smooth01((u - 0.10) / 0.20) * (1 - smooth01((u - 0.82) / 0.18));
+    const pulse = 0.90 + 0.10 * Math.sin(tau * 2);
+    const glowEnv = smooth01((u - 0.08) / 0.18) * (1 - (allowCycleUndraw ? smooth01((u - 0.84) / 0.16) : 0));
     if (sunHalo) sunHalo.setAttribute('opacity', ((0.42 + 0.58 * glowEnv) * pulse).toFixed(3));
     if (waveHalo) waveHalo.setAttribute('opacity', ((0.38 + 0.58 * glowEnv) * pulse).toFixed(3));
     if (holHalo) holHalo.setAttribute('opacity', ((0.32 + 0.64 * holFill) * pulse).toFixed(3));

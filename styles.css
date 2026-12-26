@@ -72,7 +72,7 @@ html, body {
 }
 
 body.intro-active {
-  background: #f7fcff !important;
+  background: #03060c !important;
 }
 
 body.intro-active #stage,
@@ -2859,17 +2859,14 @@ body.is-subpage-open .map-pins {
 }
 
 /* =========================================================================
-   BRIGHT SUNLIT WHITE-CLOUD 60 FPS VIDEO + VECTOR LOADER (PC + TABLET + PHONE)
+   DEEP OBSIDIAN-BLACK 4K VECTOR NEON LOADER (PC + TABLET + PHONE)
    ========================================================================= */
 .intro {
   position: fixed;
   inset: 0;
   z-index: 60;
-  background:
-    radial-gradient(48% 36% at 26% 30%, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0) 100%),
-    radial-gradient(46% 34% at 76% 28%, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0) 100%),
-    radial-gradient(60% 50% at 50% 46%, #dfeffd 0%, #f7fcff 75%);
-  background-color: #f7fcff;
+  background: radial-gradient(60% 54% at 50% 44%, #091525 0%, #03060c 68%, #010306 100%);
+  background-color: #03060c;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2878,9 +2875,9 @@ body.is-subpage-open .map-pins {
   overflow: hidden;
   will-change: opacity, transform;
   transition:
-    opacity 0.52s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.52s cubic-bezier(0.22, 1, 0.36, 1),
-    visibility 0.52s;
+    opacity 0.56s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.56s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.56s;
 }
 
 .intro.is-done {
@@ -2912,11 +2909,11 @@ body.is-subpage-open .map-pins {
   opacity: 1;
 }
 
-/* 100% NATIVE 4K/8K INFINITE-RESOLUTION RAZOR-SHARP VECTOR FOREGROUND (NEVER HIDDEN, ZERO BITMAP BLUR!) */
+/* 100% NATIVE 4K/8K INFINITE-RESOLUTION RAZOR-SHARP VECTOR FOREGROUND ON PURE BLACK (#03060C) */
 .intro-stage {
   position: relative;
   z-index: 2;
-  width: min(880px, 92vw);
+  width: min(1480px, 95vw);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2924,7 +2921,7 @@ body.is-subpage-open .map-pins {
 }
 
 .intro-logo-svg {
-  width: min(760px, 88vw);
+  width: min(1140px, 90vw);
   height: auto;
   overflow: visible;
   display: block;
@@ -2967,24 +2964,24 @@ body.is-subpage-open .map-pins {
 }
 
 .stroke-gold {
-  stroke: #ffa600;
+  stroke: #ffc426;
   fill: url(#introSunFill);
 }
 
 .stroke-blue {
-  stroke: #0092ee;
+  stroke: #2ad0ff;
   fill: url(#introBlueFill);
 }
 
 .stroke-green {
-  stroke: #04be7a;
+  stroke: #24f5a8;
   fill: url(#introGreenFill);
 }
 
 .stroke-navy,
 .stroke-white {
-  stroke: #061e34;
-  fill: #061e34;
+  stroke: #ffffff;
+  fill: #ffffff;
 }
 
 .intro-holiday {
@@ -2993,29 +2990,42 @@ body.is-subpage-open .map-pins {
   font-weight: 800;
   letter-spacing: -0.015em;
   fill: url(#introHolFill);
-  stroke: #0095f2;
-  stroke-width: 1.5;
+  stroke: #38d2ff;
+  stroke-width: 1.8;
   filter: none !important;
   animation: mhIntroHolidayCycle 2.8s ease-in-out infinite;
 }
 
 .intro-slogan-svg {
-  margin-top: clamp(46px, 7.6vh, 84px);
-  width: min(880px, 94vw);
+  margin-top: clamp(44px, 6.8vh, 78px);
+  width: min(1440px, 95vw);
   height: auto;
   overflow: visible;
   filter: none !important;
   animation: mhIntroSloganCycle 2.8s var(--ease-resort) infinite;
 }
 
+.intro-ombre-glow {
+  font-family: var(--font-sans);
+  font-size: 86px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  fill: none;
+  stroke: url(#ombreStroke);
+  stroke-width: 9.5;
+  stroke-linejoin: round;
+  opacity: 0.24;
+  pointer-events: none;
+}
+
 .intro-ombre-text {
   font-family: var(--font-sans);
-  font-size: 64px;
+  font-size: 86px;
   font-weight: 800;
-  letter-spacing: 0.17em;
-  fill: rgba(255, 255, 255, 0.94);
+  letter-spacing: 0.14em;
+  fill: #03060c;
   stroke: url(#ombreStroke);
-  stroke-width: 2.85;
+  stroke-width: 3.4;
   stroke-linejoin: round;
   paint-order: stroke fill;
   filter: none !important;
@@ -3028,7 +3038,7 @@ body.is-subpage-open .map-pins {
   bottom: max(28px, calc(4.2vh + env(safe-area-inset-bottom, 0px)));
   transform: translateX(-50%);
   z-index: 3;
-  width: min(260px, 62vw);
+  width: min(320px, 66vw);
   pointer-events: none;
 }
 
@@ -3044,7 +3054,7 @@ body.is-subpage-open .map-pins {
   width: 100%;
   height: 3px;
   border-radius: 2px;
-  background: rgba(6, 31, 54, 0.10);
+  background: rgba(255, 255, 255, 0.14);
   overflow: hidden;
 }
 
