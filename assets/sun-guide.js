@@ -1,4 +1,4 @@
-// MAZURY.holiday • 3D Sculpted "Holidyka" Mascot Presenter (60 FPS, Living Blazing Sun Corona, Direct Downward Hop!)
+// MAZURY.holiday • 3D Sculpted "Holidyka" Mascot Presenter (60 FPS, Clean 3D Medallion Without Outer Suns, Direct Downward Hop!)
 const dock = document.getElementById('brand-corner-btn');
 const menu = document.getElementById('cloud-cat-menu');
 const logo = document.querySelector('.brand-corner-svg');
@@ -20,39 +20,12 @@ const HOVER_PROMPTS = {
   'cat:atrakcje':      { gaze: [0.72, 0.32] },
 };
 
-// Build 12 sculpted golden-amber solar corona rays ("słoneczko dookoła niego się ma palić jak już ożyje")
-const CORONA_RAY_COUNT = 12;
-const coronaRaysMarkup = Array.from({ length: CORONA_RAY_COUNT }, (_, i) => {
-  const ang = i * (360 / CORONA_RAY_COUNT);
-  const major = i % 2 === 0;
-  const d = major
-    ? 'M -16 -116 Q -6 -156 0 -182 Q 6 -156 16 -116 Q 0 -123 -16 -116 Z'
-    : 'M -11 -117 Q -4 -144 0 -162 Q 4 -144 11 -117 Q 0 -121 -11 -117 Z';
-  return `<g class="corona-ray-wrap" transform="rotate(${ang})"><path class="corona-ray ${major ? 'is-major' : 'is-minor'}" d="${d}" fill="url(#hol-ray-grad)" stroke="#ff7b00" stroke-width="1.3" stroke-linejoin="round"/></g>`;
-}).join('');
-
-const coronaSparksMarkup = Array.from({ length: 8 }, (_, i) => {
-  const ang = i * 45 + 22.5;
-  return `<circle class="corona-spark" data-ang="${ang}" cx="0" cy="-168" r="${i % 2 === 0 ? 4.8 : 3.6}" fill="#ffb703" stroke="#ff6f00" stroke-width="1"/>`;
-}).join('');
-
 const layer = document.createElement('div');
 layer.className = 'mh-sun-stage';
 layer.hidden = true;
 layer.innerHTML = `
 <svg class="sun-art" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
  <defs>
-   <radialGradient id="sun-aura" cx="50%" cy="48%" r="50%">
-     <stop offset="0%" stop-color="#ffe047" stop-opacity=".94"/>
-     <stop offset="42%" stop-color="#ff9e00" stop-opacity=".62"/>
-     <stop offset="74%" stop-color="#ff6d00" stop-opacity=".26"/>
-     <stop offset="100%" stop-color="#ff5500" stop-opacity="0"/>
-   </radialGradient>
-   <linearGradient id="hol-ray-grad" x1="0.5" y1="1" x2="0.5" y2="0">
-     <stop offset="0%" stop-color="#ff6a00" stop-opacity=".98"/>
-     <stop offset="46%" stop-color="#ffb000" stop-opacity=".96"/>
-     <stop offset="100%" stop-color="#ffe45e" stop-opacity=".94"/>
-   </linearGradient>
    <!-- True 3D Extruded Medallion Cylinder Side Wall (Gold -> Pearl -> Ocean Blue 3D Rim!) -->
    <linearGradient id="hol-3d-cylinder" x1="0.1" y1="0" x2="0.9" y2="1">
      <stop offset="0%" stop-color="#ffe169"/>
@@ -145,13 +118,6 @@ layer.innerHTML = `
  <ellipse class="perch-shadow" fill="url(#sun-shade)" rx="168" ry="30"/>
  <g class="sun-clip-wrap" clip-path="url(#sun-behind)">
    <g class="puppet">
-     <!-- LIVING BLAZING SOLAR CORONA ("słoneczko dookoła niego się ma palić jak już ożyje") -->
-     <g class="solar-corona" opacity="0">
-       <circle class="sun-glow-ring" r="184" fill="url(#sun-aura)"/>
-       <g class="corona-rotor">${coronaRaysMarkup}</g>
-       <g class="corona-sparks">${coronaSparksMarkup}</g>
-     </g>
-
      <g class="limbs"></g>
 
      <!-- TRUE 3D SCULPTED MEDALLION BODY ("w 3D ma być te kółeczko, on też") -->
@@ -216,10 +182,6 @@ const get = (s) => layer.querySelector(s);
 const art = get('.sun-art');
 const clipWrap = get('.sun-clip-wrap');
 const puppet = get('.puppet');
-const solarCorona = get('.solar-corona');
-const coronaRotor = get('.corona-rotor');
-const coronaRays = [...layer.querySelectorAll('.corona-ray')];
-const coronaSparks = [...layer.querySelectorAll('.corona-spark')];
 const coin = get('.coin');
 const coinRimBack = get('.coin-rim-back');
 const coinRimMid = get('.coin-rim-mid');
@@ -520,27 +482,6 @@ function poseAt(t, rest = 0) {
   attr(coinRimBack, 'cy', r2(5.5));
   attr(coinRimMid, 'cx', r2(yawShift * 0.52));
   attr(coinRimMid, 'cy', r2(2.8));
-
-  // LIVING BLAZING SOLAR CORONA ("słoneczko dookoła niego się ma palić jak już ożyje")
-  const coronaIgnite = smooth(t, 1.18, 1.78);
-  show(solarCorona, coronaIgnite * (0.90 + 0.10 * Math.sin(rest * 3.6)));
-  if (coronaIgnite > 0.01 && !quiet.matches) {
-    const liveT = t + rest;
-    move(coronaRotor, `rotate(${r2((liveT * 14) % 360)})`);
-    for (let i = 0; i < coronaRays.length; i++) {
-      const pulse = 0.86 + 0.22 * Math.sin(liveT * 6.4 + i * 1.65) + waveBoost * 0.14;
-      move(coronaRays[i], `scale(1 ${r2(pulse)})`);
-    }
-    for (let i = 0; i < coronaSparks.length; i++) {
-      const sp = coronaSparks[i];
-      const baseAng = Number(sp.dataset.ang || 0) + liveT * 24;
-      const radDist = 152 + 16 * Math.sin(liveT * 4.8 + i * 2.1);
-      const rad = (baseAng * pi) / 180;
-      attr(sp, 'cx', r2(Math.sin(rad) * radDist));
-      attr(sp, 'cy', r2(-Math.cos(rad) * radDist));
-      show(sp, 0.50 + 0.48 * Math.sin(liveT * 7.2 + i * 1.4));
-    }
-  }
 
   const introGaze = Math.sin(pi * smooth(t, 2.82, 3.88));
   const fx = -3.8 * introGaze + smoothGazeX * 5.8;
