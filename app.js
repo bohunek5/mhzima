@@ -713,8 +713,8 @@ function getOverviewScale() {
   const aspect = W / H;
   if (aspect <= 1.0) {
     return W <= 600
-      ? { sx: 1.25, sy: Math.max(0.57, (H - 217) / H) }
-      : { sx: 1.19, sy: 1.0 };
+      ? { sx: 1.12, sy: Math.max(0.85, (H - 64) / H) }
+      : { sx: 1.15, sy: Math.max(0.91, (H - 64) / H) };
   }
   if (MAP_SPREAD.enabled) {
     return { sx: MAP_SPREAD.sx, sy: MAP_SPREAD.sy };
@@ -766,6 +766,7 @@ function getOverviewRenderCam() {
 function getDetailRenderCam() {
   const W = window.innerWidth;
   const isMobile = W <= 860;
+  const isPhoneSheet = W <= 600;
   const p = state.dive.progress;
   const settle = Math.max(0.0, Math.min(1.0, (p - 0.32) / 0.68));
   const easeOut = 1.0 - Math.pow(1.0 - settle, 3);
@@ -773,15 +774,19 @@ function getDetailRenderCam() {
   const loc = LOCATIONS.find((l) => l.id === state.detailLocId);
   const dc = loc?.detailCam || { zoom: 1.14, fx: 0.55, fy: 0.50 };
 
-  const targetZoom = isMobile ? 1.12 : dc.zoom;
-  const startZoom = isMobile ? 1.28 : (dc.zoom + 0.16);
+  const targetZoom = isPhoneSheet ? 1.06 : (isMobile ? 1.12 : dc.zoom);
+  const startZoom = isPhoneSheet ? 1.22 : (isMobile ? 1.28 : (dc.zoom + 0.16));
   const zoom = startZoom + (targetZoom - startZoom) * easeOut;
 
   const parX = state.parallaxX * 0.004;
   const parY = state.parallaxY * 0.003;
   const collapsedShift = (!isMobile && state.offerCollapsed) ? -0.055 : 0.0;
-  const baseFx = isMobile ? Math.min(0.46, dc.fx - 0.10) : (dc.fx + collapsedShift);
-  const baseFy = isMobile ? 0.55 : dc.fy;
+  const baseFx = isPhoneSheet
+    ? 0.50
+    : (isMobile ? Math.min(0.46, dc.fx - 0.10) : (dc.fx + collapsedShift));
+  const baseFy = isPhoneSheet
+    ? (state.offerCollapsed ? 0.50 : Math.min(0.76, dc.fy + 0.165))
+    : (isMobile ? 0.55 : dc.fy);
   const c = clampFocal(baseFx + parX, baseFy + parY, zoom, getDetailCoverScale());
   return { zoom, fx: c.fx, fy: c.fy };
 }
@@ -1031,6 +1036,33 @@ const PIN_MODEL_ANCHOR = {
   mikolajki: { dx: -0.052, roof: 0.496, gap: 15 },
 };
 
+// Phone Portrait (<= 600px) shore-accurate layout & non-colliding model-relative pin anchors
+const MOBILE_PORTRAIT_LAYOUT = {
+  fuleda:    { x: 0.268, y: 0.222, width: 0.180 },
+  stranda:   { x: 0.442, y: 0.320, width: 0.204 },
+  kisajno:   { x: 0.706, y: 0.230, width: 0.178 },
+  skorupki:  { x: 0.328, y: 0.592, width: 0.198 },
+  mikolajki: { x: 0.272, y: 0.816, width: 0.212 },
+};
+
+const MOBILE_PIN_ANCHOR = {
+  fuleda:    { dx: -0.04, roof: 0.46, gap: 4 },
+  stranda:   { dx: -0.26, roof: 0.46, gap: 6 },
+  stillo:    { dx:  0.88, roof: 0.10, gap: 2 },
+  kisajno:   { dx:  0.10, roof: 0.48, gap: 4 },
+  skorupki:  { dx:  0.00, roof: 0.48, gap: 5 },
+  mikolajki: { dx:  0.02, roof: 0.48, gap: 5 },
+};
+
+const TABLET_PORTRAIT_PIN_ANCHOR = {
+  fuleda:    { dx:  0.08, roof: 0.47, gap: 8 },
+  stranda:   { dx: -0.14, roof: 0.44, gap: 9 },
+  stillo:    { dx:  0.62, roof: 0.22, gap: 16 },
+  kisajno:   { dx:  0.10, roof: 0.49, gap: 10 },
+  skorupki:  { dx: -0.04, roof: 0.49, gap: 12 },
+  mikolajki: { dx: -0.04, roof: 0.49, gap: 12 },
+};
+
 const PIN_PREF_OFFSET_X = {
   fuleda: 0.12,
   stranda: 0.00,
@@ -1128,11 +1160,8 @@ function getFrontPlateUrl() {
     : BRAND.worldPlate;
 }
 
-function getPortraitFocalY(sy, zoom) {
-  const H = Math.max(1, window.innerHeight);
-  return window.innerWidth <= 600
-    ? 0.5 + (0.50 - 52 / (H * Math.max(0.04, 1 - sy))) * (1 / (sy * zoom) - 1)
-    : 0.5;
+function getPortraitFocalY(_sy, _zoom) {
+  return window.innerWidth <= 600 ? 0.492 : 0.496;
 }
 
 function isFrontPaused() {
@@ -1246,6 +1275,12 @@ function updateMapMetrics() {
         titleNode.textContent = raw;
       }
     }
+    const priceNode = el.querySelector('.map-pin__price');
+    if (priceNode) {
+      priceNode.textContent = mobile
+        ? loc.priceFrom.replace(/^od\s+/i, '')
+        : loc.priceFrom;
+    }
   }
 
   lastLabelFrame = '';
@@ -1295,10 +1330,13 @@ function spriteRect(loc, cam) {
       midY: port.midY + dy / pxH,
     };
   }
-  const { x, y, width } = loc.mapPos;
   const W = window.innerWidth;
   const H = window.innerHeight;
   const mobile = W <= 600;
+  const mobPos = (mobile && W <= H) ? MOBILE_PORTRAIT_LAYOUT[loc.id] : null;
+  const x = mobPos ? mobPos.x : loc.mapPos.x;
+  const y = mobPos ? mobPos.y : loc.mapPos.y;
+  const width = mobPos ? mobPos.width : loc.mapPos.width;
   const inset = (loc.id === 'fuleda' && W > 600 && W <= 860 && H > 650)
     ? Math.max(0, 141 / H - y)
     : 0;
@@ -1308,7 +1346,7 @@ function spriteRect(loc, cam) {
   const center = uvToScreen(midX, midY, cam);
   const zoomKeep = 1 / Math.pow(Math.max(1.0, cam.zoom), 0.16);
   const spreadKeep = (MAP_SPREAD.enabled && W > H) ? MAP_SPREAD.modelKeep : 1.0;
-  const w = Math.min(center.pxW, center.pxH * 1.98) * width * zoomKeep * spreadKeep * LOCATION_MODEL_BOOST * (mobile ? 1.14 : 1.0);
+  const w = Math.min(center.pxW, center.pxH * 1.98) * width * zoomKeep * spreadKeep * LOCATION_MODEL_BOOST * (mobile ? 1.16 : 1.0);
   const bmp = atlasSprites.get(loc.id);
   const h = w * (bmp ? bmp.height / bmp.width : 0.62);
   return { x: center.x, y: center.y, w, h, midX, midY };
@@ -1377,138 +1415,40 @@ function getSafePinScreenPos(loc, cam, W, H) {
   resolvedKey = key;
 
   const mobile = W <= 600;
-  const landscapeDesktop = !mobile && W > H && W > 860;
-  const zoomedIn = cam.zoom > 1.025;
+  const portraitMode = W <= H || W <= 860;
 
-  // Deterministic Model-Anchored Pin Placement ("lokacja, nad nią napis, stała wielkość" at ALL zoom levels!)
-  // Zero viewport-edge minY clamping -> zooming in NEVER pushes top plaques onto building roofs!
-  if (landscapeDesktop || zoomedIn) {
-    for (const { el, loc: l } of cachedPinNodes) {
-      if (!l) continue;
-      const r = spriteRect(l, cam);
-      const w = Math.max(44, el.offsetWidth * tokenRatio);
-      const h = Math.max(44, el.offsetHeight * tokenRatio);
-      const anc = PIN_MODEL_ANCHOR[l.id] || { dx: 0, roof: 0.48, gap: 10 };
-      const cx = r.x + (mobile ? (l.id === 'stillo' ? 0.20 : 0) : anc.dx) * r.w;
-      const gapPx = (mobile ? 5 : anc.gap) * tokenRatio;
-      const cy = r.y - r.h * anc.roof - gapPx - h * 0.5;
-
-      if (
-        cx + w * 0.65 < -30 ||
-        cx - w * 0.65 > W + 30 ||
-        cy + h * 0.65 < -30 ||
-        r.y - r.h * 0.60 > H + 30
-      ) {
-        resolvedPins.set(l.id, OUT_OF_FRAME);
-      } else {
-        resolvedPins.set(l.id, { x: cx, y: cy, w, h });
-      }
-    }
-    return resolvedPins.get(loc.id) || OUT_OF_FRAME;
-  }
-
-  // Portrait Tablet & Phone 1-Look Overview (zoom <= 1.025)
-  const used = [
-    elementBox(atlasSourceEl),
-    elementBox(btnOpenCalendar),
-    elementBox(brandBtn),
-  ];
-
-  const ryn = uvToScreen(...ATLAS_POINTS.ryn, cam);
-  used.push({ x: ryn.x - 0.011 * ryn.pxW, y: ryn.y - 0.023 * ryn.pxH, w: ryn.pxW * 0.054, h: ryn.pxH * 0.044 });
-
-  for (const id of Object.keys(ATLAS_SITES)) {
-    const r = landmarkRect(id, cam);
-    used.push({ ...r, w: r.w * 0.72, h: r.h * 0.72, site: id });
-  }
-
-  const pins = cachedPinNodes.map(({ el, loc: l }) => {
+  // Deterministic Model-Anchored Pin Placement across ALL viewports (Desktop, Tablet & Mobile!)
+  // Ensures every resort plaque sits directly above its own 3D miniature ("miejsca trafiają 100%")
+  for (const { el, loc: l } of cachedPinNodes) {
+    if (!l) continue;
     const r = spriteRect(l, cam);
-    used.push({ ...r, w: r.w * (l.id === 'stillo' ? 0.86 : 0.72), h: r.h * 0.72, model: l.id });
-    const medEl = el.querySelector('.map-pin__medallion');
-    const plaqueEl = el.querySelector('.map-pin__plaque');
     const w = Math.max(44, el.offsetWidth * tokenRatio);
     const h = Math.max(44, el.offsetHeight * tokenRatio);
-    const medS = medEl ? medEl.offsetWidth * tokenRatio : Math.min(w, h * 0.5);
-    const plaqueH = plaqueEl ? plaqueEl.offsetHeight * tokenRatio : h * 0.46;
-    return { id: l.id, r, w, h, medS, plaqueH };
-  });
+    const anc = (mobile && W <= H)
+      ? (MOBILE_PIN_ANCHOR[l.id] || PIN_MODEL_ANCHOR[l.id])
+      : (W <= 860 && W <= H)
+        ? (TABLET_PORTRAIT_PIN_ANCHOR[l.id] || PIN_MODEL_ANCHOR[l.id])
+        : (PIN_MODEL_ANCHOR[l.id] || { dx: 0, roof: 0.48, gap: 10 });
+    let cx = r.x + anc.dx * r.w;
+    const gapPx = anc.gap * tokenRatio;
+    let cy = r.y - r.h * anc.roof - gapPx - h * 0.5;
 
-  const pinSubBoxes = (cx, cy, w, h, medS, plaqueH) => [
-    { x: cx, y: cy - h * 0.5 + medS * 0.5, w: medS + 4, h: medS + 2 },
-    { x: cx, y: cy + h * 0.5 - plaqueH * 0.5, w, h: plaqueH },
-  ];
-
-  const order = ['fuleda', 'kisajno', 'stranda', 'stillo', 'skorupki', 'mikolajki'];
-  for (const id of order) {
-    const item = pins.find((p) => p.id === id);
-    if (!item) continue;
-    const { r, w, h, medS, plaqueH } = item;
-    if (r.x < 4 || r.x > W - 4 || r.y < 0 || r.y > H - (mobile ? 164 : 0)) {
-      resolvedPins.set(id, OUT_OF_FRAME);
-      continue;
-    }
-    const margin = mobile ? 2 : Math.min(13, H * 0.011);
-    const yTop = mobile ? 56 : Math.min(12, H * 0.012);
-    const liftMult = mobile
-      ? (id === 'stillo' ? 0.56 : 0.47)
-      : (id === 'stillo' ? 0.54 : (id === 'stranda' ? 0.52 : 0.47));
-    const bottom = r.y - r.h * liftMult - margin;
-    const minX = w * 0.5 + 5;
-    const maxX = W - w * 0.5 - 5;
-    const minY = h * 0.5 + yTop;
-    const prefShift = mobile ? (id === 'stillo' ? r.w * 0.22 : 0) : (PIN_PREF_OFFSET_X_BASE[id] || 0) * r.w;
-    const baseX = limitVal(r.x + prefShift, minX, maxX);
-    const baseY = Math.max(minY, bottom - h * 0.5);
-
-    const options = [{ x: baseX, y: baseY }, { x: limitVal(r.x, minX, maxX), y: baseY }];
-    for (const a of used) {
-      const dx = (w + a.w) * 0.5 + 6;
-      const dy = (h + a.h) * 0.5 + 5;
-      options.push(
-        { x: a.x + dx, y: baseY },
-        { x: a.x - dx, y: baseY },
-        { x: baseX, y: a.y - dy },
-        { x: baseX, y: a.y + dy }
-      );
+    if (portraitMode && cam.zoom <= 1.03) {
+      cx = limitVal(cx, w * 0.5 + 5, W - w * 0.5 - 5);
+      cy = limitVal(cy, h * 0.5 + (mobile ? 56 : 68), H - h * 0.5 - 64);
     }
 
-    let choice = null;
-    let bestScore = Infinity;
-    const maxSpanX = id === 'stillo' ? w * 1.25 : w * 0.82;
-    const maxLiftY = r.h * 1.15 + Math.max(40, H * 0.06);
-
-    for (const pt of options) {
-      const c = { x: limitVal(pt.x, minX, maxX), y: Math.max(minY, pt.y), w, h };
-      if (c.y + h * 0.5 > r.y - r.h * (id === 'stillo' ? 0.08 : 0.24)) continue;
-      if (Math.abs(c.x - r.x) > maxSpanX) continue;
-      if (r.y - c.y - h * 0.5 > maxLiftY) continue;
-
-      const subParts = pinSubBoxes(c.x, c.y, w, h, medS, plaqueH);
-      const blocked = used.some((a) => subParts.some((part) => {
-        if (!boxesOverlap(a, part, 3)) return false;
-        if (a.model) return boxesOverlap({ ...a, w: a.w * 0.46, h: a.h * 0.44 }, part, 1);
-        if (a.site && mobile) return boxesOverlap({ ...a, w: a.w * 0.78, h: a.h * 0.78 }, part, 0);
-        return true;
-      }));
-      if (blocked) continue;
-
-      const score = Math.abs(c.x - baseX) * 3.8 + Math.abs(c.y - baseY);
-      if (score < bestScore) {
-        bestScore = score;
-        choice = c;
-      }
+    if (
+      cx + w * 0.65 < -30 ||
+      cx - w * 0.65 > W + 30 ||
+      cy + h * 0.65 < -30 ||
+      r.y - r.h * 0.60 > H + 30
+    ) {
+      resolvedPins.set(l.id, OUT_OF_FRAME);
+    } else {
+      resolvedPins.set(l.id, { x: cx, y: cy, w, h });
     }
-
-    if (!choice) {
-      choice = { x: baseX, y: baseY, w, h };
-    }
-    for (const part of pinSubBoxes(choice.x, choice.y, w, h, medS, plaqueH)) {
-      used.push(part);
-    }
-    resolvedPins.set(id, choice);
   }
-
   return resolvedPins.get(loc.id) || OUT_OF_FRAME;
 }
 
@@ -1615,8 +1555,8 @@ function drawLeaders(c, cam) {
     const r = spriteRect(loc, cam);
     const startY = pin.y + pin.h * 0.5 - 3;
     const endY = r.y - r.h * 0.24;
-    const startX = limitVal(r.x, pin.x - pin.w * 0.34, pin.x + pin.w * 0.34);
-    if (endY <= startY || endY - startY > H * 0.16) continue;
+    const startX = limitVal(r.x, pin.x - pin.w * 0.38, pin.x + pin.w * 0.38);
+    if (endY <= startY || endY - startY > H * 0.24) continue;
 
     const active = state.hoveredZoneId === loc.id;
     const thickness = (active ? 2.1 : 1.25) * Math.max(0.95, tokenRatio);
@@ -1852,10 +1792,16 @@ function resolveStaticPlaceWorldPositions(W, H) {
 
   for (const id of Object.keys(ATLAS_SITES)) {
     const r = landmarkRect(id, baseCam);
-    hard.push({ ...r, w: r.w * 0.76, h: r.h * 0.82 });
+    const k = W <= 860 ? 0.62 : 0.76;
+    hard.push({ ...r, w: r.w * k, h: r.h * k });
   }
   const ryn = uvToScreen(...ATLAS_POINTS.ryn, baseCam);
-  hard.push({ x: ryn.x - 0.011 * ryn.pxW, y: ryn.y - 0.023 * ryn.pxH, w: ryn.pxW * 0.054, h: ryn.pxH * 0.044 });
+  hard.push({
+    x: ryn.x - 0.011 * ryn.pxW,
+    y: ryn.y - 0.023 * ryn.pxH,
+    w: ryn.pxW * (W <= 860 ? 0.036 : 0.054),
+    h: ryn.pxH * (W <= 860 ? 0.030 : 0.044),
+  });
 
   const dims = placeButtons.map(({ el }) => [el.offsetWidth, el.offsetHeight]);
 
@@ -1863,30 +1809,41 @@ function resolveStaticPlaceWorldPositions(W, H) {
     const pos = (W <= 600 && place.mobileAt) ? place.mobileAt : place.at;
     let pt = uvToScreen(pos[0], pos[1], baseCam);
 
-    if (place.id === 'ryn' && W > 600) {
-      pt = { x: ryn.x - 0.008 * ryn.pxW, y: ryn.y - 0.046 * ryn.pxH - 14 };
+    if (place.id === 'ryn') {
+      pt = {
+        x: ryn.x - 0.008 * ryn.pxW,
+        y: ryn.y - (W <= 600 ? 0.044 * ryn.pxH + 9 : 0.046 * ryn.pxH + 14),
+      };
     }
 
     const box = {
       x: pt.x,
       y: pt.y,
       w: Math.max(36, dims[idx][0]),
-      h: (place.sub && W > 1150) ? Math.max(28, 0.0135 * W) : Math.max(18, 0.009 * W),
+      h: (place.sub && W > 1150) ? Math.max(28, 0.0135 * W) : Math.max(16, W <= 600 ? 18 : 0.009 * W),
     };
 
-    if (W > 860 && ATLAS_SITES[place.id]) {
+    // Anchor landmarks directly to their true 3D sprite on ALL viewports (Desktop, Tablet & Mobile!)
+    if (ATLAS_SITES[place.id]) {
       const r = landmarkRect(place.id, baseCam);
-      const gap = Math.max(20, box.h * 0.5) + 4;
+      const isMob = W <= 860;
+      const gap = isMob ? Math.max(9, box.h * 0.44) + 2 : Math.max(20, box.h * 0.5) + 4;
       if (place.id === 'sztynort') {
         const rightX = r.x + r.w * 0.5 + box.w * 0.5 + 6;
         const leftX = r.x - r.w * 0.5 - box.w * 0.5 - 6;
-        const yPos = Math.max(24, r.y);
-        const rightCand = { ...box, x: rightX, y: yPos, h: Math.max(38, box.h) };
+        const yPos = Math.max(isMob ? 58 : 24, r.y);
+        const rightCand = { ...box, x: rightX, y: yPos, h: Math.max(isMob ? 22 : 38, box.h) };
         box.x = hard.some((b) => boxesOverlap(rightCand, b, 2)) ? leftX : rightX;
         box.y = yPos;
       } else if (place.id === 'wieza') {
-        box.x = r.x + r.w * 0.5 + box.w * 0.5 + 7;
-        box.y = r.y;
+        const rightX = r.x + r.w * 0.5 + box.w * 0.5 + (isMob ? 4 : 7);
+        if (isMob && rightX + box.w * 0.5 > W - 5) {
+          box.x = Math.min(W - box.w * 0.5 - 5, r.x);
+          box.y = r.y + r.h * 0.5 + gap;
+        } else {
+          box.x = rightX;
+          box.y = r.y;
+        }
       } else if (['boyen', 'wilkasy', 'ekomarina', 'zamek', 'port'].includes(place.id)) {
         box.x = r.x;
         box.y = r.y + r.h * 0.5 + gap;
@@ -1901,17 +1858,22 @@ function resolveStaticPlaceWorldPositions(W, H) {
       return;
     }
 
-    const isFree = (r) => r.x > r.w * 0.5 + 5
-      && r.x < W - r.w * 0.5 - 5
-      && r.y > (W <= 600 ? 58 : 20)
-      && r.y < H - (W <= 600 ? 186 : 6)
-      && !hard.some((b) => boxesOverlap(place.title ? { ...r, h: Math.max(38, r.h) } : r, b, b.isModel ? 11 : 4));
+    const isMobView = W <= 860;
+    const hitPad = isMobView ? 1 : 4;
+    const modelPad = isMobView ? 2 : 11;
+    const minLabelH = isMobView ? 16 : 38;
+    const isFree = (r) => r.x > r.w * 0.5 + 4
+      && r.x < W - r.w * 0.5 - 4
+      && r.y > (W <= 600 ? 54 : 20)
+      && r.y < H - (isMobView ? 64 : 6)
+      && !hard.some((b) => boxesOverlap(place.title ? { ...r, h: Math.max(minLabelH, r.h) } : r, b, b.isModel ? modelPad : hitPad));
 
     let ok = isFree(box) && (place.town || place.allowShore || isLabelBoxOverWater(box, baseCam));
 
     if (!ok) {
-      const syStep = limitVal(H * 0.036, 18, 52);
-      const sxStep = limitVal(W * 0.030, 20, 74);
+      // Keep fallback search tight on mobile so labels NEVER drift across lakes/forests onto wrong landmarks!
+      const syStep = isMobView ? limitVal(H * 0.018, 9, 18) : limitVal(H * 0.036, 18, 52);
+      const sxStep = isMobView ? limitVal(W * 0.025, 10, 20) : limitVal(W * 0.030, 20, 74);
       const offsets = [
         [0, 0], [0, -syStep], [0, syStep], [-sxStep, 0], [sxStep, 0],
         [-sxStep, -syStep], [sxStep, syStep], [-sxStep, syStep], [sxStep, -syStep],
@@ -1944,7 +1906,7 @@ function resolveStaticPlaceWorldPositions(W, H) {
     const wy = (box.y / H - 0.5) / sy + baseCam.fy;
     resolvedPlaceWorld.set(place.id, { wx, wy, ok });
     if (ok) {
-      hard.push({ ...box, h: place.title ? Math.max(box.h, 38) : box.h });
+      hard.push({ ...box, h: place.title ? Math.max(box.h, minLabelH) : box.h });
     }
   });
 }
@@ -2526,16 +2488,20 @@ function buildNavigationUI() {
     });
   });
 
-  // Balanced 2x3 1-Look Phone Dock (all 6 locations visible at once with price, ZERO horizontal scrolling & ZERO truncation!)
-  mobileLocBarEl.innerHTML = LOCATIONS.map((loc) => `
-    <button type="button" class="mob-loc-btn" data-id="${loc.id}">
-      <span class="mob-loc-name">${loc.mobileName || loc.shortName}</span>
-      <span class="mob-loc-price">${loc.priceFrom}</span>
-    </button>
+  // Sleek 1-Row Mobile & Tablet Portrait 5-Category Bar (unlocks all 5 categories on mobile while freeing +120px of full-screen 3D map!)
+  const mobCats = [
+    { id: 'apartamenty', label: 'Apartamenty' },
+    { id: 'domki',       label: 'Domki' },
+    { id: 'pokoje',      label: 'Pokoje' },
+    { id: 'czarter',     label: 'Czarter' },
+    { id: 'atrakcje',    label: 'Atrakcje' },
+  ];
+  mobileLocBarEl.innerHTML = mobCats.map((c) => `
+    <button type="button" class="mob-cat-btn" data-cat="${c.id}">${c.label}</button>
   `).join('');
 
-  mobileLocBarEl.querySelectorAll('.mob-loc-btn').forEach((btn) => {
-    btn.addEventListener('click', () => flyToLocation(btn.dataset.id));
+  mobileLocBarEl.querySelectorAll('.mob-cat-btn').forEach((btn) => {
+    btn.addEventListener('click', () => openCategoryPage(btn.dataset.cat));
   });
 }
 
@@ -4101,12 +4067,13 @@ function updateDiveChoreography(nowMs) {
 function findLocationAtPointer(clientX, clientY) {
   if (state.activeLocId || state.dive.progress > 0.1 || !state.ready) return null;
   const ovCam = getOverviewRenderCam();
+  const touchPad = window.innerWidth <= 860 ? 0.62 : 0.46;
   let hit = null;
   let best = 1.0;
   for (const id of DRAW_ORDER) {
     const loc = RESORTS_BY_ID[id];
     const r = spriteRect(loc, ovCam);
-    const d = Math.hypot((clientX - r.x) / Math.max(14, r.w * 0.46), (clientY - r.y) / Math.max(14, r.h * 0.48));
+    const d = Math.hypot((clientX - r.x) / Math.max(20, r.w * touchPad), (clientY - r.y) / Math.max(20, r.h * (touchPad + 0.03)));
     if (d < best) {
       best = d;
       hit = loc;
@@ -4307,6 +4274,7 @@ function attachMapInteraction() {
   });
 
   calCloseBtn?.addEventListener('click', () => closeTopLayer(calDialog, btnOpenCalendar));
+  document.getElementById('cal-mob-close-btn')?.addEventListener('click', () => closeTopLayer(calDialog, btnOpenCalendar));
   calDialog.addEventListener('click', (e) => {
     const t = e.target;
     if (t === calDialog || t.id === 'cal-hub-grid' || t.id === 'cal-left-rail' || t.id === 'cal-main-deck') {
@@ -4863,6 +4831,8 @@ function initCalendar() {
     renderQuotes();
     document.body.classList.add('is-cal-open');
     calDialog.showModal();
+    calDialog.scrollTop = 0;
+    requestAnimationFrame(() => { calDialog.scrollTop = 0; });
     btnOpenCalendar.setAttribute('aria-expanded', 'true');
     startHotSaleSlideshow();
   };

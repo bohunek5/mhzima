@@ -81,8 +81,8 @@ body:has(dialog[open]) .mh-sun-stage {
 }
 
 @media (max-width: 860px) {
-  #brand-btn:hover {
-    transform: none;
+  .mh-sun-stage {
+    display: none !important;
   }
 }
 
