@@ -1435,7 +1435,7 @@ body.is-zoomed:not(.is-offer-collapsed) .offer-panel {
 .op-gallery {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 6.75;
+  height: clamp(148px, 18.8svh, 244px);
   flex-shrink: 0;
   background: #dce8f0;
   overflow: hidden;
@@ -1643,14 +1643,14 @@ body.is-zoomed:not(.is-offer-collapsed) .offer-panel {
   transform: translateY(-1px);
 }
 
-/* Offer Body — Breathable Full-Height Resort Drawer Layout (ZERO cramping, ZERO dead space!) */
+/* Offer Body — Fluid Viewport-Aware Resort Drawer Layout (100% 1-Look on 1240px & 945px Chrome Windows!) */
 .op-body {
   flex: 1 1 auto;
-  padding: 15px 18px 16px;
+  padding: clamp(9px, 1.15svh, 14px) 18px clamp(8px, 1svh, 12px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 12px;
+  gap: clamp(7px, 0.95svh, 11px);
 }
 
 .op-head-row {
@@ -1688,25 +1688,25 @@ body.is-zoomed:not(.is-offer-collapsed) .offer-panel {
   flex-shrink: 0;
 }
 
-/* 2. Spacious 2x2 Advantage Icons Grid ("niżej ikonki zalet" — zero cramping!) */
+/* 2. Spacious 2x2 Advantage Icons Grid ("niżej ikonki zalet" — fluid height!) */
 .op-amenities {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 9px;
+  gap: clamp(6px, 0.72svh, 9px);
 }
 
 .op-amenity {
   display: flex;
   align-items: center;
-  gap: 11px;
-  padding: 10px 13px;
+  gap: 10px;
+  padding: clamp(7px, 0.82svh, 10px) 12px;
   border-radius: var(--r-sm);
   background: #ffffff;
   border: 1.5px solid #c5d6e6;
   box-shadow: 0 3px 9px rgba(8, 28, 46, 0.05);
-  font-size: 13.4px;
+  font-size: clamp(12.2px, 1.04svh, 13.4px);
   font-weight: 800;
-  line-height: 1.24;
+  line-height: 1.22;
   color: #071e32;
 }
 
@@ -1742,14 +1742,14 @@ body.is-zoomed:not(.is-offer-collapsed) .offer-panel {
 /* 4. Embedded Drawer Monthly Availability Calendar */
 .op-avail-card {
   flex-shrink: 0;
-  padding: 11px 14px 11px;
+  padding: clamp(8px, 0.92svh, 11px) 13px;
   border-radius: var(--r-md);
   background: #ffffff;
   border: 1.5px solid #c6d7e6;
   box-shadow: 0 4px 14px rgba(8, 28, 46, 0.05);
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: clamp(5px, 0.68svh, 8px);
 }
 
 .op-avail-head {
@@ -1773,12 +1773,13 @@ body.is-zoomed:not(.is-offer-collapsed) .offer-panel {
   color: var(--logo-gold-deep);
 }
 
-/* 5. Bottom Warm-Yellow Price ("za dobę") & Selected Stay Card Below Calendar! */
+/* 5. Pinned Bottom Warm-Yellow Price ("za dobę") & Selected Stay Card Directly Above .op-foot! */
 .op-bottom-yellow-card {
   position: relative;
   overflow: hidden;
   flex-shrink: 0;
-  padding: 12px 16px 12px;
+  margin: 0 16px 8px;
+  padding: clamp(9px, 0.98svh, 12px) 15px;
   border-radius: var(--r-md);
   background: linear-gradient(108deg, #fff9df 0%, #ffefba 54%, #fff6d1 100%);
   border: 1.5px solid #e6ab24;
@@ -1786,7 +1787,7 @@ body.is-zoomed:not(.is-offer-collapsed) .offer-panel {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
 }
 
 .op-bottom-yellow-card::before {
@@ -1822,6 +1823,8 @@ body.is-zoomed:not(.is-offer-collapsed) .offer-panel {
   letter-spacing: -0.015em;
   color: #071e32;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .op-byc-meta {
@@ -1961,14 +1964,14 @@ body.is-zoomed:not(.is-offer-collapsed) .offer-panel {
 .oqp-btn {
   position: relative;
   overflow: hidden;
-  min-height: 38px;
-  padding: 6px 10px 5.5px;
+  min-height: clamp(30px, 2.9svh, 37px);
+  padding: 4px 9px 4px;
   border-radius: 6px;
   background: linear-gradient(180deg, #ffffff 0%, #f3f7fc 100%);
   border: 1.5px solid #c9daea;
   box-shadow: 0 2px 6px rgba(8, 28, 46, 0.06);
   color: #072036;
-  font-size: 12.6px;
+  font-size: clamp(11.6px, 1svh, 12.6px);
   font-weight: 800;
   text-align: center;
   transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.12s, box-shadow 0.15s;
@@ -2065,23 +2068,23 @@ body.is-zoomed:not(.is-offer-collapsed) .offer-panel {
 }
 
 .offer-panel .avail-grid {
-  gap: 6px;
-  padding: 8px;
+  gap: clamp(3.5px, 0.42svh, 5.5px);
+  padding: clamp(5px, 0.55svh, 7px) 7px;
 }
 
 .offer-panel .avail-day {
-  height: clamp(34px, 3.2vh, 41px);
-  font-size: 13.8px;
+  height: clamp(24px, 2.55svh, 34px);
+  font-size: clamp(12px, 1.05svh, 13.5px);
 }
 
 .offer-panel .avail-grid.is-six-rows {
-  gap: 5px;
-  padding: 7px;
+  gap: clamp(3px, 0.36svh, 4.5px);
+  padding: clamp(4px, 0.48svh, 6px) 7px;
 }
 
 .offer-panel .avail-grid.is-six-rows .avail-day {
-  height: clamp(31px, 2.9vh, 37px);
-  font-size: 13.2px;
+  height: clamp(21px, 2.32svh, 31px);
+  font-size: clamp(11.5px, 1svh, 13px);
 }
 
 .avail-day.is-wknd:not(.is-busy):not(.is-in-range):not(.is-edge),
@@ -3953,7 +3956,7 @@ dialog::backdrop {
 .filter-chip {
   position: relative;
   overflow: hidden;
-  flex: 1 1 calc(25% - 8px);
+  flex: 1 1 max(142px, calc(25% - 8px));
   min-height: 44px;
   padding: 7px 11px 6.5px;
   border-radius: 7px;
@@ -5004,7 +5007,7 @@ dialog::backdrop {
 /* Tablet Layout (861px – 1219px, e.g. iPad Landscape 1024x768) */
 @media (max-width: 1219px) and (min-width: 861px) {
   .cal-dialog {
-    padding: 10px;
+    padding: 12px;
     overflow-y: auto;
   }
   .cal-hub-layout {
@@ -5016,7 +5019,19 @@ dialog::backdrop {
     width: 100%;
     height: auto;
     order: 1;
-    grid-template-columns: 356px minmax(0, 1fr);
+    grid-template-columns: 424px minmax(0, 1fr);
+    gap: 14px;
+  }
+  .cal-col-calendar {
+    justify-content: flex-start;
+  }
+  .cal-amen-filters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .cal-amen-filters .filter-chip:last-child {
+    grid-column: 1 / -1;
   }
   .cal-left-rail {
     width: 100%;
@@ -5032,8 +5047,11 @@ dialog::backdrop {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .cal-right-quotes-card {
+    height: auto;
+  }
   .cal-quotes-list {
-    max-height: 410px;
+    max-height: 560px;
   }
 }
 
@@ -5117,7 +5135,7 @@ dialog::backdrop {
    ========================================================================= */
 @media (max-width: 1540px) and (min-width: 1261px) {
   .offer-panel {
-    top: 74px;
+    top: 12px;
     width: min(585px, 44vw);
   }
 }
@@ -5165,11 +5183,11 @@ dialog::backdrop {
     width: clamp(290px, 28vw, 370px);
   }
   .offer-panel {
-    top: 72px;
-    width: min(460px, 45vw);
+    top: 12px;
+    width: min(468px, 46vw);
   }
   .op-gallery {
-    aspect-ratio: 16 / 5.6;
+    height: 138px;
   }
   .offer-panel .avail-day {
     height: 22px;
@@ -5330,11 +5348,11 @@ dialog::backdrop {
       padding-left: 8px;
     }
     .offer-panel {
-      top: 70px;
+      top: 12px;
       right: 12px;
       left: auto;
       bottom: 12px;
-      width: min(440px, 58vw);
+      width: min(452px, 59vw);
       height: auto;
       transform: translateX(calc(100% + 24px));
     }
@@ -5457,9 +5475,74 @@ dialog::backdrop {
       right: 6px;
       bottom: calc(6px + env(safe-area-inset-bottom, 0px));
       width: auto;
-      height: 58svh;
+      height: 64svh;
       padding: 4px;
       transform: translateY(106%);
+    }
+    .offer-panel .op-gallery {
+      height: 126px;
+    }
+    .offer-panel .op-thumbs {
+      padding: 4px 10px;
+    }
+    .offer-panel .op-thumb {
+      width: 48px;
+      height: 32px;
+    }
+    .offer-panel .op-bottom-yellow-card {
+      margin: 4px 10px 4px;
+      padding: 7px 10px;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .offer-panel .op-byc-dates {
+      font-size: 12.8px;
+    }
+    .offer-panel .op-byc-meta,
+    .offer-panel .op-byc-note {
+      display: none;
+    }
+    .offer-panel .op-byc-prices {
+      width: auto;
+      gap: 6px;
+    }
+    .offer-panel .op-byc-rate,
+    .offer-panel .op-byc-total {
+      flex: none;
+      align-items: flex-end;
+      padding: 4px 8px;
+    }
+    .offer-panel .op-price-val,
+    .offer-panel .op-byc-sum {
+      font-size: 13.8px;
+    }
+    .offer-panel .op-byc-kicker {
+      font-size: 8.5px;
+    }
+    .offer-panel .op-price-unit {
+      font-size: 9.8px;
+    }
+    @media (max-width: 385px) {
+      .offer-panel .op-bottom-yellow-card {
+        padding: 6px 8px;
+        gap: 6px;
+      }
+      .offer-panel .op-byc-dates {
+        font-size: 11.4px;
+      }
+      .offer-panel .op-byc-prices {
+        gap: 4px;
+      }
+      .offer-panel .op-byc-rate,
+      .offer-panel .op-byc-total {
+        padding: 3.5px 6.5px;
+      }
+      .offer-panel .op-price-val,
+      .offer-panel .op-byc-sum {
+        font-size: 12.6px;
+      }
     }
     body.is-zoomed .offer-panel {
       transform: translateY(0);
@@ -5617,14 +5700,17 @@ dialog::backdrop {
   .cal-day                { height: 42px; min-height: 42px; font-size: 15px; }
   .cal-controls-row       { grid-template-columns: 1fr; gap: 7px; }
   .cal-top-filters        { order: 4; }
+  .cal-amen-filters       { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .cal-amen-filters .filter-chip { min-height: 42px; padding: 6px 9px; font-size: 12.2px; white-space: normal; line-height: 1.18; }
+  .cal-amen-filters .filter-chip:last-child { grid-column: 1 / -1; }
   .cal-quotes-head        { flex-wrap: wrap; gap: 8px; }
   .cal-quotes-title       { font-size: 17px; }
   .cal-right-quotes-card .dialog-close { display: none; }
   .cal-right-quotes-card  { order: 5; height: auto; padding: 13px; }
-  .op-bottom-yellow-card  { flex-direction: column; align-items: stretch; gap: 9px; padding: 11px 12px; }
-  .op-byc-prices          { width: 100%; }
-  .op-byc-rate,
-  .op-byc-total           { flex: 1; align-items: flex-start; }
+  .hotsale-heading        { font-size: 17.5px; }
+  .hs-head-pill           { font-size: 15.5px; padding: 2.5px 8px; }
+  .hs-disc-chip           { font-size: 11.8px; padding: 3.5px 8px 4.5px; }
+  .op-bottom-yellow-card  { margin: 0 12px 6px; padding: 9px 12px; gap: 10px; }
   .hotsale-card           { order: 6; padding: 11px; }
   .hs-item                { grid-template-columns: 86px 1fr; gap: 8px; padding: 8px; }
   .hs-thumb-wrap          { width: 86px; height: 74px; }
@@ -6717,112 +6803,162 @@ body:is(.is-zoomed, .is-diving, .is-subpage-open, .is-cat-open) #map-pins {
   }
 }
 
-/* Full HD / Standard Desktop Height (<= 1180px, e.g. 1920x1080): 100% 1-Look Resort Drawer Including Bottom Yellow Price Card! */
-@media (max-height: 1180px) and (min-width: 861px) {
+@media (max-width: 1120px) and (min-width: 601px) {
+  .offer-panel .op-byc-note {
+    display: none;
+  }
+  .offer-panel .op-byc-dates {
+    font-size: 13.8px;
+  }
+  .offer-panel .op-byc-prices {
+    gap: 7px;
+  }
+  .offer-panel .op-byc-rate,
+  .offer-panel .op-byc-total {
+    padding: 5px 10px;
+  }
+  .offer-panel .op-price-val,
+  .offer-panel .op-byc-sum {
+    font-size: 16.5px;
+  }
+  .cat-topbar-inner {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 18px 8px;
+  }
+  .cat-nav-right {
+    grid-row: 1;
+    grid-column: 2;
+    justify-self: end;
+  }
+  .cat-switch-nav {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .cat-switch-tab {
+    justify-content: center;
+    display: flex;
+    align-items: center;
+  }
+}
+
+/* Compact Desktop Browser Windows (<= 1120px innerHeight, e.g. 1920x945 real Chrome with tabs + taskbar!): 100% 1-Look Resort Drawer! */
+@media (max-height: 1120px) and (min-width: 861px) {
   .offer-panel .op-gallery {
-    aspect-ratio: 16 / 5.3;
+    height: clamp(118px, 14.8svh, 165px);
   }
   .offer-panel .op-thumbs {
     padding: 4px 14px;
   }
   .offer-panel .op-thumb {
-    width: 56px;
-    height: 36px;
+    width: 52px;
+    height: 34px;
   }
   .offer-panel .op-body {
-    padding: 8px 15px 10px;
-    gap: 6px;
+    padding: 7px 14px 7px;
+    gap: 5px;
   }
   .offer-panel .op-title {
-    font-size: clamp(20px, 1.6vw, 23px);
+    font-size: clamp(19px, 1.55vw, 22.5px);
   }
   .offer-panel .op-address-row {
-    margin-top: 3px;
-    font-size: 12.6px;
+    margin-top: 2px;
+    font-size: 12.2px;
   }
   .offer-panel .op-amenities {
     gap: 5px;
   }
   .offer-panel .op-amenity {
-    padding: 6px 10px;
-    font-size: 12.2px;
-    gap: 8px;
+    padding: 5.5px 9px;
+    font-size: 11.8px;
+    gap: 7px;
   }
   .offer-panel .op-amenity__ic {
-    width: 25px;
-    height: 25px;
+    width: 24px;
+    height: 24px;
   }
   .offer-panel .op-avail-card {
-    padding: 7px 11px 7px;
-    gap: 5px;
+    padding: 6px 10px 6px;
+    gap: 4px;
   }
   .offer-panel .op-avail-head {
-    padding-bottom: 4px;
+    padding-bottom: 3px;
   }
   .offer-panel .op-avail-title-wrap {
-    font-size: 13.5px;
+    font-size: 13px;
   }
   .offer-panel .op-quick-periods {
-    gap: 5px;
+    gap: 4px;
   }
   .offer-panel .oqp-btn {
-    min-height: 29px;
-    padding: 3px 8px;
-    font-size: 11.6px;
+    min-height: 27px;
+    padding: 2px 7px;
+    font-size: 11.3px;
   }
   .offer-panel .op-avail-month-row {
-    padding: 5px 10px 7px;
+    padding: 4px 9px 6px;
   }
   .offer-panel .op-avail-month {
-    font-size: 13.8px;
+    font-size: 13.4px;
   }
   .offer-panel .op-avail-nav-btn {
-    width: 25px;
-    height: 25px;
-    font-size: 15px;
+    width: 24px;
+    height: 24px;
+    font-size: 14px;
   }
   .offer-panel .avail-weekdays span {
-    padding: 5px 0;
-    font-size: 10.2px;
+    padding: 4px 0;
+    font-size: 10px;
   }
   .offer-panel .avail-grid {
-    gap: 3.5px;
-    padding: 5px 6px;
+    gap: 3px;
+    padding: 4px 5px;
   }
   .offer-panel .avail-day {
-    height: 25px;
-    font-size: 12px;
-  }
-  .offer-panel .avail-grid.is-six-rows {
-    gap: 3px;
-    padding: 4px 6px;
-  }
-  .offer-panel .avail-grid.is-six-rows .avail-day {
-    height: 22px;
+    height: 23px;
     font-size: 11.6px;
   }
+  .offer-panel .avail-grid.is-six-rows {
+    gap: 2.5px;
+    padding: 3.5px 5px;
+  }
+  .offer-panel .avail-grid.is-six-rows .avail-day {
+    height: 20.5px;
+    font-size: 11.2px;
+  }
   .offer-panel .avail-legend {
-    padding-top: 4px;
-    font-size: 10.6px;
-    gap: 10px;
+    padding-top: 3px;
+    font-size: 10.4px;
+    gap: 9px;
   }
   .offer-panel .op-bottom-yellow-card {
-    padding: 8px 12px;
-    gap: 10px;
+    margin: 0 14px 6px;
+    padding: 7px 11px;
+    gap: 9px;
   }
   .offer-panel .op-byc-dates {
-    font-size: 14.5px;
+    font-size: 13.8px;
   }
   .offer-panel .op-byc-meta {
-    font-size: 11.4px;
+    font-size: 11px;
   }
   .offer-panel .op-byc-rate,
   .offer-panel .op-byc-total {
-    padding: 4px 9px;
+    padding: 3.5px 8px;
   }
   .offer-panel .op-price-val,
   .offer-panel .op-byc-sum {
-    font-size: 16px;
+    font-size: 15.2px;
+  }
+  .offer-panel .op-foot {
+    padding: 7px 14px 9px;
+  }
+  .offer-panel .op-foot .op-flip-btn {
+    min-height: 40px;
   }
 }
 
