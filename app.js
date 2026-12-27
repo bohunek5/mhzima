@@ -97,6 +97,10 @@ const locAmenitiesEl = document.getElementById('loc-amenities');
 const locLeadEl = document.getElementById('loc-lead');
 const drawerAvailTitleEl = document.getElementById('drawer-avail-title');
 const drawerAvailQuoteEl = document.getElementById('drawer-avail-quote');
+const drawerBottomDatesEl = document.getElementById('drawer-bottom-dates');
+const drawerBottomInfoEl = document.getElementById('drawer-bottom-info');
+const drawerBottomTotalEl = document.getElementById('drawer-bottom-total');
+const drawerBottomNightsKickerEl = document.getElementById('drawer-bottom-nights-kicker');
 const drawerCalMonthEl = document.getElementById('drawer-cal-month');
 const drawerCalDaysEl = document.getElementById('drawer-cal-days');
 const drawerCalPrevBtn = document.getElementById('drawer-cal-prev');
@@ -2849,6 +2853,20 @@ function updateLivePanelQuote() {
   if (drawerAvailQuoteEl) {
     drawerAvailQuoteEl.textContent = `${shortRange} (${nights} ${nightWord}) · od ${sum.toLocaleString('pl-PL')} zł`;
   }
+  if (drawerBottomDatesEl) {
+    drawerBottomDatesEl.textContent = `${shortRange} · ${nights} ${nightWord}`;
+  }
+  if (drawerBottomInfoEl) {
+    const capPart = unit?.guests ? unit.guests.split('·')[0].trim() : `do ${loc.maxGuests} osób`;
+    const perkPart = unit?.highlights?.[0] || loc.badgeText || '';
+    drawerBottomInfoEl.textContent = perkPart ? `${capPart} · ${perkPart}` : capPart;
+  }
+  if (drawerBottomNightsKickerEl) {
+    drawerBottomNightsKickerEl.textContent = `RAZEM (${nights} ${nightWord.toUpperCase()})`;
+  }
+  if (drawerBottomTotalEl) {
+    drawerBottomTotalEl.textContent = `od ${sum.toLocaleString('pl-PL')} zł`;
+  }
   if (spStayRangeEl) {
     spStayRangeEl.textContent = `${shortRange} · ${nights} ${nightWord}`;
   }
@@ -2866,6 +2884,7 @@ function selectUnitIndex(loc, idx, switchPhoto = true, _scrollCard = false, sync
   if (unit && locPriceBadgeEl) {
     locPriceBadgeEl.textContent = unit.price.replace(/\s*\/\s*doba$/i, '');
   }
+  updateLivePanelQuote();
 
   if (syncHotspot) {
     const matchingHsIdx = (loc.hotspots || []).findIndex((h) => h.unitIdx === idx);

@@ -1426,6 +1426,8 @@ body.is-zoomed:not(.is-offer-collapsed) .offer-panel {
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
+  display: flex;
+  flex-direction: column;
   scrollbar-width: thin;
   scrollbar-color: rgba(8, 28, 46, 0.26) transparent;
 }
@@ -1433,7 +1435,7 @@ body.is-zoomed:not(.is-offer-collapsed) .offer-panel {
 .op-gallery {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 5.95;
+  aspect-ratio: 16 / 6.75;
   flex-shrink: 0;
   background: #dce8f0;
   overflow: hidden;
@@ -1617,12 +1619,12 @@ body.is-zoomed:not(.is-offer-collapsed) .offer-panel {
 }
 
 .op-thumb {
-  width: 60px;
-  height: 40px;
+  width: 70px;
+  height: 46px;
   border-radius: var(--r-xs);
   overflow: hidden;
   border: 2px solid transparent;
-  opacity: 0.76;
+  opacity: 0.78;
   flex-shrink: 0;
   transition: opacity 0.16s, border-color 0.16s, transform 0.16s;
 }
@@ -1641,12 +1643,14 @@ body.is-zoomed:not(.is-offer-collapsed) .offer-panel {
   transform: translateY(-1px);
 }
 
-/* Offer Body — Clean 3-Block Right-Drawer Layout Fitting 100% 1-Look on 1080p */
+/* Offer Body — Breathable Full-Height Resort Drawer Layout (ZERO cramping, ZERO dead space!) */
 .op-body {
-  padding: 9px 16px 10px;
+  flex: 1 1 auto;
+  padding: 15px 18px 16px;
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 .op-head-row {
@@ -1662,7 +1666,7 @@ body.is-zoomed:not(.is-offer-collapsed) .offer-panel {
 
 .op-title {
   margin: 0;
-  font-size: clamp(22px, 1.85vw, 27px);
+  font-size: clamp(23px, 1.9vw, 29px);
   font-weight: 800;
   line-height: 1.12;
   letter-spacing: -0.02em;
@@ -1673,8 +1677,8 @@ body.is-zoomed:not(.is-offer-collapsed) .offer-panel {
   margin-top: 6px;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 13.5px;
+  gap: 7px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--logo-blue-deep);
 }
@@ -1684,64 +1688,31 @@ body.is-zoomed:not(.is-offer-collapsed) .offer-panel {
   flex-shrink: 0;
 }
 
-.op-price-card {
-  flex-shrink: 0;
-  padding: 9px 14px;
-  border-radius: var(--r-md);
-  background: var(--logo-gold-bg);
-  border: 1.5px solid rgba(245, 158, 11, 0.48);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  line-height: 1.15;
-}
-
-.op-price-kicker {
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  color: var(--logo-gold-deep);
-}
-
-.op-price-val {
-  margin-top: 2px;
-  font-size: 21px;
-  font-weight: 800;
-  color: var(--ink-navy);
-  white-space: nowrap;
-}
-
-.op-price-unit {
-  font-size: 11.5px;
-  font-weight: 700;
-  color: var(--ink-body);
-}
-
-/* 2. Clean 2x2 Advantage Icons Grid ("niżej ikonki zalet") */
+/* 2. Spacious 2x2 Advantage Icons Grid ("niżej ikonki zalet" — zero cramping!) */
 .op-amenities {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
+  gap: 9px;
 }
 
 .op-amenity {
   display: flex;
   align-items: center;
-  gap: 9px;
-  padding: 7px 10px;
+  gap: 11px;
+  padding: 10px 13px;
   border-radius: var(--r-sm);
   background: #ffffff;
-  border: 1.5px solid #c7d7e6;
-  box-shadow: 0 2px 6px rgba(8, 28, 46, 0.05);
-  font-size: 12.4px;
+  border: 1.5px solid #c5d6e6;
+  box-shadow: 0 3px 9px rgba(8, 28, 46, 0.05);
+  font-size: 13.4px;
   font-weight: 800;
-  line-height: 1.22;
+  line-height: 1.24;
   color: #071e32;
 }
 
 .op-amenity__ic {
-  width: 26px;
-  height: 26px;
+  width: 32px;
+  height: 32px;
   border-radius: var(--r-xs);
   background: var(--logo-blue-bg);
   display: inline-grid;
@@ -1760,24 +1731,25 @@ body.is-zoomed:not(.is-offer-collapsed) .offer-panel {
   color: var(--logo-emerald-deep);
 }
 
-/* 3. Clean Description ("opis") */
+/* 3. Description ("opis") */
 .op-lead {
   margin: 0;
-  font-size: 12.9px;
-  line-height: 1.45;
+  font-size: 13.2px;
+  line-height: 1.48;
   color: var(--ink-body);
 }
 
-/* 4. Embedded Drawer Monthly Availability Calendar ("na dole kalendarz — max 4 rzeczy") */
+/* 4. Embedded Drawer Monthly Availability Calendar */
 .op-avail-card {
-  padding: 8px 11px 8px;
+  flex-shrink: 0;
+  padding: 11px 14px 11px;
   border-radius: var(--r-md);
   background: #ffffff;
   border: 1.5px solid #c6d7e6;
   box-shadow: 0 4px 14px rgba(8, 28, 46, 0.05);
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 9px;
 }
 
 .op-avail-head {
@@ -1785,20 +1757,129 @@ body.is-zoomed:not(.is-offer-collapsed) .offer-panel {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding-bottom: 5px;
+  padding-bottom: 7px;
   border-bottom: 1px solid rgba(8, 28, 46, 0.08);
 }
 
 .op-avail-title-wrap {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  font-size: 13.5px;
+  gap: 8px;
+  font-size: 15px;
   color: var(--ink-navy);
 }
 
 .op-avail-title-wrap svg {
   color: var(--logo-gold-deep);
+}
+
+/* 5. Bottom Warm-Yellow Price ("za dobę") & Selected Stay Card Below Calendar! */
+.op-bottom-yellow-card {
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+  padding: 12px 16px 12px;
+  border-radius: var(--r-md);
+  background: linear-gradient(108deg, #fff9df 0%, #ffefba 54%, #fff6d1 100%);
+  border: 1.5px solid #e6ab24;
+  box-shadow: 0 8px 20px rgba(180, 120, 8, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.op-bottom-yellow-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  background: var(--ombre-gigu);
+  pointer-events: none;
+}
+
+.op-byc-stay {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.op-byc-kicker {
+  display: block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #8a5202;
+}
+
+.op-byc-dates {
+  font-size: 16.5px;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: #071e32;
+  white-space: nowrap;
+}
+
+.op-byc-meta {
+  font-size: 12.4px;
+  font-weight: 700;
+  color: #244663;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.op-byc-prices {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.op-byc-rate,
+.op-byc-total {
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(217, 148, 12, 0.42);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.op-byc-total {
+  background: #ffffff;
+  border-color: rgba(15, 143, 199, 0.36);
+}
+
+.op-byc-total .op-byc-kicker {
+  color: var(--logo-blue-deep);
+}
+
+.op-price-val,
+.op-byc-sum {
+  margin-top: 2px;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #071e32;
+  white-space: nowrap;
+}
+
+.op-price-unit,
+.op-byc-note {
+  margin-top: 1px;
+  font-size: 11.4px;
+  font-weight: 700;
+  color: #34526d;
+  white-space: nowrap;
 }
 
 .op-avail-quote {
@@ -1867,49 +1948,55 @@ body.is-zoomed:not(.is-offer-collapsed) .offer-panel {
   color: #062038;
 }
 
-/* Quick Stay Period Selector Inside Resort Drawer */
+/* Stretched 3x2 Seasonal Plaque Grid Inside Resort Drawer & Subpage (ZERO tiny "kurwopalciki"!) */
 .op-quick-periods {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 5px;
-  padding: 6px 8px;
-  border-radius: var(--r-xs);
-  background: linear-gradient(90deg, #fff9e6 0%, #eef8ff 100%);
-  border: 1px solid rgba(15, 143, 199, 0.16);
-}
-
-.oqp-lbl {
-  font-size: 9.8px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  color: var(--logo-blue-deep);
-  margin-right: 2px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  padding: 0;
+  background: transparent;
+  border: 0;
 }
 
 .oqp-btn {
-  min-height: 29px;
-  padding: 0 10px;
-  border-radius: 5px;
-  background: #ffffff;
-  border: 1.5px solid #cfddea;
+  position: relative;
+  overflow: hidden;
+  min-height: 38px;
+  padding: 6px 10px 5.5px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #ffffff 0%, #f3f7fc 100%);
+  border: 1.5px solid #c9daea;
+  box-shadow: 0 2px 6px rgba(8, 28, 46, 0.06);
   color: #072036;
-  font-size: 11.5px;
+  font-size: 12.6px;
   font-weight: 800;
-  transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.12s;
+  text-align: center;
+  transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.12s, box-shadow 0.15s;
+}
+
+.oqp-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.8px;
+  background: var(--ombre-gigu);
+  pointer-events: none;
 }
 
 .oqp-btn:hover {
-  background: #edf7fe;
-  border-color: #0f8fc7;
-  color: #075985;
+  background: linear-gradient(112deg, #fffdf0 0%, #ffefad 100%);
+  border-color: #e2a514;
+  color: #061d31;
+  transform: translateY(-1px);
 }
 
 .oqp-btn.is-active {
-  background: #0f8fc7;
-  border-color: #0b6e9c;
+  background: linear-gradient(180deg, #17a5e2 0%, #0b78ab 100%);
+  border-color: #085c84;
   color: #ffffff;
-  box-shadow: 0 3px 10px rgba(15, 143, 199, 0.26);
+  box-shadow: 0 5px 14px rgba(15, 143, 199, 0.28);
 }
 
 /* =========================================================================
@@ -1978,23 +2065,23 @@ body.is-zoomed:not(.is-offer-collapsed) .offer-panel {
 }
 
 .offer-panel .avail-grid {
+  gap: 6px;
+  padding: 8px;
+}
+
+.offer-panel .avail-day {
+  height: clamp(34px, 3.2vh, 41px);
+  font-size: 13.8px;
+}
+
+.offer-panel .avail-grid.is-six-rows {
   gap: 5px;
   padding: 7px;
 }
 
-.offer-panel .avail-day {
-  height: 33px;
-  font-size: 13px;
-}
-
-.offer-panel .avail-grid.is-six-rows {
-  gap: 4px;
-  padding: 6px;
-}
-
 .offer-panel .avail-grid.is-six-rows .avail-day {
-  height: 29px;
-  font-size: 12.5px;
+  height: clamp(31px, 2.9vh, 37px);
+  font-size: 13.2px;
 }
 
 .avail-day.is-wknd:not(.is-busy):not(.is-in-range):not(.is-edge),
@@ -3570,39 +3657,59 @@ dialog::backdrop {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding-bottom: 10px;
-  border-bottom: 1.5px solid rgba(8, 28, 46, 0.10);
+  padding-bottom: 12px;
+  border-bottom: 1.5px solid rgba(8, 28, 46, 0.11);
 }
 
 .hotsale-title-group {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
+  min-width: 0;
 }
 
 .hotsale-crest {
-  width: 31px;
-  height: 30px;
+  width: 37px;
+  height: 36px;
   flex-shrink: 0;
+  filter: drop-shadow(0 3px 6px rgba(8, 28, 46, 0.18));
 }
 
 .hotsale-heading {
   margin: 0;
-  font-size: 17px;
+  font-size: 20.5px;
   font-weight: 800;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
   color: #071e32;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hs-head-pill {
+  padding: 3px 10px 3.5px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #ffe24a 0%, #fab52b 60%, #ee8e0c 100%);
+  border: 1px solid #fffdf2;
+  box-shadow: 0 2.5px 0 #b86604, 0 5px 12px rgba(235, 140, 12, 0.25);
+  color: #061d31;
+  font-size: 18.5px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
 }
 
 .hotsale-count-tag {
-  padding: 5px 11px;
+  padding: 6px 12px;
   border-radius: 5px;
   background: #0d2d44;
   color: #ffd666;
-  font-size: 11px;
+  font-size: 11.6px;
   font-weight: 800;
   letter-spacing: 0.05em;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .hotsale-list {
@@ -3692,13 +3799,15 @@ dialog::backdrop {
   flex-direction: column;
   justify-content: space-between;
   gap: 5px;
+  overflow: visible;
 }
 
 .hs-top-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
+  gap: 8px;
+  overflow: visible;
 }
 
 .hs-title {
@@ -3710,16 +3819,42 @@ dialog::backdrop {
   text-overflow: ellipsis;
 }
 
-.hs-disc-chip {
-  padding: 3px 7px;
-  border-radius: 4px;
-  background: var(--logo-emerald-bg);
-  border: 1px solid rgba(25, 195, 138, 0.48);
-  color: var(--logo-emerald-deep);
-  font-size: 10.8px;
-  font-weight: 800;
-  flex-shrink: 0;
+/* 3D Sculpted, Gently Pumping & Swaying Discount % Emblem ("te % ruchome 3d pompować się lekko") */
+@keyframes mhDiscPump3D {
+  0%, 100% {
+    transform: perspective(340px) scale3d(0.95, 0.95, 1) rotateY(-8deg) rotateX(4deg) rotateZ(-1.4deg) translateY(0.5px);
+  }
+  50% {
+    transform: perspective(340px) scale3d(1.11, 1.11, 1) rotateY(9deg) rotateX(-5deg) rotateZ(1.6deg) translateY(-2px);
+  }
 }
+
+.hs-disc-chip {
+  position: relative;
+  margin-right: 3px;
+  padding: 4px 10px 5px;
+  border-radius: 6px;
+  background: linear-gradient(152deg, #ffe65e 0%, #fab52b 52%, #e48208 100%);
+  border: 1.5px solid #fffef6;
+  box-shadow:
+    0 3.5px 0 #b26003,
+    0 7px 15px rgba(8, 28, 46, 0.24),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.92);
+  color: #061d31;
+  font-size: 13.2px;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+  animation: mhDiscPump3D 3.8s ease-in-out infinite;
+}
+
+.hs-item:nth-child(2) .hs-disc-chip { animation-delay: -0.95s; }
+.hs-item:nth-child(3) .hs-disc-chip { animation-delay: -1.90s; }
+.hs-item:nth-child(4) .hs-disc-chip { animation-delay: -2.85s; }
 
 .hs-term-row {
   display: inline-flex;
@@ -3798,8 +3933,102 @@ dialog::backdrop {
 }
 
 /* =========================================================================
-   CENTER COLUMN: MAZURY.HOLIDAY + STRETCHED VISUALIZATION HOLIDAY PLAQUES + CALENDAR
+   CENTER COLUMN: VISUALIZATION FILTER PLAQUES ABOVE MAZURY.HOLIDAY LOGO + HOLIDAYS + CALENDAR
    ========================================================================= */
+.cal-top-filters {
+  flex: 0 0 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cal-amen-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+}
+
+.filter-chip {
+  position: relative;
+  overflow: hidden;
+  flex: 1 1 calc(25% - 8px);
+  min-height: 44px;
+  padding: 7px 11px 6.5px;
+  border-radius: 7px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.99) 0%, rgba(242, 247, 253, 0.985) 100%);
+  border: 1.5px solid #ffffff;
+  box-shadow: 0 10px 22px rgba(4, 18, 32, 0.24), 0 3px 8px rgba(4, 18, 32, 0.12);
+  color: #072036;
+  font-size: 12.8px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: background 0.16s, border-color 0.16s, color 0.16s, transform 0.15s var(--ease-resort), box-shadow 0.16s;
+}
+
+.filter-chip::before,
+.filter-chip::after,
+.cal-subfilters-plaque::before,
+.cal-subfilters-plaque::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  background: var(--ombre-gigu);
+  pointer-events: none;
+}
+
+.filter-chip::before,
+.cal-subfilters-plaque::before {
+  top: 0;
+  height: 3.2px;
+}
+
+.filter-chip::after,
+.cal-subfilters-plaque::after {
+  bottom: 0;
+  height: 2.6px;
+}
+
+.filter-chip:hover {
+  background: linear-gradient(112deg, #fffdf0 0%, #ffefad 100%);
+  border-color: #ffffff;
+  color: #061d31;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(4, 18, 32, 0.30);
+}
+
+.filter-chip.is-active,
+.filter-chip.is-active:hover {
+  background: linear-gradient(180deg, #17a5e2 0%, #0b78ab 100%) !important;
+  border-color: #ffffff !important;
+  color: #ffffff !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 14px 28px rgba(11, 120, 171, 0.38) !important;
+}
+
+.cal-subfilters-plaque {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  padding: 8px 13px 7.5px;
+  border-radius: 7px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.99) 0%, rgba(244, 248, 253, 0.985) 100%);
+  border: 1.5px solid #ffffff;
+  box-shadow: 0 10px 22px rgba(4, 18, 32, 0.24), 0 3px 8px rgba(4, 18, 32, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+}
+
 .cal-brand-plaque {
   position: relative;
   overflow: hidden;
@@ -4172,18 +4401,8 @@ dialog::backdrop {
 }
 
 /* =========================================================================
-   RIGHT COLUMN: AIRY FILTERS + MAX-4-INFO BREATHABLE RESORT PLAQUES
+   RIGHT COLUMN: FULL-HEIGHT MATCHED RESORT RESULTS WITH PROMINENT HEADER
    ========================================================================= */
-.cal-right-filters-card {
-  flex: 0 0 auto;
-  padding: 16px 20px 15px;
-  background: #ffffff;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.cal-right-filters-card::after,
 .cal-right-quotes-card::after {
   content: '';
   position: absolute;
@@ -4195,15 +4414,6 @@ dialog::backdrop {
   pointer-events: none;
 }
 
-.cal-rf-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding-bottom: 10px;
-  border-bottom: 1.5px solid rgba(8, 28, 46, 0.09);
-}
-
 .cal-head-right {
   display: inline-flex;
   align-items: center;
@@ -4213,21 +4423,14 @@ dialog::backdrop {
 
 .cal-match-badge {
   padding: 6px 12px;
-  border-radius: var(--r-xs);
-  background: #0d2d44;
-  color: #ffffff;
+  border-radius: 5px;
+  background: var(--logo-emerald-bg);
+  border: 1px solid rgba(25, 195, 138, 0.45);
+  color: var(--logo-emerald-deep);
   font-size: 12.2px;
   font-weight: 800;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
-}
-
-.cal-title {
-  margin: 0;
-  font-size: 19px;
-  font-weight: 800;
-  letter-spacing: -0.018em;
-  color: var(--ink-navy);
 }
 
 .dialog-close {
@@ -4235,12 +4438,13 @@ dialog::backdrop {
   height: 38px;
   border-radius: var(--r-xs);
   background: var(--cream-surface);
-  border: 1px solid var(--border-med);
+  border: 1.5px solid var(--border-med);
   color: var(--ink-navy);
   font-size: 15px;
   font-weight: 800;
   display: grid;
   place-items: center;
+  transition: background 0.16s, border-color 0.16s;
 }
 
 .dialog-close:hover {
@@ -4248,42 +4452,15 @@ dialog::backdrop {
   border-color: var(--logo-gold);
 }
 
-.cal-filters-zone {
-  display: flex;
-  flex-direction: column;
-  gap: 11px;
-}
-
-.cal-amen-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.cal-filter-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.cal-filter-row--split {
-  justify-content: space-between;
-  padding-top: 10px;
-  border-top: 1px solid rgba(8, 28, 46, 0.08);
-}
-
 .cf-group {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   flex-wrap: wrap;
 }
 
 .cf-row-label {
-  font-size: 11px;
+  font-size: 10.6px;
   font-weight: 800;
   letter-spacing: 0.07em;
   text-transform: uppercase;
@@ -4291,54 +4468,27 @@ dialog::backdrop {
   white-space: nowrap;
 }
 
-.cal-presets,
-.cal-amen-filters,
 .cf-chips {
-  display: flex;
+  display: inline-flex;
   flex-wrap: wrap;
-  gap: 7px;
-}
-
-.filter-chip {
-  min-height: 35px;
-  padding: 0 13px;
-  border-radius: 6px;
-  background: #f6f9fc;
-  border: 1.5px solid #c3d5e6;
-  color: #071e32;
-  font-size: 12.6px;
-  font-weight: 800;
-  transition: background 0.15s, border-color 0.15s, color 0.15s, transform 0.12s, box-shadow 0.15s;
-}
-
-.filter-chip:hover {
-  border-color: #0f8fc7;
-  background: #e7f5fd;
-  transform: translateY(-1px);
-}
-
-.filter-chip.is-active {
-  background: linear-gradient(180deg, #17a5e2 0%, #0b76a8 100%);
-  border-color: #064b6e;
-  color: #ffffff;
-  box-shadow: 0 4px 12px rgba(11, 118, 168, 0.28);
+  gap: 5px;
 }
 
 .mini-chip {
-  min-height: 32px;
-  padding: 0 12px;
-  border-radius: 6px;
-  background: #f5f8fb;
-  border: 1.5px solid rgba(8, 28, 46, 0.14);
+  min-height: 29px;
+  padding: 0 10px;
+  border-radius: 5px;
+  background: #f2f7fc;
+  border: 1.5px solid #c6d8e8;
   color: #082036;
-  font-size: 12px;
+  font-size: 11.6px;
   font-weight: 800;
   transition: background 0.15s, border-color 0.15s, color 0.15s;
 }
 
 .mini-chip:hover {
   border-color: var(--logo-blue);
-  background: #eaf6fd;
+  background: #e7f5fd;
 }
 
 .mini-chip.is-active {
@@ -4348,47 +4498,55 @@ dialog::backdrop {
 }
 
 .cal-reset-btn {
-  min-height: 30px;
-  padding: 0 11px;
+  min-height: 29px;
+  padding: 0 10px;
   border-radius: 5px;
   background: #ffe4e8;
   border: 1px solid #f89ca8;
   color: #881337;
-  font-size: 11.5px;
+  font-size: 11.4px;
   font-weight: 800;
 }
 
-/* Bottom-Right Matched Resorts & Charter Quotes Card — Breathable & Zero Telegazeta! */
+/* Full-Height Right Matched Resorts & Charter Panel ("i w prawo te wyszukania" + Prominent Header!) */
 .cal-right-quotes-card {
   flex: 1 1 auto;
+  height: 100%;
   min-height: 0;
-  padding: 15px 18px 15px;
+  padding: 16px 20px 16px;
   display: flex;
   flex-direction: column;
-  gap: 11px;
+  gap: 13px;
 }
 
 .cal-quotes-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding-bottom: 9px;
-  border-bottom: 1.5px solid rgba(8, 28, 46, 0.09);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.07em;
-  color: #071e32;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1.5px solid rgba(8, 28, 46, 0.11);
   flex-shrink: 0;
 }
 
+.cal-quotes-title {
+  margin: 0;
+  font-size: clamp(18.5px, 1.35vw, 23px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: #071e32;
+}
+
 #cal-nights-badge {
-  padding: 4px 11px;
+  padding: 6px 12px;
   border-radius: 5px;
   background: #0d2d44;
   color: #ffd666;
-  font-size: 11.2px;
+  font-size: 11.8px;
   font-weight: 800;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
 }
 
 .cal-quotes-list {
@@ -4633,29 +4791,29 @@ dialog::backdrop {
     gap: 14px;
   }
   .cal-quotes-list {
-    gap: 15px;
+    gap: 16px;
   }
   .quote-card {
-    padding: 17px 20px;
-    grid-template-columns: 146px minmax(0, 1fr) auto auto;
-    gap: 20px;
+    padding: 20px 22px;
+    grid-template-columns: 162px minmax(0, 1fr) auto auto;
+    gap: 22px;
   }
   .qc-thumb {
-    width: 146px;
-    height: 92px;
+    width: 162px;
+    height: 104px;
   }
   .quote-row__name {
-    font-size: 17.6px;
+    font-size: 18.4px;
   }
   .quote-row__sub {
-    font-size: 13.6px;
+    font-size: 14px;
   }
   .quote-row__total {
-    min-width: 138px;
-    padding: 9px 15px;
+    min-width: 144px;
+    padding: 10px 16px;
   }
   .quote-row__sum {
-    font-size: 18px;
+    font-size: 18.8px;
   }
   .quote-row__rate {
     font-size: 12px;
@@ -4762,36 +4920,56 @@ dialog::backdrop {
   }
   .cal-col-calendar,
   .cal-col-right {
-    gap: 8px;
-  }
-  .cal-brand-plaque {
-    padding: 11px 16px 10px;
-    gap: 5px;
-  }
-  .cal-hero-logo-svg {
-    width: 238px;
-  }
-  .holiday-period-grid {
     gap: 7px;
   }
-  .holiday-tile {
-    min-height: 48px;
-    padding: 6px 10px;
+  .cal-top-filters {
+    gap: 5px;
   }
-  .holiday-tile strong {
-    font-size: 12.2px;
+  .cal-amen-filters {
+    gap: 5px;
   }
-  .holiday-tile span {
+  .filter-chip {
+    min-height: 33px;
+    padding: 4px 8px;
+    font-size: 11.4px;
+  }
+  .cal-subfilters-plaque {
+    padding: 5px 10px;
+    gap: 5px 8px;
+  }
+  .mini-chip {
+    min-height: 25px;
+    padding: 0 8px;
     font-size: 10.8px;
   }
+  .cal-brand-plaque {
+    padding: 9px 15px 8px;
+    gap: 4px;
+  }
+  .cal-hero-logo-svg {
+    width: 224px;
+  }
+  .holiday-period-grid {
+    gap: 6px;
+  }
+  .holiday-tile {
+    min-height: 44px;
+    padding: 5px 9px;
+  }
+  .holiday-tile strong {
+    font-size: 11.8px;
+  }
+  .holiday-tile span {
+    font-size: 10.4px;
+  }
   .cal-big-card {
-    padding: 12px 15px 12px;
-    gap: 8px;
+    padding: 10px 14px 10px;
+    gap: 7px;
   }
   .cal-day {
-    height: 35px;
-    min-height: 35px;
-    font-size: 13.5px;
+    height: 33px;
+    min-height: 33px;
+    font-size: 13px;
   }
   .hotsale-card {
     padding: 12px 13px;
@@ -5438,9 +5616,15 @@ dialog::backdrop {
   .cal-big-card           { order: 3; padding: 12px; }
   .cal-day                { height: 42px; min-height: 42px; font-size: 15px; }
   .cal-controls-row       { grid-template-columns: 1fr; gap: 7px; }
-  .cal-right-filters-card { order: 4; }
-  .cal-right-filters-card .dialog-close { display: none; }
-  .cal-right-quotes-card  { order: 5; }
+  .cal-top-filters        { order: 4; }
+  .cal-quotes-head        { flex-wrap: wrap; gap: 8px; }
+  .cal-quotes-title       { font-size: 17px; }
+  .cal-right-quotes-card .dialog-close { display: none; }
+  .cal-right-quotes-card  { order: 5; height: auto; padding: 13px; }
+  .op-bottom-yellow-card  { flex-direction: column; align-items: stretch; gap: 9px; padding: 11px 12px; }
+  .op-byc-prices          { width: 100%; }
+  .op-byc-rate,
+  .op-byc-total           { flex: 1; align-items: flex-start; }
   .hotsale-card           { order: 6; padding: 11px; }
   .hs-item                { grid-template-columns: 86px 1fr; gap: 8px; padding: 8px; }
   .hs-thumb-wrap          { width: 86px; height: 74px; }
@@ -6530,6 +6714,115 @@ body:is(.is-zoomed, .is-diving, .is-subpage-open, .is-cat-open) #map-pins {
   }
   .cat-extra-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Full HD / Standard Desktop Height (<= 1180px, e.g. 1920x1080): 100% 1-Look Resort Drawer Including Bottom Yellow Price Card! */
+@media (max-height: 1180px) and (min-width: 861px) {
+  .offer-panel .op-gallery {
+    aspect-ratio: 16 / 5.3;
+  }
+  .offer-panel .op-thumbs {
+    padding: 4px 14px;
+  }
+  .offer-panel .op-thumb {
+    width: 56px;
+    height: 36px;
+  }
+  .offer-panel .op-body {
+    padding: 8px 15px 10px;
+    gap: 6px;
+  }
+  .offer-panel .op-title {
+    font-size: clamp(20px, 1.6vw, 23px);
+  }
+  .offer-panel .op-address-row {
+    margin-top: 3px;
+    font-size: 12.6px;
+  }
+  .offer-panel .op-amenities {
+    gap: 5px;
+  }
+  .offer-panel .op-amenity {
+    padding: 6px 10px;
+    font-size: 12.2px;
+    gap: 8px;
+  }
+  .offer-panel .op-amenity__ic {
+    width: 25px;
+    height: 25px;
+  }
+  .offer-panel .op-avail-card {
+    padding: 7px 11px 7px;
+    gap: 5px;
+  }
+  .offer-panel .op-avail-head {
+    padding-bottom: 4px;
+  }
+  .offer-panel .op-avail-title-wrap {
+    font-size: 13.5px;
+  }
+  .offer-panel .op-quick-periods {
+    gap: 5px;
+  }
+  .offer-panel .oqp-btn {
+    min-height: 29px;
+    padding: 3px 8px;
+    font-size: 11.6px;
+  }
+  .offer-panel .op-avail-month-row {
+    padding: 5px 10px 7px;
+  }
+  .offer-panel .op-avail-month {
+    font-size: 13.8px;
+  }
+  .offer-panel .op-avail-nav-btn {
+    width: 25px;
+    height: 25px;
+    font-size: 15px;
+  }
+  .offer-panel .avail-weekdays span {
+    padding: 5px 0;
+    font-size: 10.2px;
+  }
+  .offer-panel .avail-grid {
+    gap: 3.5px;
+    padding: 5px 6px;
+  }
+  .offer-panel .avail-day {
+    height: 25px;
+    font-size: 12px;
+  }
+  .offer-panel .avail-grid.is-six-rows {
+    gap: 3px;
+    padding: 4px 6px;
+  }
+  .offer-panel .avail-grid.is-six-rows .avail-day {
+    height: 22px;
+    font-size: 11.6px;
+  }
+  .offer-panel .avail-legend {
+    padding-top: 4px;
+    font-size: 10.6px;
+    gap: 10px;
+  }
+  .offer-panel .op-bottom-yellow-card {
+    padding: 8px 12px;
+    gap: 10px;
+  }
+  .offer-panel .op-byc-dates {
+    font-size: 14.5px;
+  }
+  .offer-panel .op-byc-meta {
+    font-size: 11.4px;
+  }
+  .offer-panel .op-byc-rate,
+  .offer-panel .op-byc-total {
+    padding: 4px 9px;
+  }
+  .offer-panel .op-price-val,
+  .offer-panel .op-byc-sum {
+    font-size: 16px;
   }
 }
 

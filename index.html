@@ -31,7 +31,7 @@
   <link rel="preload" as="image" href="./map4218/lakes-portrait.webp?v=mh3d39" media="(orientation: portrait)" fetchpriority="high">
   <link rel="preload" as="font" href="./assets/fonts/PlusJakartaSans-latin.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="./assets/fonts/PlusJakartaSans-latin-ext.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=mh3d60">
+  <link rel="stylesheet" href="./styles.css?v=mh3d61">
   <link rel="stylesheet" href="./assets/sun-guide.css?v=mh3d59">
 </head>
 <body class="intro-active">
@@ -515,37 +515,31 @@
             <div class="op-head-main">
               <h1 class="op-title" id="loc-title"></h1>
               <div class="op-address-row">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
                   <circle cx="12" cy="10" r="3"/>
                 </svg>
                 <span id="loc-address"></span>
               </div>
             </div>
-
-            <div class="op-price-card">
-              <span class="op-price-kicker">CENA OD</span>
-              <strong class="op-price-val" id="loc-price-badge"></strong>
-              <span class="op-price-unit">za dobę</span>
-            </div>
           </div>
 
-          <!-- 2. IKONKI ZALET (4 Concrete, Non-Repeating Highlights — Zero Wall-of-Text Essay!) -->
+          <!-- 2. IKONKI ZALET (4 Spacious Highlights — Zero Cramping!) -->
           <div class="op-amenities" id="loc-amenities" aria-label="Najważniejsze zalety obiektu"></div>
 
-          <!-- 3. NA DOLE CZYTELNY KALENDARZ W RAMCE (Framed Architectural Monthly Calendar) -->
+          <!-- 3. CZYTELNY KALENDARZ W RAMCE + SIATKA 3x2 OKRESÓW -->
           <div class="op-avail-card" id="drawer-avail-card">
             <div class="op-avail-head">
               <div class="op-avail-title-wrap">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
                 </svg>
                 <strong id="drawer-avail-title">Wolne terminy</strong>
               </div>
-              <span class="op-avail-quote" id="drawer-avail-quote"></span>
+              <span class="op-avail-quote" id="drawer-avail-quote" hidden></span>
             </div>
 
-            <!-- Holiday & Seasonal Quick Blocks Directly Above the Drawer Calendar -->
+            <!-- Stretched 3x2 Seasonal Plaque Grid (Zero tiny "kurwopalciki"!) -->
             <div class="op-quick-periods" id="drawer-quick-periods" aria-label="Szybki wybór okresu świątecznego lub pobytu">
               <button type="button" class="oqp-btn" data-season="weekend">Weekend</button>
               <button type="button" class="oqp-btn" data-season="wielkanoc">Wielkanoc</button>
@@ -572,8 +566,32 @@
 
             <div class="avail-legend" aria-hidden="true">
               <span><i class="leg-box is-free"></i>Dostępne</span>
+              <span><i class="leg-box is-wknd-leg"></i>Weekend</span>
               <span><i class="leg-box is-selected"></i>Wybrany pobyt</span>
               <span><i class="leg-box is-busy"></i>Zajęte</span>
+            </div>
+          </div>
+
+          <!-- 4. NA DOLE POD KALENDARZEM: ŻÓŁTY BLOK CENY "ZA DOBĘ" + TERMIN I WYCENA POBYTU -->
+          <div class="op-bottom-yellow-card" id="op-bottom-yellow-card" aria-label="Cena za dobę i wycena wybranego pobytu">
+            <div class="op-byc-stay">
+              <span class="op-byc-kicker">WYBRANY POBYT</span>
+              <strong class="op-byc-dates" id="drawer-bottom-dates">22 sty – 29 sty · 7 nocy</strong>
+              <span class="op-byc-meta" id="drawer-bottom-info">do 6 osób · Całoroczny komfort nad wodą</span>
+            </div>
+
+            <div class="op-byc-prices">
+              <div class="op-byc-rate">
+                <span class="op-byc-kicker">CENA OD</span>
+                <strong class="op-price-val" id="loc-price-badge">600 zł</strong>
+                <span class="op-price-unit">za dobę</span>
+              </div>
+
+              <div class="op-byc-total">
+                <span class="op-byc-kicker" id="drawer-bottom-nights-kicker">RAZEM (7 NOCY)</span>
+                <strong class="op-byc-sum" id="drawer-bottom-total">od 4 500 zł</strong>
+                <span class="op-byc-note">bezpośrednia rezerwacja</span>
+              </div>
             </div>
           </div>
         </div>
@@ -718,7 +736,7 @@
               </div>
 
               <a class="sp-reserve-go-btn" id="sp-reserve-link" href="https://engine37851.idobooking.com/index.php" target="_blank" rel="noopener noreferrer">
-                ZAREZERWUJ GO
+                REZERWUJ TERMIN ONLINE ↗
               </a>
 
               <div class="sp-help-box">
@@ -903,7 +921,7 @@
           <div class="hotsale-head">
             <div class="hotsale-title-group">
               <svg class="hotsale-crest" aria-hidden="true"><use href="#mh-crest"/></svg>
-              <h2 class="hotsale-heading">HOT SALE · Gotowe terminy</h2>
+              <h2 class="hotsale-heading"><span class="hs-head-pill">HOT SALE</span> Gotowe terminy</h2>
             </div>
             <span class="hotsale-count-tag">4 OFERTY</span>
           </div>
@@ -912,10 +930,43 @@
         </section>
       </div>
 
-      <!-- RIGHT-DOCKED SPACIOUS 2-COLUMN BOOKING DECK (528px Calendar + Holiday Blocks Above It!) -->
+      <!-- RIGHT-DOCKED SPACIOUS 2-COLUMN BOOKING DECK -->
       <div class="cal-main-deck" id="cal-main-deck">
-        <!-- Column 1 (528px): Brand Header + Holiday & Seasonal Blocks ABOVE Spacious Legible Calendar -->
+        <!-- Column 1 (Center): Visualization-Style Filter Plaques ABOVE MAZURY.holiday Logo + Holiday Plaques + Calendar -->
         <div class="cal-col-calendar">
+          <div class="cal-top-filters" aria-label="Dopasuj udogodnienia, budżet i sortowanie">
+            <div class="cal-amen-filters" id="cal-amen-filters" role="group" aria-label="Dodatki i udogodnienia">
+              <button type="button" class="filter-chip" data-filter="jacuzzi" aria-pressed="false">Jacuzzi i sauna</button>
+              <button type="button" class="filter-chip" data-filter="water" aria-pressed="false">Nad wodą · Plaża</button>
+              <button type="button" class="filter-chip" data-filter="silence" aria-pressed="false">Strefa ciszy · Las</button>
+              <button type="button" class="filter-chip" data-filter="port" aria-pressed="false">Port · Stillo 30 VIP</button>
+              <button type="button" class="filter-chip" data-filter="fire" aria-pressed="false">Kominek · Ognisko</button>
+              <button type="button" class="filter-chip" data-filter="family" aria-pressed="false">Rodziny do 6 os.</button>
+              <button type="button" class="filter-chip" data-filter="restaurant" aria-pressed="false">Tawerna · Centrum</button>
+            </div>
+
+            <div class="cal-subfilters-plaque">
+              <div class="cf-group">
+                <span class="cf-row-label">BUDŻET:</span>
+                <div class="cf-chips" id="cal-budget-filters">
+                  <button type="button" class="mini-chip is-active" data-budget="0" aria-pressed="true">Każdy</button>
+                  <button type="button" class="mini-chip" data-budget="300" aria-pressed="false">do 300 zł</button>
+                  <button type="button" class="mini-chip" data-budget="500" aria-pressed="false">do 500 zł</button>
+                  <button type="button" class="mini-chip" data-budget="9999" aria-pressed="false">600 zł+</button>
+                </div>
+              </div>
+              <div class="cf-group">
+                <span class="cf-row-label">SORTUJ:</span>
+                <div class="cf-chips" id="cal-sort-filters">
+                  <button type="button" class="mini-chip is-active" data-sort="default" aria-pressed="true">Polecane</button>
+                  <button type="button" class="mini-chip" data-sort="price" aria-pressed="false">Cena ↑</button>
+                  <button type="button" class="mini-chip" data-sort="guests" aria-pressed="false">Osoby</button>
+                </div>
+                <button type="button" class="cal-reset-btn" id="cal-reset-filters" hidden>Wyczyść ✕</button>
+              </div>
+            </div>
+          </div>
+
           <div class="cal-brand-plaque">
             <svg class="cal-hero-logo-svg" aria-label="MAZURY.holiday">
               <use href="#mh-full-logo"/>
@@ -997,57 +1048,16 @@
           </section>
         </div>
 
-        <!-- Column 2: Clean Amenity Filters + Matched Resorts & Charter -->
+        <!-- Column 2 (Right): Full-Height Matched Resorts & Charter Results With Prominent Header -->
         <div class="cal-col-right">
-          <section class="cal-bento-card cal-right-filters-card" aria-label="Dopasuj obiekt — filtry">
-            <div class="cal-rf-head">
-              <h1 id="cal-dialog-title" class="cal-title">Dopasuj obiekt i czarter do terminu</h1>
-              <div class="cal-head-right">
-                <span class="cal-match-badge" id="cal-match-badge">Dopasowano 6 z 6</span>
-                <button type="button" class="dialog-close" id="cal-close-btn" aria-label="Zamknij kalendarz">✕</button>
-              </div>
-            </div>
-
-            <div class="cal-filters-zone">
-              <div class="cal-amen-row">
-                <div class="cal-amen-filters" id="cal-amen-filters" aria-label="Dodatki i udogodnienia">
-                  <button type="button" class="filter-chip" data-filter="jacuzzi" aria-pressed="false">Jacuzzi i sauna</button>
-                  <button type="button" class="filter-chip" data-filter="water" aria-pressed="false">Nad wodą · Plaża</button>
-                  <button type="button" class="filter-chip" data-filter="silence" aria-pressed="false">Strefa ciszy · Las</button>
-                  <button type="button" class="filter-chip" data-filter="port" aria-pressed="false">Port · Stillo 30 VIP</button>
-                  <button type="button" class="filter-chip" data-filter="fire" aria-pressed="false">Kominek · Ognisko</button>
-                  <button type="button" class="filter-chip" data-filter="family" aria-pressed="false">Rodziny do 6 os.</button>
-                  <button type="button" class="filter-chip" data-filter="restaurant" aria-pressed="false">Tawerna · Centrum</button>
-                </div>
-                <button type="button" class="cal-reset-btn" id="cal-reset-filters" hidden>Wyczyść filtry ✕</button>
-              </div>
-
-              <div class="cal-filter-row cal-filter-row--split">
-                <div class="cf-group">
-                  <span class="cf-row-label">BUDŻET / DOBA:</span>
-                  <div class="cf-chips" id="cal-budget-filters">
-                    <button type="button" class="mini-chip is-active" data-budget="0" aria-pressed="true">Każdy</button>
-                    <button type="button" class="mini-chip" data-budget="300" aria-pressed="false">do 300 zł</button>
-                    <button type="button" class="mini-chip" data-budget="500" aria-pressed="false">do 500 zł</button>
-                    <button type="button" class="mini-chip" data-budget="9999" aria-pressed="false">600 zł+ / Czarter</button>
-                  </div>
-                </div>
-                <div class="cf-group">
-                  <span class="cf-row-label">SORTUJ:</span>
-                  <div class="cf-chips" id="cal-sort-filters">
-                    <button type="button" class="mini-chip is-active" data-sort="default" aria-pressed="true">Polecane</button>
-                    <button type="button" class="mini-chip" data-sort="price" aria-pressed="false">Najniższa cena</button>
-                    <button type="button" class="mini-chip" data-sort="guests" aria-pressed="false">Pojemność</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-
           <section class="cal-bento-card cal-right-quotes-card" aria-label="Dopasowane obiekty, czarter i wycena">
             <div class="cal-quotes-head">
-              <span>DOPASOWANE OBIEKTY, CZARTER I WYCENA</span>
-              <span id="cal-nights-badge">4 NOCE · 2 GOŚCI</span>
+              <h1 id="cal-dialog-title" class="cal-quotes-title">Dopasowane obiekty i czarter</h1>
+              <div class="cal-head-right">
+                <span class="cal-match-badge" id="cal-match-badge">Dopasowano 6 z 6</span>
+                <span id="cal-nights-badge">4 NOCE · 2 GOŚCI</span>
+                <button type="button" class="dialog-close" id="cal-close-btn" aria-label="Zamknij kalendarz">✕</button>
+              </div>
             </div>
 
             <div class="cal-quotes-list" id="cal-quotes-list"></div>
@@ -1084,7 +1094,7 @@
     </div>
   </dialog>
 
-  <script type="module" src="./app.js?v=mh3d60"></script>
-  <script type="module" src="./assets/sun-guide.js?v=mh3d60"></script>
+  <script type="module" src="./app.js?v=mh3d61"></script>
+  <script type="module" src="./assets/sun-guide.js?v=mh3d61"></script>
 </body>
 </html>
