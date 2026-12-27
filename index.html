@@ -31,7 +31,7 @@
   <link rel="preload" as="image" href="./map4218/lakes-portrait.webp?v=mh3d39" media="(orientation: portrait)" fetchpriority="high">
   <link rel="preload" as="font" href="./assets/fonts/PlusJakartaSans-latin.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="./assets/fonts/PlusJakartaSans-latin-ext.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=mh3d59">
+  <link rel="stylesheet" href="./styles.css?v=mh3d60">
   <link rel="stylesheet" href="./assets/sun-guide.css?v=mh3d59">
 </head>
 <body class="intro-active">
@@ -809,27 +809,24 @@
             </svg>
             <span id="cat-dates-summary">Wybierz termin</span>
           </button>
-          <svg class="sp-brand-svg" aria-hidden="true"><use href="#mh-full-logo-dark"/></svg>
         </div>
       </div>
     </header>
 
     <div class="sp-scroll" id="cat-scroll">
-      <div class="sp-hero cat-hero">
-        <img id="cat-hero-img" src="./assets/photos/stranda_port.webp" alt="" decoding="async">
-        <div class="sp-hero-grad cat-hero-grad" aria-hidden="true"></div>
-        <div class="sp-hero-content cat-hero-content">
-          <div class="sp-hero-loc" id="cat-hero-kicker">WIELKIE JEZIORA MAZURSKIE</div>
-          <h1 class="sp-title" id="cat-hero-title">Apartamenty nad wodą</h1>
-          <p class="cat-hero-lead" id="cat-hero-lead"></p>
-          <div class="sp-feature-pills" id="cat-hero-pills"></div>
-        </div>
-      </div>
-
       <div class="sp-container cat-container">
-        <div class="cat-toolbar" id="cat-toolbar">
+        <div class="cat-intro-bar" id="cat-toolbar">
+          <div class="cat-intro-head">
+            <div class="cat-intro-copy">
+              <span class="cat-intro-kicker" id="cat-hero-kicker">WIELKIE JEZIORA MAZURSKIE</span>
+              <h1 class="cat-intro-title" id="cat-hero-title">Apartamenty nad wodą</h1>
+              <p class="cat-intro-lead" id="cat-hero-lead"></p>
+            </div>
+            <div class="cat-count-badge" id="cat-count-badge"></div>
+          </div>
           <div class="cat-subfilters" id="cat-subfilters" role="tablist" aria-label="Filtruj pozycje w kategorii"></div>
-          <div class="cat-count-badge" id="cat-count-badge"></div>
+          <img id="cat-hero-img" src="./assets/photos/stranda_port.webp" alt="" hidden aria-hidden="true">
+          <div id="cat-hero-pills" hidden aria-hidden="true"></div>
         </div>
 
         <div class="cat-cards-grid" id="cat-cards-grid"></div>
@@ -861,17 +858,17 @@
             aria-controls="holiday-popover-card"
           >
             <span class="hl-avatar-wrap">
-              <img src="./assets/holiday-mascot.webp?v=hol3d1" alt="Holiday — maskotka Mazury.holiday" class="hl-avatar-img" width="54" height="54" decoding="async">
+              <img src="./assets/holiday-mascot.webp?v=hol3d1" alt="Holiday — maskotka Mazury.holiday" class="hl-avatar-img" width="60" height="60" decoding="async">
             </span>
             <span class="hl-copy">
-              <span class="hl-kicker">HOLIDAY · ASYSTENT AI (DEMO)</span>
+              <span class="hl-kicker">HOLIDAY · ASYSTENT AI</span>
               <strong class="hl-title">Zapytaj o obiekt lub termin</strong>
             </span>
           </button>
 
-          <section class="cal-bento-card holiday-popover-card" id="holiday-popover-card" hidden aria-label="Czat z asystentem Holiday (Demo)">
+          <section class="cal-bento-card holiday-popover-card" id="holiday-popover-card" hidden aria-label="Czat z asystentem Holiday">
             <div class="hp-head">
-              <strong>Asystent Holiday · Demo</strong>
+              <strong>Holiday · Asystent AI</strong>
               <button type="button" class="hp-close-btn" id="holiday-close-btn" aria-label="Zwiń okno asystenta">✕</button>
             </div>
 
@@ -927,38 +924,32 @@
             <button type="button" class="cal-mob-close-btn" id="cal-mob-close-btn" aria-label="Zamknij kalendarz">✕</button>
           </div>
 
-          <section class="cal-bento-card cal-holidays-above" aria-label="Okresy świąteczne i gotowe terminy">
-            <div class="cfb-head">
-              <span class="cf-row-label">OKRESY ŚWIĄTECZNE I SEZONY</span>
-              <span class="cfb-hint">Kliknij, aby ustawić w kalendarzu</span>
-            </div>
-            <div class="holiday-period-grid">
-              <button type="button" class="preset-btn holiday-tile" data-preset="sylwester">
-                <strong>Sylwester i Nowy Rok</strong>
-                <span>30 gru – 3 sty</span>
-              </button>
-              <button type="button" class="preset-btn holiday-tile" data-preset="wielkanoc">
-                <strong>Wielkanoc</strong>
-                <span>26 mar – 30 mar</span>
-              </button>
-              <button type="button" class="preset-btn holiday-tile" data-preset="majowka">
-                <strong>Majówka</strong>
-                <span>1 maj – 5 maj</span>
-              </button>
-              <button type="button" class="preset-btn holiday-tile" data-preset="bozecialo">
-                <strong>Boże Ciało</strong>
-                <span>27 maj – 31 maj</span>
-              </button>
-              <button type="button" class="preset-btn holiday-tile" data-preset="wakacje">
-                <strong>Wakacje · 7 nocy</strong>
-                <span>Lipiec – Sierpień</span>
-              </button>
-              <button type="button" class="preset-btn holiday-tile" data-preset="weekend">
-                <strong>Weekend nad wodą</strong>
-                <span>Piątek – Niedziela</span>
-              </button>
-            </div>
-          </section>
+          <div class="holiday-period-grid" role="group" aria-label="Okresy świąteczne i gotowe sezony">
+            <button type="button" class="preset-btn holiday-tile" data-preset="sylwester">
+              <strong>Sylwester i Nowy Rok</strong>
+              <span>30 gru – 3 sty</span>
+            </button>
+            <button type="button" class="preset-btn holiday-tile" data-preset="wielkanoc">
+              <strong>Wielkanoc</strong>
+              <span>26 mar – 30 mar</span>
+            </button>
+            <button type="button" class="preset-btn holiday-tile" data-preset="majowka">
+              <strong>Majówka</strong>
+              <span>1 maj – 5 maj</span>
+            </button>
+            <button type="button" class="preset-btn holiday-tile" data-preset="bozecialo">
+              <strong>Boże Ciało</strong>
+              <span>27 maj – 31 maj</span>
+            </button>
+            <button type="button" class="preset-btn holiday-tile" data-preset="wakacje">
+              <strong>Wakacje · 7 nocy</strong>
+              <span>Lipiec – Sierpień</span>
+            </button>
+            <button type="button" class="preset-btn holiday-tile" data-preset="weekend">
+              <strong>Weekend nad wodą</strong>
+              <span>Piątek – Niedziela</span>
+            </button>
+          </div>
 
           <section class="cal-bento-card cal-big-card" aria-label="Kalendarz wyboru pobytu">
             <div class="cal-month-bar">
@@ -1018,12 +1009,8 @@
             </div>
 
             <div class="cal-filters-zone">
-              <div class="cal-filter-block" aria-label="Dodatki i udogodnienia">
-                <div class="cfb-head">
-                  <span class="cf-row-label">DODATKI I UDOGODNIENIA</span>
-                  <button type="button" class="cal-reset-btn" id="cal-reset-filters" hidden>Wyczyść filtry ✕</button>
-                </div>
-                <div class="cal-amen-filters" id="cal-amen-filters">
+              <div class="cal-amen-row">
+                <div class="cal-amen-filters" id="cal-amen-filters" aria-label="Dodatki i udogodnienia">
                   <button type="button" class="filter-chip" data-filter="jacuzzi" aria-pressed="false">Jacuzzi i sauna</button>
                   <button type="button" class="filter-chip" data-filter="water" aria-pressed="false">Nad wodą · Plaża</button>
                   <button type="button" class="filter-chip" data-filter="silence" aria-pressed="false">Strefa ciszy · Las</button>
@@ -1032,6 +1019,7 @@
                   <button type="button" class="filter-chip" data-filter="family" aria-pressed="false">Rodziny do 6 os.</button>
                   <button type="button" class="filter-chip" data-filter="restaurant" aria-pressed="false">Tawerna · Centrum</button>
                 </div>
+                <button type="button" class="cal-reset-btn" id="cal-reset-filters" hidden>Wyczyść filtry ✕</button>
               </div>
 
               <div class="cal-filter-row cal-filter-row--split">
@@ -1096,7 +1084,7 @@
     </div>
   </dialog>
 
-  <script type="module" src="./app.js?v=mh3d59"></script>
-  <script type="module" src="./assets/sun-guide.js?v=mh3d59"></script>
+  <script type="module" src="./app.js?v=mh3d60"></script>
+  <script type="module" src="./assets/sun-guide.js?v=mh3d60"></script>
 </body>
 </html>

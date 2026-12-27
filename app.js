@@ -3121,6 +3121,7 @@ function openSubpage() {
   if (!loc || !subpageEl) return;
   state.subpageOpen = true;
   state.spPhotosExpanded = false;
+  forceBackdropFrame = true;
   document.body.classList.add('is-subpage-open');
   subpageEl.hidden = false;
   populateSubpage(loc, state.selectedUnitIdx);
@@ -3130,6 +3131,7 @@ function openSubpage() {
 function closeSubpage() {
   if (!state.subpageOpen) return;
   state.subpageOpen = false;
+  forceBackdropFrame = true;
   document.body.classList.remove('is-subpage-open');
   if (subpageEl) subpageEl.hidden = true;
 }
@@ -3545,8 +3547,11 @@ function renderCategoryPage() {
     : allItems.filter((it) => (it.tags || []).includes(state.activeCatFilter));
 
   if (catCountBadgeEl) {
-    const noun = catId === 'atrakcje' ? 'ATRAKCJI' : 'POZYCJI W OFERCIE';
-    catCountBadgeEl.textContent = `${visibleItems.length} ${noun}`;
+    const n = visibleItems.length;
+    const noun = catId === 'atrakcje'
+      ? (n === 1 ? 'ATRAKCJA' : (n >= 2 && n <= 4 ? 'ATRAKCJE' : 'ATRAKCJI'))
+      : (n === 1 ? 'POZYCJA W OFERCIE' : (n >= 2 && n <= 4 ? 'POZYCJE W OFERCIE' : 'POZYCJI W OFERCIE'));
+    catCountBadgeEl.textContent = `${n} ${noun}`;
   }
 
   catCardsGridEl.innerHTML = visibleItems.map((it, idx) => {
@@ -3861,6 +3866,7 @@ function openCategoryPage(catId) {
   state.catPageOpen = true;
   state.activeCategory = catId;
   state.activeCatFilter = 'all';
+  forceBackdropFrame = true;
   document.body.classList.add('is-cat-open');
   catPageEl.hidden = false;
   renderCategoryPage();
@@ -3870,6 +3876,7 @@ function openCategoryPage(catId) {
 function closeCategoryPage() {
   if (!state.catPageOpen) return;
   state.catPageOpen = false;
+  forceBackdropFrame = true;
   document.body.classList.remove('is-cat-open');
   if (catPageEl) catPageEl.hidden = true;
 }
@@ -3897,6 +3904,7 @@ async function ensureSceneTextureLoaded(loc) {
 
 function flyToLocation(id, unitIdx = 0, preserveDates = false) {
   closeCategoryPage();
+  closeSubpage();
   const loc = LOCATIONS.find((l) => l.id === id);
   if (!loc) return;
 
@@ -4431,6 +4439,15 @@ function resetAllFinderFilters() {
   renderQuotes();
 }
 
+const QUOTE_KEY_PERKS = {
+  stranda:   'Jacuzzi i przystań',
+  stillo:    'Czarter bez patentu',
+  kisajno:   'Marina Port Neptun',
+  fuleda:    'Strefa ciszy i pomost',
+  skorupki:  'Domki z prywatną plażą',
+  mikolajki: 'Centrum przy promenadzie',
+};
+
 function renderQuotes() {
   const nights = nightsBetween(state.cal.start, state.cal.end);
   const matches = getFilteredLocations();
@@ -4456,39 +4473,34 @@ function renderQuotes() {
     const fits = state.cal.guests <= loc.maxGuests;
     const isCurrent = state.activeLocId === loc.id;
     const thumb = (loc.id === 'fuleda' ? loc.photos?.[1]?.src : loc.photos?.[0]?.src) || loc.dioramaThumb || '';
-    const chipsHtml = (loc.filterTags || []).slice(0, 4).map((tag) => {
-      const matched = state.cal.filters.has(tag);
-      return `<span class="qc-chip ${matched ? 'is-matched' : ''}">${FILTER_LABELS[tag] || tag}</span>`;
-    }).join('');
     const bookUrl = loc.units?.[0]?.url || BRAND.bookingUrl;
+    const plaqueNameHtml = formatPinOneLine(loc.pinTitle || loc.shortName);
+    const perkLine = fits
+      ? `do ${loc.maxGuests} gości · ${QUOTE_KEY_PERKS[loc.id] || loc.badgeText}`
+      : `maks. ${loc.maxGuests} gości · ${QUOTE_KEY_PERKS[loc.id] || loc.badgeText}`;
 
     return `
       <article class="quote-card ${isCurrent ? 'is-current' : ''}">
-        <img class="qc-thumb" src="${thumb}" alt="${loc.shortName}">
-        <div class="qc-main">
-          <div class="qc-top">
-            <div class="qc-title-block">
-              <div class="quote-row__name">${loc.isCharter ? 'Houseboat Stillo 30 VIP · Czarter' : loc.shortName}</div>
-              <div class="quote-row__sub ${fits ? '' : 'is-warn'}">${fits ? `do ${loc.maxGuests} os. · ${loc.address.split(',')[0]}` : `maks. ${loc.maxGuests} os.`}</div>
-            </div>
-            <div class="quote-row__total">
-              <span class="quote-row__sum">od ${sum.toLocaleString('pl-PL')} zł</span>
-              <span class="quote-row__rate">śr. ${avg} zł / doba</span>
-            </div>
-          </div>
-          <div class="qc-chips">${chipsHtml}</div>
-          <div class="qc-actions">
-            <button type="button" class="quote-row__open" data-loc="${loc.id}">${loc.isCharter ? 'Model 3D w porcie' : 'Pokaż na makiecie'}</button>
-            <a class="qc-book-link" href="${bookUrl}" target="_blank" rel="noopener noreferrer">Rezerwuj ↗</a>
-          </div>
+        <img class="qc-thumb" src="${thumb}" alt="${loc.pinTitle || loc.shortName}" data-loc="${loc.id}" decoding="async">
+        <div class="qc-title-block">
+          <div class="quote-row__name">${plaqueNameHtml}</div>
+          <div class="quote-row__sub ${fits ? '' : 'is-warn'}">${perkLine}</div>
+        </div>
+        <div class="quote-row__total">
+          <span class="quote-row__sum">od ${sum.toLocaleString('pl-PL')} zł</span>
+          <span class="quote-row__rate">${avg} zł / doba</span>
+        </div>
+        <div class="qc-actions">
+          <button type="button" class="quote-row__open" data-loc="${loc.id}">${loc.isCharter ? 'Model 3D' : 'Makieta 3D'}</button>
+          <a class="qc-book-link" href="${bookUrl}" target="_blank" rel="noopener noreferrer">Rezerwuj ↗</a>
         </div>
       </article>
     `;
   }).join('');
 
-  calQuotesList.querySelectorAll('.quote-row__open').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const id = btn.dataset.loc;
+  calQuotesList.querySelectorAll('[data-loc]').forEach((el) => {
+    el.addEventListener('click', () => {
+      const id = el.dataset.loc;
       document.body.classList.remove('is-cal-open');
       calDialog.close();
       btnOpenCalendar.setAttribute('aria-expanded', 'false');
@@ -4827,6 +4839,7 @@ function initCalendar() {
   initHolidayDemoAssistant();
 
   const openCal = () => {
+    forceBackdropFrame = true;
     renderCalendarGrid();
     renderQuotes();
     document.body.classList.add('is-cal-open');
@@ -5089,6 +5102,8 @@ function runIntroAnimation() {
 // =========================================================================
 // RESIZE (EVENT-DRIVEN, CAPPED TO NATIVE 4K 3840x2160) & LOW-CPU 60 FPS LOOP
 // =========================================================================
+let forceBackdropFrame = true;
+
 function resizeCanvases() {
   const rawDpr = Math.min(window.devicePixelRatio || 1, 3);
   const maxScale = Math.min(1, 3840 / Math.max(1, window.innerWidth * rawDpr), 2160 / Math.max(1, window.innerHeight * rawDpr));
@@ -5107,6 +5122,7 @@ function resizeCanvases() {
     fxCanvas.height = h;
     fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
+  forceBackdropFrame = true;
   pinLastPos.clear();
   positionOverlays();
 }
@@ -5118,7 +5134,9 @@ function renderLoop(nowMs) {
   requestAnimationFrame(renderLoop);
 
   if (typeof isFrontPaused === 'function' && isFrontPaused()) return;
-  if (document.hidden || state.subpageOpen || state.catPageOpen || calDialog.open || lbDialog.open) return;
+  const overlayPaused = state.subpageOpen || state.catPageOpen || calDialog.open || lbDialog.open;
+  if (document.hidden || (overlayPaused && !forceBackdropFrame)) return;
+  forceBackdropFrame = false;
 
   const nowSec = nowMs * 0.001;
   updateDiveChoreography(nowMs);
@@ -5222,6 +5240,7 @@ async function boot() {
   }
 
   state.ready = true;
+  forceBackdropFrame = true;
   setIntroProgress(1);
   document.body.classList.add('model-ready');
   positionOverlays();
